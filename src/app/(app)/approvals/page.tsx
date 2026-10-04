@@ -50,7 +50,7 @@ export default async function ApprovalsPage() {
                   </p>
                 </div>
                 <ActionForm action={decideApproval} className="flex w-full flex-col gap-2 md:w-72">
-                  <input type="hidden" name="id" value={a.id} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={a.id} />
                   <Input name="note" placeholder="Note (optional)" aria-label="Decision note" />
                   <div className="flex gap-2">
                     <SubmitButton variant="secondary" name="decision" value="rejected" className="flex-1">

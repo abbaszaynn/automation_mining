@@ -26,7 +26,7 @@ export function LeaseForm({ lease, companies }: { lease?: any; companies: { id: 
   const d = (v: unknown) => (v ? new Date(v as string).toISOString().slice(0, 10) : "");
   return (
     <ActionForm action={saveLeaseAction} redirectTo="/leases/{id}" className="grid gap-4 sm:grid-cols-2">
-      {lease && <input type="hidden" name="id" value={lease.id} />}
+      {lease && <input suppressHydrationWarning type="hidden" name="id" value={lease.id} />}
       <Field label="Licence holder" htmlFor="companyId">
         <Select id="companyId" name="companyId" defaultValue={lease?.companyId ?? ""} required>
           <option value="" disabled>

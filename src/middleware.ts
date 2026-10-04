@@ -4,7 +4,18 @@ import { NextResponse, type NextRequest } from "next/server";
  * Cheap first gate: no session cookie, no app. The real check (token valid,
  * not expired, user active, 2FA passed) happens server-side in requireUser().
  */
-const PUBLIC = [/^\/login(\/|$)/, /^\/api\/public\//, /^\/dr\//, /^\/denied$/, /^\/_next\//, /^\/favicon/, /^\/icon/];
+const PUBLIC = [
+  /^\/login(\/|$)/,
+  /^\/api\/public\//,
+  /^\/dr\//,
+  /^\/denied$/,
+  /^\/_next\//,
+  /^\/favicon/,
+  /^\/icon/,
+  // Static files from /public (the login photo must load before sign-in).
+  /^\/images\//,
+  /^\/robots\.txt$/,
+];
 
 export function middleware(req: NextRequest) {
   const { pathname } = req.nextUrl;

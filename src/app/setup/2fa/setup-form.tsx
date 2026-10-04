@@ -56,7 +56,7 @@ export function TotpSetupForm({ secret }: { secret: string }) {
 
   return (
     <ActionForm action={confirmTotpSetup} refresh={false} onSuccess={(d) => d && setCodes(d.codes)} className="mt-3 flex gap-2">
-      <input type="hidden" name="secret" value={secret} />
+      <input suppressHydrationWarning type="hidden" name="secret" value={secret} />
       <Input
         name="code"
         inputMode="numeric"

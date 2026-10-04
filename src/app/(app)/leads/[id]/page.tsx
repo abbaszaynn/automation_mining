@@ -64,7 +64,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           manage && (
             <Dialog title="Edit lead" wide trigger={<Button>Edit details</Button>}>
               <ActionForm action={updateLeadAction} className="flex flex-col gap-4">
-                <input type="hidden" name="id" value={l.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
                 <LeadFields lead={l} />
                 <SubmitButton>Save</SubmitButton>
               </ActionForm>
@@ -82,8 +82,8 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             <li key={s} className="min-w-[7.5rem] flex-1">
               {manage ? (
                 <form action={async (fd) => { "use server"; await moveStageAction(fd); }}>
-                  <input type="hidden" name="id" value={l.id} />
-                  <input type="hidden" name="stage" value={s} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
+                  <input suppressHydrationWarning type="hidden" name="stage" value={s} />
                   <button
                     title={STAGE_HINT[s]}
                     aria-current={current ? "step" : undefined}
@@ -120,7 +120,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
           {manage && (
             <Panel title="Log contact" description="Calls, emails and meetings move a new lead to Qualified automatically.">
               <ActionForm action={logActivity} resetOnSuccess className="flex flex-col gap-3">
-                <input type="hidden" name="id" value={l.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
                 <div className="flex gap-2">
                   <Select name="type" defaultValue="call" className="w-36" aria-label="Type">
                     <option value="call">Call</option>
@@ -197,7 +197,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             </div>
             {manage && (
               <ActionForm action={assignLeadAction} className="mt-3 flex gap-2">
-                <input type="hidden" name="id" value={l.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
                 <Select name="ownerId" defaultValue={l.ownerId ?? ""} aria-label="Owner">
                   {users.map((u) => (
                     <option key={u.id} value={u.id}>
@@ -210,8 +210,8 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             )}
             {manage && l.stage !== "lost" && l.stage !== "won" && (
               <ActionForm action={moveStageAction} className="mt-4 flex flex-col gap-2 border-t border-line pt-4">
-                <input type="hidden" name="id" value={l.id} />
-                <input type="hidden" name="stage" value="lost" />
+                <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
+                <input suppressHydrationWarning type="hidden" name="stage" value="lost" />
                 <Input name="note" placeholder="Why it didn't go ahead" aria-label="Reason lost" required />
                 <SubmitButton variant="danger" size="sm">
                   Mark as lost
@@ -251,7 +251,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
             {manage && (
               <Dialog title="Share a document" description="The investor gets a private link. Every page carries their name as a watermark." trigger={<Button className="mt-3 w-full">Share a document</Button>}>
                 <ActionForm action={shareDocumentAction} className="flex flex-col gap-4">
-                  <input type="hidden" name="id" value={l.id} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={l.id} />
                   <Field label="Document" htmlFor="documentId" hint="Restricted documents need the CEO's approval first.">
                     <Select id="documentId" name="documentId" required defaultValue="">
                       <option value="" disabled>

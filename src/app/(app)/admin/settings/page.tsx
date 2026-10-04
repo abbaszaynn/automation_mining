@@ -86,7 +86,7 @@ export default async function SettingsPage() {
               {d.departments.map((dep) => (
                 <li key={dep.id} className="px-4 py-2.5">
                   <ActionForm action={setDepartmentHead} className="flex items-center gap-2">
-                    <input type="hidden" name="id" value={dep.id} />
+                    <input suppressHydrationWarning type="hidden" name="id" value={dep.id} />
                     <span className="flex-1 text-sm font-medium">{dep.name}</span>
                     <Select name="headId" defaultValue={dep.headId ?? ""} className="h-8 w-44 text-sm" aria-label={`Head of ${dep.name}`}>
                       <option value="">No head</option>

@@ -64,7 +64,7 @@ export default async function DocPage({ params }: { params: Promise<{ id: string
             {manage && (
               <Dialog title="Edit details" wide trigger={<Button>Edit</Button>}>
                 <ActionForm action={updateDocumentMeta} className="flex flex-col gap-4">
-                  <input type="hidden" name="id" value={d.id} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={d.id} />
                   <DocFields doc={d} companies={data.companies} leases={data.leases} canRestrict={canRestrict} />
                   <SubmitButton>Save</SubmitButton>
                 </ActionForm>
@@ -116,7 +116,7 @@ export default async function DocPage({ params }: { params: Promise<{ id: string
             </ul>
             {manage && (
               <ActionForm action={uploadVersion} resetOnSuccess className="flex flex-col gap-2 border-t border-line p-4">
-                <input type="hidden" name="id" value={d.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={d.id} />
                 <Field label="Upload a new version" htmlFor="file">
                   <Input id="file" name="file" type="file" required className="h-auto py-1.5" />
                 </Field>

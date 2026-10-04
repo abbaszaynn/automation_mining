@@ -52,10 +52,10 @@ export default async function AccountPage() {
                 <Input id="phone" name="phone" defaultValue={me.phone ?? ""} placeholder="+92 3xx xxxxxxx" />
               </Field>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="emailAlerts" defaultChecked={me.emailAlerts} className="size-4 accent-[var(--accent)]" /> Email me reminders and assignments
+                <input suppressHydrationWarning type="checkbox" name="emailAlerts" defaultChecked={me.emailAlerts} className="size-4 accent-[var(--accent)]" /> Email me reminders and assignments
               </label>
               <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="whatsappAlerts" defaultChecked={me.whatsappAlerts} className="size-4 accent-[var(--accent)]" /> WhatsApp me urgent items (deadline tomorrow, escalations, investor leads)
+                <input suppressHydrationWarning type="checkbox" name="whatsappAlerts" defaultChecked={me.whatsappAlerts} className="size-4 accent-[var(--accent)]" /> WhatsApp me urgent items (deadline tomorrow, escalations, investor leads)
               </label>
               <Field label="Daily brief" htmlFor="digestHour" hint="A one-message summary of the day, Pakistan time.">
                 <Select id="digestHour" name="digestHour" defaultValue={me.digestHour ?? ""} className="w-48">

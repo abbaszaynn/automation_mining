@@ -63,7 +63,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
       />
 
       <form action="/leads" className="mb-5 flex flex-col gap-2 sm:flex-row">
-        {!board && <input type="hidden" name="view" value="table" />}
+        {!board && <input suppressHydrationWarning type="hidden" name="view" value="table" />}
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
           <Input name="q" defaultValue={sp.q} placeholder="Search name, fund, country, site…" className="pl-9" />

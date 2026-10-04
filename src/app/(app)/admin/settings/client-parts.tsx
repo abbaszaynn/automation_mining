@@ -14,7 +14,7 @@ export function CalendarEditor({ items }: { items: Item[] }) {
   const [rows, setRows] = useState(items);
   return (
     <ActionForm action={saveCalendar} className="flex flex-col gap-3">
-      <input type="hidden" name="count" value={rows.length} />
+      <input suppressHydrationWarning type="hidden" name="count" value={rows.length} />
       <div className="hidden grid-cols-[1fr_6rem_5rem_7rem_2.25rem] gap-2 px-1 text-2xs font-semibold uppercase tracking-wide text-ink-3 sm:grid">
         <span>Filing (created for every company)</span>
         <span>Month</span>
@@ -24,7 +24,7 @@ export function CalendarEditor({ items }: { items: Item[] }) {
       </div>
       {rows.map((r, i) => (
         <div key={i} className="grid gap-2 sm:grid-cols-[1fr_6rem_5rem_7rem_2.25rem]">
-          <input type="hidden" name={`c${i}_key`} value={r.key} />
+          <input suppressHydrationWarning type="hidden" name={`c${i}_key`} value={r.key} />
           <Input name={`c${i}_title`} defaultValue={r.title} aria-label="Filing" required />
           <Select name={`c${i}_month`} defaultValue={r.month} aria-label="Month">
             {MONTHS.map((m, j) => (
@@ -69,10 +69,10 @@ export function NewApiKey() {
       <Input name="name" placeholder="Name, e.g. gbmines.com production" required aria-label="Key name" />
       <div className="flex flex-wrap gap-4 text-sm">
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="scopes" value="leads:write" defaultChecked className="size-4 accent-[var(--accent)]" /> Send leads
+          <input suppressHydrationWarning type="checkbox" name="scopes" value="leads:write" defaultChecked className="size-4 accent-[var(--accent)]" /> Send leads
         </label>
         <label className="flex items-center gap-2">
-          <input type="checkbox" name="scopes" value="content:read" defaultChecked className="size-4 accent-[var(--accent)]" /> Read published content
+          <input suppressHydrationWarning type="checkbox" name="scopes" value="content:read" defaultChecked className="size-4 accent-[var(--accent)]" /> Read published content
         </label>
       </div>
       <SubmitButton variant="secondary" size="sm">

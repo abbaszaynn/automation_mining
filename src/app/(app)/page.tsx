@@ -113,7 +113,7 @@ export default async function CommandCenter() {
           className="relative z-10 mt-10 flex h-14 w-full max-w-xl items-center gap-2 rounded-full border border-line-strong bg-surface pl-5 pr-1.5 shadow-card transition-[border-color,box-shadow] focus-within:border-ink-3 focus-within:shadow-pop"
         >
           <Search className="size-4 shrink-0 text-ink-3" aria-hidden />
-          <input
+          <input suppressHydrationWarning
             name="q"
             placeholder='Ask: "What is pending with the Mines Department?"'
             className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-3"

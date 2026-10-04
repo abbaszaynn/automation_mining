@@ -40,7 +40,7 @@ export function UserForm({ user, companies, departments }: { user?: U; companies
 
   return (
     <ActionForm action={user ? updateUserAction : createUserAction} onSuccess={(d) => d && "password" in (d as object) && setPassword((d as { password: string }).password)} className="flex flex-col gap-4">
-      {user && <input type="hidden" name="id" value={user.id} />}
+      {user && <input suppressHydrationWarning type="hidden" name="id" value={user.id} />}
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Full name" htmlFor="name">
           <Input id="name" name="name" defaultValue={user?.name} required />
@@ -87,14 +87,14 @@ export function UserForm({ user, companies, departments }: { user?: U; companies
       <fieldset className="rounded-lg border border-line p-3">
         <legend className="px-1 text-sm font-medium">Company access</legend>
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" name="allCompanies" checked={all} onChange={(e) => setAll(e.target.checked)} className="size-4 accent-[var(--accent)]" />
+          <input suppressHydrationWarning type="checkbox" name="allCompanies" checked={all} onChange={(e) => setAll(e.target.checked)} className="size-4 accent-[var(--accent)]" />
           All group companies
         </label>
         {!all && (
           <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
             {companies.map((c) => (
               <label key={c.id} className="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="companyIds" value={c.id} defaultChecked={user?.companyIds.includes(c.id)} className="size-4 accent-[var(--accent)]" />
+                <input suppressHydrationWarning type="checkbox" name="companyIds" value={c.id} defaultChecked={user?.companyIds.includes(c.id)} className="size-4 accent-[var(--accent)]" />
                 {c.name}
               </label>
             ))}

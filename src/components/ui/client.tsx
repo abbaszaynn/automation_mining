@@ -148,7 +148,7 @@ export function ActionButton<T>({
 }) {
   return (
     <ActionForm action={action} redirectTo={redirectTo} className="contents">
-      {fields && Object.entries(fields).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
+      {fields && Object.entries(fields).map(([k, v]) => <input suppressHydrationWarning key={k} type="hidden" name={k} value={v} />)}
       <ConfirmSubmit confirm={confirm} variant={variant} size={size} className={className}>
         {children}
       </ConfirmSubmit>

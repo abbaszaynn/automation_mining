@@ -59,8 +59,8 @@ export function ConfirmLetterForm({
 
   return (
     <ActionForm action={confirmLetter} className="flex flex-col gap-4">
-      <input type="hidden" name="id" value={id} />
-      <input type="hidden" name="actionCount" value={rows.length} />
+      <input suppressHydrationWarning type="hidden" name="id" value={id} />
+      <input suppressHydrationWarning type="hidden" name="actionCount" value={rows.length} />
       {ex && (
         <p className="flex items-center gap-2 rounded-lg bg-accent-soft px-3 py-2 text-sm text-accent-ink">
           <Sparkles className="size-4" />

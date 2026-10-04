@@ -70,7 +70,7 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
       />
 
       <form className="mt-4 flex flex-col gap-2 sm:flex-row" action="/deadlines">
-        <input type="hidden" name="view" value={view} />
+        <input suppressHydrationWarning type="hidden" name="view" value={view} />
         <div className="relative flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
           <Input name="q" defaultValue={sp.q} placeholder="Search: authority, lease, company, person, reference…" className="pl-9" />

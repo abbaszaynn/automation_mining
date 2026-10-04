@@ -19,22 +19,22 @@ export default function LoginForm({ action, next }: { action: (fd: FormData) => 
 
   return (
     <ActionForm action={action} className="flex w-80 flex-col items-center justify-center md:w-96">
-      <input type="hidden" name="next" value={next ?? ""} />
+      <input suppressHydrationWarning type="hidden" name="next" value={next ?? ""} />
       <h2 className="text-4xl font-medium text-ink">Sign in</h2>
       <p className="mt-3 text-center text-sm text-ink-3">Welcome back! Please sign in to continue</p>
 
       <div className={`${field} mt-10`}>
         <Mail className="size-4 shrink-0 text-ink-3" aria-hidden />
-        <input name="email" type="email" placeholder="Work email" autoComplete="username" required autoFocus className={input} aria-label="Work email" />
+        <input suppressHydrationWarning name="email" type="email" placeholder="Work email" autoComplete="username" required autoFocus className={input} aria-label="Work email" />
       </div>
       <div className={`${field} mt-6`}>
         <Lock className="size-4 shrink-0 text-ink-3" aria-hidden />
-        <input name="password" type="password" placeholder="Password" autoComplete="current-password" required className={input} aria-label="Password" />
+        <input suppressHydrationWarning name="password" type="password" placeholder="Password" autoComplete="current-password" required className={input} aria-label="Password" />
       </div>
 
       <div className="mt-8 flex w-full items-center justify-between text-ink-3">
         <label className="flex items-center gap-2 text-sm">
-          <input name="remember" type="checkbox" className="size-4 accent-[var(--ink)]" /> Remember me
+          <input suppressHydrationWarning name="remember" type="checkbox" className="size-4 accent-[var(--ink)]" /> Remember me
         </label>
         <button type="button" className="text-sm underline underline-offset-2 hover:text-ink" onClick={() => setHint((v) => !v)}>
           Forgot password?

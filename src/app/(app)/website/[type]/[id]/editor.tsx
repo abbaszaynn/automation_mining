@@ -21,7 +21,7 @@ function ImageField({ name, label, value, siteUrl }: { name: string; label: stri
         <Button type="button" onClick={() => file.current?.click()} disabled={pending}>
           {pending ? <Loader2 className="animate-spin" /> : <ImageUp />} Upload
         </Button>
-        <input
+        <input suppressHydrationWarning
           ref={file}
           type="file"
           accept="image/jpeg,image/png,image/webp"
@@ -66,8 +66,8 @@ export function EntryEditor({
 
   return (
     <ActionForm action={saveEntry} redirectTo={entry ? undefined : `/website/${type}/{id}`} className="flex flex-col gap-5">
-      <input type="hidden" name="type" value={type} />
-      {entry && <input type="hidden" name="id" value={entry.id} />}
+      <input suppressHydrationWarning type="hidden" name="type" value={type} />
+      {entry && <input suppressHydrationWarning type="hidden" name="id" value={entry.id} />}
 
       <div className="grid gap-4 sm:grid-cols-[1fr_12rem]">
         <Field label={titleLabel} htmlFor="title">
@@ -82,7 +82,7 @@ export function EntryEditor({
           <Input id="slug" name="slug" defaultValue={entry?.slug} placeholder="auto" className="font-mono text-sm" />
         </Field>
       )}
-      {type === "setting" && <input type="hidden" name="slug" value={entry?.slug ?? ""} />}
+      {type === "setting" && <input suppressHydrationWarning type="hidden" name="slug" value={entry?.slug ?? ""} />}
 
       {type === "news" && (
         <>

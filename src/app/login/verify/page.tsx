@@ -19,7 +19,7 @@ export default async function VerifyPage({ searchParams }: { searchParams: Promi
         Open your authenticator app and enter the 6-digit code for <strong className="font-medium text-ink">Durr &amp; Zircon Ops</strong>.
       </p>
       <ActionForm action={verifySecondFactor} className="mt-8 flex flex-col gap-4">
-        <input type="hidden" name="next" value={next ?? ""} />
+        <input suppressHydrationWarning type="hidden" name="next" value={next ?? ""} />
         <Field label="Code" htmlFor="code" hint="Lost your phone? Enter one of your recovery codes instead.">
           <Input
             id="code"

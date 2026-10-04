@@ -153,7 +153,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
               description={t.requiresProof ? "Attach proof: a stamped receiving copy, paid challan, minutes or a photo. The CEO is told who did it and when." : "Proof is optional for this task."}
             >
               <ActionForm action={completeTaskAction} className="flex flex-col gap-4">
-                <input type="hidden" name="id" value={t.id} />
+                <input suppressHydrationWarning type="hidden" name="id" value={t.id} />
                 <Field label={t.requiresProof ? "Proof (required)" : "Proof (optional)"} htmlFor="proof" hint="PDF, photo, Word or Excel, up to 25 MB. Stored encrypted in the vault.">
                   <Input
                     id="proof"
@@ -188,7 +188,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
 
           <Panel title="History" description="Every change, reminder and escalation, newest first.">
             <ActionForm action={addTaskNote} resetOnSuccess className="mb-4 flex gap-2">
-              <input type="hidden" name="id" value={t.id} />
+              <input suppressHydrationWarning type="hidden" name="id" value={t.id} />
               <Input name="note" placeholder="Add a note for the record…" aria-label="Note" />
               <SubmitButton variant="secondary">Add</SubmitButton>
             </ActionForm>
@@ -239,7 +239,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
             <>
               <Panel title="Reassign">
                 <ActionForm action={reassignAction} className="flex gap-2">
-                  <input type="hidden" name="id" value={t.id} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={t.id} />
                   <Select name="ownerId" defaultValue={t.ownerId ?? ""} aria-label="New owner" required>
                     <option value="" disabled>
                       Choose a person
@@ -255,7 +255,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
               </Panel>
               <Panel title="Reschedule" description="Only when the authority has agreed. The reason is kept on record.">
                 <ActionForm action={rescheduleAction} className="flex flex-col gap-3">
-                  <input type="hidden" name="id" value={t.id} />
+                  <input suppressHydrationWarning type="hidden" name="id" value={t.id} />
                   <div className="flex gap-2">
                     <Input name="dueDate" type="date" defaultValue={ymd(t.dueAt)} required aria-label="New date" />
                     <Input name="dueTime" type="time" defaultValue="17:00" className="w-28" aria-label="Time" />
