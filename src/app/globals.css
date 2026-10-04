@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/*
+ * Durr & Zircon Operations — monochrome theme after the 21st.dev "SaaS
+ * template" (black) and "login form" (white). Two complete themes from one
+ * set of tokens: black is the default when the device prefers dark, white
+ * otherwise, and either can be chosen with the toggle (saved per browser).
+ * The only hues are status colours, always paired with a label.
+ */
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ── White theme ──────────────────────────────────────────────────────────── */
+:root {
+  --canvas: #ffffff;
+  --surface: #ffffff;
+  --surface-2: #f4f4f5;
+  --surface-sunk: #fafafa;
+  --line: #e5e7eb;
+  --line-strong: #d1d5db;
+  --ink: #111827;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --accent: #0a0a0a;
+  --accent-hover: #27272a;
+  --accent-soft: #f1f1f3;
+  --accent-ink: #111827;
+  --on-accent: #ffffff;
+  /* Bottom stop of the template's gradient button. */
+  --accent-fade: #3f3f46;
+  /* Headline gradient: solid ink fading to 60%. */
+  --heading-from: #111827;
+  --heading-to: rgb(17 24 39 / 0.6);
+  /* Light spill behind the dashboard frame (stands in for the template's glow image). */
+  --glow: rgb(17 24 39 / 0.07);
+  --pill-bg: rgb(243 244 246 / 0.8);
+  --header-bg: rgb(255 255 255 / 0.8);
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --warn: #9a5a00;
+  --warn-soft: #fdf3e1;
+  --ok: #1f7a46;
+  --ok-soft: #e7f4ec;
+  --info: #2b5a87;
+  --info-soft: #e8eff8;
+  --focus: #111827;
+  --shadow: 0 1px 2px rgb(17 24 39 / 0.04), 0 4px 16px -6px rgb(17 24 39 / 0.08);
+  --shadow-pop: 0 2px 6px rgb(17 24 39 / 0.08), 0 20px 48px -12px rgb(17 24 39 / 0.25);
+  color-scheme: light;
+}
+
+/* ── Black theme (values shared by the two selectors below) ───────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --canvas: #000000;
+    --surface: #0a0a0b;
+    --surface-2: #151518;
+    --surface-sunk: #060607;
+    --line: #1f2228;
+    --line-strong: #30343b;
+    --ink: #ffffff;
+    --ink-2: #9ca3af;
+    --ink-3: #7c8491;
+    --accent: #ffffff;
+    --accent-hover: #f3f4f6;
+    --accent-soft: #1b1b1f;
+    --accent-ink: #ffffff;
+    --on-accent: #000000;
+    --accent-fade: rgb(255 255 255 / 0.6);
+    --heading-from: #ffffff;
+    --heading-to: rgb(255 255 255 / 0.6);
+    --glow: rgb(255 255 255 / 0.13);
+    --pill-bg: rgb(31 41 55 / 0.5);
+    --header-bg: rgb(0 0 0 / 0.8);
+    --danger: #f87171;
+    --danger-soft: #2a1212;
+    --warn: #fbbf24;
+    --warn-soft: #2a1f08;
+    --ok: #4ade80;
+    --ok-soft: #0f2416;
+    --info: #93c5fd;
+    --info-soft: #111c2c;
+    --focus: #ffffff;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 8px 24px -10px rgb(0 0 0 / 0.8);
+    --shadow-pop: 0 2px 8px rgb(0 0 0 / 0.6), 0 24px 56px -12px rgb(0 0 0 / 0.9);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --canvas: #000000;
+  --surface: #0a0a0b;
+  --surface-2: #151518;
+  --surface-sunk: #060607;
+  --line: #1f2228;
+  --line-strong: #30343b;
+  --ink: #ffffff;
+  --ink-2: #9ca3af;
+  --ink-3: #7c8491;
+  --accent: #ffffff;
+  --accent-hover: #f3f4f6;
+  --accent-soft: #1b1b1f;
+  --accent-ink: #ffffff;
+  --on-accent: #000000;
+  --accent-fade: rgb(255 255 255 / 0.6);
+  --heading-from: #ffffff;
+  --heading-to: rgb(255 255 255 / 0.6);
+  --glow: rgb(255 255 255 / 0.13);
+  --pill-bg: rgb(31 41 55 / 0.5);
+  --header-bg: rgb(0 0 0 / 0.8);
+  --danger: #f87171;
+  --danger-soft: #2a1212;
+  --warn: #fbbf24;
+  --warn-soft: #2a1f08;
+  --ok: #4ade80;
+  --ok-soft: #0f2416;
+  --info: #93c5fd;
+  --info-soft: #111c2c;
+  --focus: #ffffff;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.6), 0 8px 24px -10px rgb(0 0 0 / 0.8);
+  --shadow-pop: 0 2px 8px rgb(0 0 0 / 0.6), 0 24px 56px -12px rgb(0 0 0 / 0.9);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Consolas, monospace;
+
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-sunk: var(--surface-sunk);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-fade: var(--accent-fade);
+  --color-on-accent: var(--on-accent);
+  --color-pill: var(--pill-bg);
+  --color-header: var(--header-bg);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-pop);
+
+  /* Fixed product scale, ratio ~1.15. */
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1.05rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.4rem;
+  --text-md: 1rem;
+  --text-md--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6rem;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.85rem;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 2.2rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+  letter-spacing: -0.015em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The template's headline: ink fading downward. */
+.text-heading-gradient {
+  background: linear-gradient(to bottom, var(--heading-from), var(--heading-from), var(--heading-to));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--canvas);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Leaflet: pull the map chrome into the palette. */
+.leaflet-container {
+  font: inherit;
+  background: var(--surface-2);
+}
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-pop);
+}
+.leaflet-popup-content-wrapper a {
+  color: var(--ink);
+  font-weight: 600;
+}
+.leaflet-control-attribution {
+  font-size: 10px;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translate(var(--tw-translate-x, 0), 4px) scale(0.98); }
+  to { opacity: 1; transform: translate(var(--tw-translate-x, 0), 0) scale(1); }
+}
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}

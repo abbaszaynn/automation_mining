@@ -1,0 +1,1871 @@
+{
+ "exportedAt": "2026-10-04T09:46:58.532Z",
+ "companies": [
+  {
+   "id": "durr-zircon",
+   "name": "Durr & Zircon Mines Consortium",
+   "status": "Operational",
+   "leadership": [
+    {
+     "name": "Tabish Hassan",
+     "title": "Chief Executive Officer (CEO)"
+    },
+    {
+     "name": "Daniyal Hassan",
+     "title": "Director"
+    },
+    {
+     "name": "Zain Abbas",
+     "title": "CEO & Director"
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Gemstones & Minerals",
+     "location": "Bagicha, Skardu",
+     "licenceHolder": "Durr Mines and Minerals (PVT) LTD",
+     "type": "Copper & Gemstones",
+     "status": "Operational",
+     "roadAccess": true,
+     "details": [
+      "Copper, vein exposed at surface",
+      "Snow White Marble",
+      "Ruby Gemstones",
+      "Lithium Indications",
+      "Quartz",
+      "Area: 20 Sq/Km, 4,942 Acres"
+     ]
+    },
+    {
+     "name": "Polymetallic Ores",
+     "location": "Gultari",
+     "licenceHolder": "Durr Mines and Minerals (PVT) LTD",
+     "type": "Complex Ores",
+     "status": "Exploratory Phase",
+     "details": [
+      "Copper",
+      "Gold",
+      "Molybdenum",
+      "Antimony",
+      "Lead",
+      "Gem Stones",
+      "Area: 20 Sq/Km, 4,942 Acres"
+     ]
+    },
+    {
+     "name": "Polymetallic Structure",
+     "location": "Kharmang",
+     "licenceHolder": "Durr Mines and Minerals (PVT) LTD",
+     "type": "Serpentine & Nephrite",
+     "status": "Exploratory Phase",
+     "roadAccess": true,
+     "details": [
+      "Serpentine",
+      "Nephrite Jade, initial samples recovered",
+      "Copper",
+      "Iron",
+      "Silver",
+      "Area: 9.90 Sq/Km"
+     ]
+    },
+    {
+     "name": "Placer Gold",
+     "location": "Skardu",
+     "licenceHolder": "Durr Mines and Minerals (PVT) LTD",
+     "type": "Placer Gold",
+     "status": "Operational",
+     "roadAccess": true,
+     "details": [
+      "Placer Gold",
+      "Black Sand",
+      "Riverbed Length: 26 km"
+     ]
+    },
+    {
+     "name": "Hilal Abad Polymetallic Complex",
+     "location": "Hilal Abad",
+     "licenceHolder": "Zircon Mines (PVT) LTD",
+     "type": "Premium Nephrite Jade",
+     "status": "Operational",
+     "roadAccess": true,
+     "details": [
+      "Premium Nephrite Jade",
+      "Serpentine",
+      "Copper",
+      "Area: 9.97 Sq/Km"
+     ]
+    },
+    {
+     "name": "Shigar Copper Deposit",
+     "location": "Shigar",
+     "licenceHolder": "Zircon Mines (PVT) LTD",
+     "type": "Polymetallic & Gemstones",
+     "status": "Exploratory Phase",
+     "details": [
+      "Gold",
+      "Lead",
+      "Lithium",
+      "Copper",
+      "Gem Stones",
+      "Area: 8.87 Sq/Km"
+     ]
+    },
+    {
+     "name": "Gojal Antimony Deposit",
+     "location": "Gojal, Hunza",
+     "licenceHolder": "Zircon Mines (PVT) LTD",
+     "type": "Antimony",
+     "status": "Exploratory Phase",
+     "details": [
+      "Antimony",
+      "Molybdenum indications",
+      "Exploration License",
+      "Area: 10 sq/km"
+     ]
+    },
+    {
+     "name": "Ishkoman Granite Deposit",
+     "location": "Ishkoman, Ghizar",
+     "licenceHolder": "Zircon Mines (PVT) LTD",
+     "type": "Antimony & Granite",
+     "status": "Exploratory Phase",
+     "details": [
+      "Antimony",
+      "Granite",
+      "Reconnaissance License",
+      "Area: 10 sq/km"
+     ]
+    }
+   ],
+   "locations": [
+    {
+     "name": "Durr Copper Mine (Gultari)",
+     "polygon": [
+      {
+       "lat": 34.746706,
+       "lng": 75.63001
+      },
+      {
+       "lat": 34.740339,
+       "lng": 75.644094
+      },
+      {
+       "lat": 34.721708,
+       "lng": 75.661562
+      },
+      {
+       "lat": 34.70137,
+       "lng": 75.671159
+      },
+      {
+       "lat": 34.698445,
+       "lng": 75.686172
+      },
+      {
+       "lat": 34.692636,
+       "lng": 75.69413
+      },
+      {
+       "lat": 34.683967,
+       "lng": 75.685651
+      },
+      {
+       "lat": 34.689811,
+       "lng": 75.657918
+      },
+      {
+       "lat": 34.692394,
+       "lng": 75.611105
+      },
+      {
+       "lat": 34.704402,
+       "lng": 75.607838
+      },
+      {
+       "lat": 34.703439,
+       "lng": 75.646978
+      },
+      {
+       "lat": 34.737789,
+       "lng": 75.629405
+      },
+      {
+       "lat": 34.744648,
+       "lng": 75.624278
+      }
+     ]
+    },
+    {
+     "name": "Bagicha Marble Mine",
+     "polygon": [
+      {
+       "lat": 35.606778,
+       "lng": 75.374582
+      },
+      {
+       "lat": 35.611378,
+       "lng": 75.356035
+      },
+      {
+       "lat": 35.603268,
+       "lng": 75.343413
+      },
+      {
+       "lat": 35.558972,
+       "lng": 75.346333
+      },
+      {
+       "lat": 35.556753,
+       "lng": 75.397472
+      },
+      {
+       "lat": 35.570902,
+       "lng": 75.398565
+      },
+      {
+       "lat": 35.575398,
+       "lng": 75.383905
+      },
+      {
+       "lat": 35.599013,
+       "lng": 75.373735
+      }
+     ]
+    },
+    {
+     "name": "Mahdi Abad Kharmang",
+     "polygon": [
+      {
+       "lat": 35.132248,
+       "lng": 75.93232
+      },
+      {
+       "lat": 35.083869,
+       "lng": 75.966824
+      },
+      {
+       "lat": 35.092,
+       "lng": 75.980235
+      },
+      {
+       "lat": 35.098453,
+       "lng": 75.979636
+      },
+      {
+       "lat": 35.135057,
+       "lng": 75.950661
+      },
+      {
+       "lat": 35.132248,
+       "lng": 75.93232
+      }
+     ]
+    },
+    {
+     "name": "Placer Gold Skardu",
+     "polygon": [
+      {
+       "lat": 35.680232,
+       "lng": 75.260285
+      },
+      {
+       "lat": 35.679916,
+       "lng": 75.262345
+      },
+      {
+       "lat": 35.678936,
+       "lng": 75.263429
+      },
+      {
+       "lat": 35.67772,
+       "lng": 75.264904
+      },
+      {
+       "lat": 35.67752,
+       "lng": 75.265746
+      },
+      {
+       "lat": 35.677711,
+       "lng": 75.266245
+      },
+      {
+       "lat": 35.676456,
+       "lng": 75.267168
+      },
+      {
+       "lat": 35.676178,
+       "lng": 75.267919
+      },
+      {
+       "lat": 35.67538,
+       "lng": 75.268847
+      },
+      {
+       "lat": 35.675389,
+       "lng": 75.269727
+      },
+      {
+       "lat": 35.673005,
+       "lng": 75.270537
+      },
+      {
+       "lat": 35.665258,
+       "lng": 75.282011
+      },
+      {
+       "lat": 35.664291,
+       "lng": 75.283298
+      },
+      {
+       "lat": 35.664265,
+       "lng": 75.284425
+      },
+      {
+       "lat": 35.661806,
+       "lng": 75.286206
+      },
+      {
+       "lat": 35.660978,
+       "lng": 75.287848
+      },
+      {
+       "lat": 35.656846,
+       "lng": 75.289897
+      },
+      {
+       "lat": 35.656454,
+       "lng": 75.290809
+      },
+      {
+       "lat": 35.654153,
+       "lng": 75.292815
+      },
+      {
+       "lat": 35.651572,
+       "lng": 75.292847
+      },
+      {
+       "lat": 35.649183,
+       "lng": 75.292772
+      },
+      {
+       "lat": 35.648181,
+       "lng": 75.293931
+      },
+      {
+       "lat": 35.646699,
+       "lng": 75.295658
+      },
+      {
+       "lat": 35.64744,
+       "lng": 75.29657
+      },
+      {
+       "lat": 35.645652,
+       "lng": 75.298491
+      },
+      {
+       "lat": 35.645609,
+       "lng": 75.299746
+      },
+      {
+       "lat": 35.64342,
+       "lng": 75.303608
+      },
+      {
+       "lat": 35.639846,
+       "lng": 75.308683
+      },
+      {
+       "lat": 35.635833,
+       "lng": 75.311982
+      },
+      {
+       "lat": 35.631268,
+       "lng": 75.313028
+      },
+      {
+       "lat": 35.628739,
+       "lng": 75.314112
+      },
+      {
+       "lat": 35.627021,
+       "lng": 75.314916
+      },
+      {
+       "lat": 35.624873,
+       "lng": 75.317953
+      },
+      {
+       "lat": 35.623786,
+       "lng": 75.318339
+      },
+      {
+       "lat": 35.622098,
+       "lng": 75.320753
+      },
+      {
+       "lat": 35.621505,
+       "lng": 75.320705
+      },
+      {
+       "lat": 35.619204,
+       "lng": 75.31762
+      },
+      {
+       "lat": 35.615186,
+       "lng": 75.318344
+      },
+      {
+       "lat": 35.613882,
+       "lng": 75.318135
+      },
+      {
+       "lat": 35.612709,
+       "lng": 75.318779
+      },
+      {
+       "lat": 35.610902,
+       "lng": 75.318578
+      },
+      {
+       "lat": 35.60927,
+       "lng": 75.316247
+      },
+      {
+       "lat": 35.60601,
+       "lng": 75.315195
+      },
+      {
+       "lat": 35.60606,
+       "lng": 75.311633
+      },
+      {
+       "lat": 35.60055,
+       "lng": 75.310056
+      },
+      {
+       "lat": 35.600512,
+       "lng": 75.311698
+      },
+      {
+       "lat": 35.605331,
+       "lng": 75.312181
+      },
+      {
+       "lat": 35.605662,
+       "lng": 75.315936
+      },
+      {
+       "lat": 35.60957,
+       "lng": 75.317395
+      },
+      {
+       "lat": 35.611105,
+       "lng": 75.319369
+      },
+      {
+       "lat": 35.615759,
+       "lng": 75.319047
+      },
+      {
+       "lat": 35.619129,
+       "lng": 75.318751
+      },
+      {
+       "lat": 35.621955,
+       "lng": 75.32203
+      },
+      {
+       "lat": 35.62792,
+       "lng": 75.315142
+      },
+      {
+       "lat": 35.636584,
+       "lng": 75.31247
+      },
+      {
+       "lat": 35.64213,
+       "lng": 75.307589
+      },
+      {
+       "lat": 35.642181,
+       "lng": 75.305765
+      },
+      {
+       "lat": 35.645598,
+       "lng": 75.300808
+      },
+      {
+       "lat": 35.646193,
+       "lng": 75.298394
+      },
+      {
+       "lat": 35.646672,
+       "lng": 75.298222
+      },
+      {
+       "lat": 35.64778,
+       "lng": 75.296345
+      },
+      {
+       "lat": 35.647204,
+       "lng": 75.29539
+      },
+      {
+       "lat": 35.654303,
+       "lng": 75.293148
+      },
+      {
+       "lat": 35.658921,
+       "lng": 75.289596
+      },
+      {
+       "lat": 35.661243,
+       "lng": 75.288191
+      },
+      {
+       "lat": 35.664852,
+       "lng": 75.284328
+      },
+      {
+       "lat": 35.675848,
+       "lng": 75.269963
+      },
+      {
+       "lat": 35.678088,
+       "lng": 75.266272
+      },
+      {
+       "lat": 35.681081,
+       "lng": 75.261412
+      },
+      {
+       "lat": 35.681987,
+       "lng": 75.258815
+      },
+      {
+       "lat": 35.680232,
+       "lng": 75.260285
+      }
+     ]
+    },
+    {
+     "name": "Hilal Abad Site",
+     "polygon": [
+      {
+       "lat": 35.088692,
+       "lng": 76.039939
+      },
+      {
+       "lat": 35.088201,
+       "lng": 76.040512
+      },
+      {
+       "lat": 35.089571,
+       "lng": 76.0456
+      },
+      {
+       "lat": 35.072599,
+       "lng": 76.050061
+      },
+      {
+       "lat": 35.076076,
+       "lng": 76.064473
+      },
+      {
+       "lat": 35.072071,
+       "lng": 76.083283
+      },
+      {
+       "lat": 35.099896,
+       "lng": 76.075174
+      },
+      {
+       "lat": 35.107625,
+       "lng": 76.049661
+      },
+      {
+       "lat": 35.091198,
+       "lng": 76.039591
+      },
+      {
+       "lat": 35.088692,
+       "lng": 76.039939
+      }
+     ]
+    },
+    {
+     "name": "Shigar Site",
+     "polygon": [
+      {
+       "lat": 35.637525,
+       "lng": 75.902132
+      },
+      {
+       "lat": 35.648217,
+       "lng": 75.903757
+      },
+      {
+       "lat": 35.660553,
+       "lng": 75.843197
+      },
+      {
+       "lat": 35.680868,
+       "lng": 75.787099
+      },
+      {
+       "lat": 35.682053,
+       "lng": 75.798407
+      },
+      {
+       "lat": 35.677783,
+       "lng": 75.807913
+      },
+      {
+       "lat": 35.662842,
+       "lng": 75.843395
+      },
+      {
+       "lat": 35.660891,
+       "lng": 75.848296
+      },
+      {
+       "lat": 35.664673,
+       "lng": 75.847054
+      },
+      {
+       "lat": 35.66469,
+       "lng": 75.848609
+      },
+      {
+       "lat": 35.659531,
+       "lng": 75.851257
+      },
+      {
+       "lat": 35.66056,
+       "lng": 75.859433
+      },
+      {
+       "lat": 35.664176,
+       "lng": 75.860937
+      },
+      {
+       "lat": 35.660715,
+       "lng": 75.870378
+      },
+      {
+       "lat": 35.665075,
+       "lng": 75.876749
+      },
+      {
+       "lat": 35.668177,
+       "lng": 75.903434
+      },
+      {
+       "lat": 35.638013,
+       "lng": 75.905601
+      },
+      {
+       "lat": 35.637525,
+       "lng": 75.902132
+      }
+     ]
+    },
+    {
+     "name": "Gojal Antimony Site",
+     "polygon": [
+      {
+       "lat": 36.548798,
+       "lng": 74.956666
+      },
+      {
+       "lat": 36.53642,
+       "lng": 74.983949
+      },
+      {
+       "lat": 36.541902,
+       "lng": 74.988895
+      },
+      {
+       "lat": 36.542023,
+       "lng": 74.990955
+      },
+      {
+       "lat": 36.517574,
+       "lng": 74.980805
+      },
+      {
+       "lat": 36.50997,
+       "lng": 74.987658
+      },
+      {
+       "lat": 36.523243,
+       "lng": 75.000026
+      },
+      {
+       "lat": 36.499473,
+       "lng": 75.003443
+      },
+      {
+       "lat": 36.49899,
+       "lng": 75.00163
+      },
+      {
+       "lat": 36.488342,
+       "lng": 74.996787
+      },
+      {
+       "lat": 36.48845,
+       "lng": 74.995214
+      },
+      {
+       "lat": 36.505346,
+       "lng": 74.986288
+      },
+      {
+       "lat": 36.509056,
+       "lng": 74.988082
+      },
+      {
+       "lat": 36.510988,
+       "lng": 74.984547
+      },
+      {
+       "lat": 36.511988,
+       "lng": 74.982664
+      },
+      {
+       "lat": 36.533886,
+       "lng": 74.971214
+      },
+      {
+       "lat": 36.53292,
+       "lng": 74.968703
+      },
+      {
+       "lat": 36.547858,
+       "lng": 74.956429
+      },
+      {
+       "lat": 36.548798,
+       "lng": 74.956666
+      }
+     ]
+    },
+    {
+     "name": "Ishkoman Granite Site",
+     "polygon": [
+      {
+       "lat": 35.973216,
+       "lng": 72.707464
+      },
+      {
+       "lat": 35.967071,
+       "lng": 72.73336
+      },
+      {
+       "lat": 35.945915,
+       "lng": 72.769755
+      },
+      {
+       "lat": 35.949822,
+       "lng": 72.784703
+      },
+      {
+       "lat": 35.950645,
+       "lng": 72.784345
+      },
+      {
+       "lat": 35.951208,
+       "lng": 72.774913
+      },
+      {
+       "lat": 35.95849,
+       "lng": 72.756798
+      },
+      {
+       "lat": 35.969402,
+       "lng": 72.761606
+      },
+      {
+       "lat": 35.969525,
+       "lng": 72.786187
+      },
+      {
+       "lat": 35.956067,
+       "lng": 72.772847
+      },
+      {
+       "lat": 35.951561,
+       "lng": 72.775014
+      },
+      {
+       "lat": 35.95682,
+       "lng": 72.813186
+      },
+      {
+       "lat": 35.951887,
+       "lng": 72.814517
+      },
+      {
+       "lat": 35.945449,
+       "lng": 72.78118
+      },
+      {
+       "lat": 35.928108,
+       "lng": 72.793093
+      },
+      {
+       "lat": 35.954348,
+       "lng": 72.741869
+      },
+      {
+       "lat": 35.956148,
+       "lng": 72.74303
+      },
+      {
+       "lat": 35.972063,
+       "lng": 72.708513
+      },
+      {
+       "lat": 35.973216,
+       "lng": 72.707464
+      }
+     ]
+    }
+   ],
+   "documents": [
+    {
+     "id": "doc-topography-bagicha",
+     "title": "Topography Map - Bagicha",
+     "url": "#",
+     "type": "Map"
+    },
+    {
+     "id": "doc-topography-gultari",
+     "title": "Topography Map - Gultari",
+     "url": "#",
+     "type": "Map"
+    },
+    {
+     "id": "doc-durr-incorporation",
+     "title": "Incorporation Letter",
+     "url": "/documents/durr-mines-incorporation-letter.pdf",
+     "type": "License",
+     "access": "view"
+    },
+    {
+     "id": "doc-zircon-incorporation",
+     "title": "Incorporation Letter",
+     "url": "/documents/zircon-mines-incorporation-letter.pdf",
+     "type": "License",
+     "access": "view"
+    }
+   ]
+  },
+  {
+   "id": "earth-lux-mines",
+   "name": "Earth Lux Mines & Minerals (PVT) LTD",
+   "status": "Exploratory Phase",
+   "leadership": [
+    {
+     "name": "Tabish Hassan",
+     "title": "Chief Executive Officer (CEO)"
+    },
+    {
+     "name": "Sabih Uddin",
+     "title": "Director"
+    },
+    {
+     "name": "Wajid Khan",
+     "title": "Director"
+    },
+    {
+     "name": "Saqlain Alam",
+     "title": "Director"
+    }
+   ],
+   "deposits": [
+    {
+     "name": "Polymetallic Ores",
+     "location": "Jutial Nala, Gilgit",
+     "licenceHolder": "Earth Lux Mines & Minerals (PVT) LTD",
+     "type": "Copper & Lead",
+     "status": "Operational",
+     "details": [
+      "Mineralised Copper Veins",
+      "Lead Deposits",
+      "Silver",
+      "Area: 9.97 Sq/Km, 2,471 Acres"
+     ]
+    },
+    {
+     "name": "Construction & Precious Stones",
+     "location": "Gupis, Ghizer",
+     "licenceHolder": "Earth Lux Mines & Minerals (PVT) LTD",
+     "type": "Copper & Dimension Stone",
+     "status": "Exploratory Phase",
+     "details": [
+      "Copper",
+      "Granite",
+      "Premium Marble",
+      "Area: 10 Sq/Km, 2,471 Acres"
+     ]
+    }
+   ],
+   "locations": [
+    {
+     "name": "Jutial Nala Mine",
+     "polygon": [
+      {
+       "lat": 35.856249,
+       "lng": 74.29407
+      },
+      {
+       "lat": 35.882175,
+       "lng": 74.317519
+      },
+      {
+       "lat": 35.868325,
+       "lng": 74.358017
+      },
+      {
+       "lat": 35.856166,
+       "lng": 74.354147
+      },
+      {
+       "lat": 35.865098,
+       "lng": 74.325441
+      },
+      {
+       "lat": 35.849004,
+       "lng": 74.316212
+      },
+      {
+       "lat": 35.856249,
+       "lng": 74.29407
+      }
+     ]
+    },
+    {
+     "name": "Opposite Gupis Mine",
+     "polygon": [
+      {
+       "lat": 36.264768,
+       "lng": 73.46114
+      },
+      {
+       "lat": 36.254223,
+       "lng": 73.49554
+      },
+      {
+       "lat": 36.244428,
+       "lng": 73.466853
+      },
+      {
+       "lat": 36.233142,
+       "lng": 73.459915
+      },
+      {
+       "lat": 36.246712,
+       "lng": 73.423405
+      },
+      {
+       "lat": 36.264768,
+       "lng": 73.46114
+      }
+     ]
+    }
+   ],
+   "documents": [
+    {
+     "id": "doc-topography-jutial",
+     "title": "Topography Map - Jutial Nala",
+     "url": "#",
+     "type": "Map"
+    },
+    {
+     "id": "doc-report-jutial",
+     "title": "Geological Report - Jutial Nala",
+     "url": "#",
+     "type": "Geological Report"
+    },
+    {
+     "id": "doc-report-gupis",
+     "title": "Geological Report - Gupis",
+     "url": "#",
+     "type": "Geological Report"
+    }
+   ]
+  }
+ ],
+ "news": [
+  {
+   "id": "pakistan-us-critical-minerals-partnership",
+   "title": "What the $500 Million Pakistan-US Minerals Deal Means for Gilgit Baltistan",
+   "excerpt": "US Strategic Metals and Pakistan signed a framework in September 2025 covering exploration through refining. The first shipment, in October 2025, was antimony, copper concentrate and rare earths, the same commodities held under licence across our own concessions.",
+   "content": "In September 2025, Pakistan and US Strategic Metals signed two memoranda of understanding covering the full mineral value chain, from exploration through refining, backing a $500 million partnership framework. The first shipment moved in October 2025: antimony, copper concentrate, and rare earth elements including neodymium and praseodymium. The US side has been explicit about why: reducing dependence on a small number of existing suppliers for materials it considers critical to national security, clean energy, and advanced manufacturing.\n\nWhat makes this relevant to Gilgit Baltistan specifically is the commodity list. Antimony, copper, and gold, three of the minerals this partnership is built to develop and refine domestically rather than export as raw ore, are exactly what several of our own licensed concessions carry. Gultari and the Gojal tehsil of Hunza hold our antimony, Shigar and Kharmang carry copper alongside a gold indication, and Skardu holds a licensed placer gold operation. None of that is coincidence: the same geology that put Gilgit-Baltistan on the map for these minerals is what drew a $500 million US partnership to Pakistan in the first place.\n\nFor a US investor, that partnership is a live, government-backed precedent rather than a speculative pitch. It also raises the practical question of where the next tranche of that supply actually comes from. Licensed, surveyed concessions with published area and licence status, rather than unlicensed artisanal extraction, are the more straightforward answer, and it is the model our concessions are built on. More detail on how a US company would actually structure a position is on our [United States market page](/markets/usa).",
+   "imageUrl": "/images/commodities/copper.webp",
+   "publishDate": "2026-08-10T10:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "saudi-reko-diq-gilgit-baltistan-copper-gold",
+   "title": "Saudi Arabia's Reko Diq Stake and What It Signals for Northern Pakistan's Copper-Gold Belt",
+   "excerpt": "Saudi Arabia is pursuing a 15% stake in Pakistan's Reko Diq copper-gold project, backed by a reported $540 million commitment. Our Shigar and Kharmang concessions carry the same commodity pairing, at a much earlier stage.",
+   "content": "Saudi Arabia's own mining sector had a record 2025: exploitation licences up 220 percent domestically and investment reaching $11.7 billion. That appetite has extended into Pakistan directly. The Kingdom has pursued a 15 percent stake in Reko Diq, Pakistan's copper-gold project in Balochistan, backed by a reported $540 million commitment, and the Saudi Fund for Development has signalled it may put over $100 million more into Pakistani mining infrastructure. Broader estimates put combined Saudi and UAE investment interest in Pakistan as high as $50 billion over five years, with mining one part of that.\n\nReko Diq is a copper-gold deposit at a scale most projects never reach, with reserves reported at 13.1 million tonnes of copper and 17.9 million ounces of gold and a mine life projected past three decades. Our own Shigar concession carries the same commodity pairing, copper ore with gold as a strong secondary indication, in the same Karakoram (Shyok) Suture structural belt that regional surveys have logged anomalous gold, platinum, silver, and copper values along. Kharmang, in the same district, adds copper, iron, and silver in a documented antimony corridor. Neither is Reko Diq in scale. Both sit in the same commodity category that just drew a nine-figure Saudi commitment.\n\nWhat that tells a Saudi investor is less about any single deal and more about risk appetite: Saudi capital is already comfortable underwriting Pakistani copper-gold mining risk at scale. An earlier-stage, licensed concession in the same commodity pairing is a different point on the same curve, not a different asset class. More on how that would actually be structured is on our [Saudi Arabia market page](/markets/saudi-arabia).",
+   "imageUrl": "/images/commodities/gold.webp",
+   "publishDate": "2026-08-14T10:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "serpentine-nephrite-kharmang-hilal-abad",
+   "title": "The Green Rock at Kharmang: Serpentine, Jade, and a Mineral Mars Rovers Look For",
+   "excerpt": "Serpentine turns up across both of our Kharmang licences, Hilal Abad and Mahdi Abad, alongside nephrite jade. It forms through a reaction that makes hydrogen out of rock and water, which is why NASA instruments have spent years hunting for it on Mars.",
+   "content": "Our field teams keep coming back from Kharmang with the same rock in their hands. It is green, sometimes waxy, sometimes fibrous, and it turns up across both of our licences there: Hilal Abad and Mahdi Abad. The rock is serpentine, and its story runs a long way past the valley it came from.\n\nSerpentine is less a single mineral than a family of them, and the way it forms is the interesting part. Deep rock rich in olivine and pyroxene meets water. The water does not simply wet the rock, it reacts with it, restructuring those minerals into something new and releasing hydrogen as it goes. Geologists call the process serpentinization. It is one of the few natural reactions that manufactures hydrogen from nothing more than rock and water.\n\nThat detail is why serpentine has an audience well outside mining. Hydrogen can feed certain kinds of microbial life. So when scientists look for places where life could plausibly have started, serpentine is one of the things they look for.\n\nThey have been looking on Mars. Researchers mapping magnesium-rich serpentine across the planet using data from the Compact Reconnaissance Imaging Spectrometer for Mars, the orbital instrument known as CRISM, identified it across 43 separate images in work published in Geophysical Research Letters in 2025. Those deposits sit in Noachian and Hesperian terrain, which is to say the oldest rock Mars still has, and their presence implies serpentinization was running there early in the planet's history. More recently the SuperCam instrument aboard the Perseverance rover picked out magnesium serpentine at three separate points along its traverse through Jezero crater: the Amalik outcrop, the Falcon Lake boulder field, and a spot the science team called Tablelands.\n\nNone of that makes the Kharmang rock extraordinary. It makes it familiar. The same reaction that left serpentine in a Baltistan valley left it in a Martian crater, and one of the most expensive machines ever landed on another world was built in part to go and find it.\n\nThere is a second reason we pay attention when serpentine appears, and this one is commercial. Nephrite jade tends to form near serpentinite, usually along contact zones where serpentinised rock meets something else. The two travel together. So when a licence produces serpentine, jade stops being a hopeful thing to look for and becomes a reasonable one. Both Hilal Abad and Mahdi Abad have produced both.\n\nIt is difficult to hold a piece of this rock and not think about how old the transaction is. The Quran describes what the earth holds in close to those terms, as provision placed rather than luck stumbled upon. Iron is named directly: \"And We sent down iron with its great might, benefits for humanity\" (Al-Hadid 57:25, in the translation of Dr. Mustafa Khattab). Copper appears beside it in the account of Dhul-Qarnayn sealing a mountain pass, where the instruction is to bring blocks of iron and then molten copper to pour over them (Al-Kahf 18:96). Serpentine is named nowhere in the text, and we are not going to pretend otherwise. What is named is the principle: that metal and stone in the ground are a benefit set there on purpose, and that working them is ordinary, honourable human labour rather than a trespass. For anyone mining in a Muslim society, that is not decoration on a company page. It is the baseline the work sits on.\n\nWhich brings us to the least romantic and most important fact about these two licences. You can drive to them. Road access reads like a footnote until you cost a project without it. Helicopter-supported exploration in the Karakoram can eat a budget before a single tonne of material moves. A licence a truck can reach changes the arithmetic on sampling, on bulk testing, and eventually on shipping anything at all. Hilal Abad and Mahdi Abad both have it.\n\nThe field identification of serpentine and nephrite at both sites is our own. The laboratory work behind it, along with boundary data and the full geological reporting, goes to verified investors and buyers through the investor desk rather than onto a public page. What is public sits on the [Hilal Abad concession page](/concessions/hilal-abad-polymetallic-complex), the [Mahdi Abad Kharmang concession page](/concessions/kharmang-polymetallic-structure), and the [nephrite jade commodity page](/commodities/nephrite-jade).",
+   "imageUrl": "/images/nephrite-1.jpg",
+   "publishDate": "2026-09-08T09:00:00Z",
+   "companyId": "zircon-mines"
+  },
+  {
+   "id": "best-mining-investment-opportunity-gilgit-baltistan-pakistan",
+   "title": "Best Investment Opportunity in Gilgit Baltistan, Pakistan: What Foreign Investors Ask Us",
+   "excerpt": "The questions foreign investors actually ask us about mining in Gilgit Baltistan, Pakistan, answered plainly, including the parts that should make you cautious.",
+   "content": "Most of what gets written about investing in Pakistan's minerals is either a government brochure or a warning. We sit somewhere in the middle. We hold ten licensed blocks in Gilgit Baltistan, so obviously we think the region deserves your time, but we also take the calls where investors ask the uncomfortable questions. These are those questions, with the answers we actually give.\n\n## Why do people call Gilgit Baltistan the best mining investment opportunity in Pakistan?\n\nMostly because of how little of it has been touched. The region's mines department puts its mining area at more than 43,000 square kilometres, and its Secretary of Minerals, Shahzeb Sheikh, said in February 2026 that much of it is still unexplored. About 1,840 square kilometres is under exploration licence and around 898 square kilometres under mining lease. That is roughly six percent of the ground. In most mining regions the good ground was pegged decades ago. Here a lot of it is still open.\n\nThe second reason is the mix. Copper, gold, antimony, lead, molybdenum, iron, nephrite jade, marble and granite all occur here. The same official figures put copper grades between 0.2 and 74 percent across nine valleys, and antimony between 50.4 and 81.5 percent at the better showings. Read the top of those ranges as individual samples, not deposits. The spread still tells you the geology is real.\n\n## Is the $8 trillion figure for Pakistan's minerals real?\n\nNot in any sense you should build a financial model on. Pakistan's government has valued its mineral resources at around $8 trillion. The Center for Strategic and International Studies, in an April 2026 analysis, pointed out that more than 95 percent of the country's mineral terrain is underexplored and that no internationally certified reserve estimates exist. So the honest version is this: the potential is large, the proof is thin, and anyone quoting you a trillion dollar number is selling something. Judge a specific block on its own evidence.\n\n## Can a foreigner own a mine in Pakistan?\n\nNot directly. Under the Gilgit-Baltistan Mining Concession Rules, a mineral title can only be granted to a company incorporated in Pakistan. In practice foreign investors come in one of three ways: a joint venture with a company that already holds the licence, a farm-in where you fund exploration in exchange for a share, or a Pakistani subsidiary that applies for its own title. Most choose one of the first two, because the ground is already permitted and the community agreements are already signed. Each route is explained on our [investment routes page](/invest).\n\n## Is it safe to invest in Gilgit Baltistan?\n\nThis is the question that matters most, so here is the careful answer. The security risks that dominate coverage of Pakistani mining are concentrated in Balochistan, where headline projects such as Reko Diq sit. CSIS noted in 2026 that terrorism there runs at about seven times the national average. Gilgit Baltistan is a different territory with a different risk picture, and the same valleys we work in host foreign climbers and trekkers every season. That does not make it risk free, and you should run your own assessment. For site visits we arrange the NOCs and security permissions ourselves, so you are not doing it alone.\n\n## What is the government doing to attract mining investment?\n\nMore than it was five years ago. The Special Investment Facilitation Council was set up in 2023 to bring in foreign investment by cutting across ministries. In 2025 Pakistan announced a National Minerals Harmonisation Framework meant to standardise rules between provinces, simplify licensing and add tax incentives. The catch, which CSIS also flagged, is that each province has to adopt it before it means much on the ground. Large international deals are happening regardless: a $500 million partnership with US Strategic Metals signed in September 2025, and Saudi Arabia pursuing a 15 percent stake in Reko Diq. What those deals mean for the north is on our [United States](/markets/usa) and [Saudi Arabia](/markets/saudi-arabia) pages.\n\n## What can I actually invest in here?\n\nWith us, four things. You can buy material: we quote copper, nephrite jade, placer gold, antimony, lead, quartz and granite FOB Karachi or CIF. You can take a joint venture or farm-in position in a specific licensed block. You can buy equity in the consortium. Or you can buy a whole company, because Earth Lux Mines & Minerals, which holds our Jutial Nala and Gupis blocks, is offered for outright acquisition. Every block, with its stage and area, is listed on the [concessions page](/concessions).\n\n## Which blocks are producing and which are early stage?\n\nFour of our ten are in operation. Hilal Abad in Kharmang produces premium nephrite jade alongside serpentine and copper, and the deposit is reachable by road. Bagicha in Skardu has copper with the vein exposed at surface, plus marble. Our placer gold licence runs 26 kilometres along the Skardu road. Jutial Nala near Gilgit city carries copper veins and lead. The other six, including Askoli in Shigar and Gultari, are at exploration stage, which means a cheaper entry and more geological risk. Neither is better. They suit different investors.\n\n## Why does road access matter so much?\n\nBecause in the Karakoram, access is a cost line. A block you can only reach on foot or by helicopter can burn through an exploration budget before any material moves. A block a truck can reach changes the cost of sampling, bulk testing and eventually shipping. Hilal Abad, Mahdi Abad, Bagicha and the Skardu placer licence all have it. When you compare opportunities in Gilgit Baltistan, ask about access before you ask about grade.\n\n## How do I check that a mining company in Gilgit Baltistan is genuine?\n\nAsk for the licence stage and number, and the incorporation certificate behind it. Ask whether the grades come from an independent laboratory or from the operator's own estimate, and ask to take split samples for your own assay. Ask to see signed community agreements rather than assurances that relations are good. There is a longer checklist in our guide to [mining companies in Gilgit Baltistan](/guides/mining-companies-gilgit-baltistan), and it applies to us as much as to anyone.\n\n## How do I start?\n\nSend a note through the [investor desk](/investor-desk) saying what you are after: material, a stake in a block, or a whole company. We share boundary coordinates, geological reports and assay data after an NDA, and we can arrange a site visit with the permissions handled. The serious conversations usually start with one block and one question, not a request for everything at once.",
+   "imageUrl": "/blogs/b1.jpeg",
+   "publishDate": "2026-09-10T08:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "mines-of-gilgit-baltistan-pakistan-minerals-guide",
+   "title": "Discover the Mines of Gilgit Baltistan, Pakistan: Every Major Mineral and Where It Is Found",
+   "excerpt": "Copper, gold, silver, iron, nephrite, antimony and more: where each is found in Gilgit Baltistan, how it compares with the rest of Pakistan, and which blocks hold it.",
+   "content": "If you are trying to work out what is actually in the ground in Gilgit Baltistan, most sources give you either one mineral or a long list with no locations. This is the version we wish we had when we started: each mineral, where it turns up in the region, how it fits into Pakistan's wider picture, and which of our own licensed blocks carry it. The regional figures come from the Gilgit Baltistan Secretary of Minerals, Shahzeb Sheikh, speaking in February 2026.\n\n## What minerals are found in Gilgit Baltistan?\n\nThe short list is copper, gold, silver, iron, lead, antimony, molybdenum, nephrite jade, serpentine, marble, granite, quartz and ruby, with a long tail of other gemstones and lithium indications in places. The region has more than 43,000 square kilometres of mining area and much of it is unexplored, which is why new occurrences still turn up every season.\n\n## Where is copper found in Gilgit Baltistan and Pakistan?\n\nIn Gilgit Baltistan the mines department lists copper in at least nine valleys: Ishkoman, Teru, Chalt, Yasin, Skardu, Shigar, Nagar, Diamer and Misgar, at grades between 0.2 and 74 percent. The top of that range is individual samples rather than a deposit average. Pakistan's large copper projects are further south, at Reko Diq and Saindak in the Chagai district of Balochistan, and that is where most national copper headlines come from. The north is earlier stage and more spread out. On our registry, copper shows up at Hilal Abad, Mahdi Abad, Bagicha (where the vein is exposed at surface), Jutial Nala, Askoli in Shigar, Gultari and Gupis. Supply terms are on the [copper page](/commodities/copper-concentrate).\n\n## Is there gold in Gilgit Baltistan?\n\nYes, in two very different forms. Placer gold sits in river sand, and the mines department says almost every river and stream in the region carries some. Hard-rock gold sits in ore, usually alongside copper. Placer is the quick one: washing and concentration instead of drilling and milling. Hard rock takes longer and can be much larger. Our [placer gold licence](/commodities/placer-gold) covers 26 kilometres of riverbed along the Skardu road and is producing, while our hard-rock gold at Askoli and Gultari is at exploration stage and covered on the [gold page](/commodities/gold). There is more in our piece on [placer gold mining in Pakistan](/news/placer-gold-mining-pakistan-gilgit-baltistan).\n\n## Where is silver found in Gilgit Baltistan?\n\nSilver here mostly travels with other metals rather than forming deposits of its own. It shows up alongside copper and lead in polymetallic ground. On our registry that means Jutial Nala near Gilgit, where it sits with copper veins and lead, and the Mahdi Abad block in Kharmang. For a buyer, silver in this region is usually a credit inside a lead or copper concentrate, not a separate product.\n\n## Is there iron ore in Gilgit Baltistan?\n\nYes. The mines department reports iron at between 1 and 60.9 percent in Ishkoman, Sadpara, Chalt and Kharmang. Iron is a bulk commodity, so what makes or breaks it is transport cost, and that is where road access decides almost everything. Our Mahdi Abad block in Kharmang carries iron alongside copper, silver and serpentine.\n\n## Where does nephrite jade come from in Pakistan?\n\nGilgit Baltistan is the main source, with nephrite recorded in Ghizer and Kharmang among other places. Nephrite tends to form beside serpentinite, so where you find serpentine, nephrite becomes a sensible thing to look for. That is exactly how it went at our Hilal Abad block, where premium nephrite is now the main target. People who have handled nephrite for more than two decades have signed off on the Hilal Abad samples, and they have passed with buyers in China too. We have also recovered first nephrite samples at Mahdi Abad. Terms are on the [nephrite jade page](/commodities/nephrite-jade), and the geology is in our story on [serpentine and jade at Kharmang](/news/serpentine-nephrite-kharmang-hilal-abad).\n\n## Where is antimony found in Pakistan?\n\nGilgit Baltistan holds some of the highest-grade antimony in the country. The mines department lists showings of 50.4 to 81.5 percent at Darkot, Chupurson, Kharmang and Astak. Antimony is a critical mineral used in flame retardants, batteries and semiconductors, and it was part of the first shipment under the Pakistan and US Strategic Metals partnership in October 2025. Our antimony sits at Gultari, Gojal in Hunza and Ishkoman. Terms are on the [antimony page](/commodities/antimony-concentrate).\n\n## What about lead, molybdenum and lithium?\n\nLead is recorded at Tangir, Kargah, Shigar and Skardu, and our blocks carry it at Jutial Nala, Gultari and Askoli in Shigar. Molybdenum occurs in Hunza, Skardu, Chilas and Astore, and we have indications at Gojal and Gultari. Lithium is the one people ask about most and the one we are most careful with. We have indications at Bagicha and Askoli, not a defined resource, and we will not describe it as more than that until the assays say otherwise.\n\n## Which marble, granite and gemstones come from Gilgit Baltistan?\n\nDimension stone is one of the region's steadier businesses. White marble runs along a belt through Ghizer, and granite is quarried for construction and cladding. Our Gupis, Ishkoman and Bagicha blocks carry granite and marble, including snow white marble at Bagicha. Gemstones are the region's oldest trade, and at Bagicha ruby comes out of the marble alongside quartz. Stone supply is covered on the [granite and marble page](/commodities/granite-dimension-stone).\n\n## What is serpentine and why does it matter?\n\nSerpentine is a green rock that forms when water reacts with deep, olivine-rich rock, and the reaction gives off hydrogen. That is why instruments on Mars have been used to look for it. For a miner it matters for a more practical reason: it points toward nephrite. We have found it at both Hilal Abad and Mahdi Abad in Kharmang.\n\n## Who holds the mining licences in Gilgit Baltistan?\n\nThe Mines and Minerals Department keeps a public register of title holders, with close to 500 entries across the region. Our own ten blocks are held by three registered companies: Durr Mines and Minerals, Zircon Mines, and Earth Lux Mines & Minerals. Every block, with its stage, area and holder, is on the [concessions page](/concessions), and our guide to [mining companies in Gilgit Baltistan](/guides/mining-companies-gilgit-baltistan) explains how licences work here.\n\n## Is Gilgit Baltistan better than the rest of Pakistan for mining?\n\nIt depends on what you want. Balochistan has the giants, Reko Diq and Saindak, and also the security problems that dominate the headlines. Khyber Pakhtunkhwa has gemstones, some placer gold and industrial minerals. Gilgit Baltistan has the widest spread of metals and stone in a single region, the least explored ground, and a security picture that is generally calmer than Balochistan's, though not risk free. For an investor who wants early access to underexplored ground rather than a small stake in a giant project, the north usually fits better. Our piece on [investing in Gilgit Baltistan](/news/best-mining-investment-opportunity-gilgit-baltistan-pakistan) goes through the practical questions.",
+   "imageUrl": "/images/gilgit-map-zoom.jpg",
+   "publishDate": "2026-09-10T09:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "placer-gold-mining-pakistan-gilgit-baltistan",
+   "title": "Placer Gold Mining in Pakistan and Gilgit Baltistan: How It Works and Where the Gold Is",
+   "excerpt": "Where placer gold is found in Pakistan and Gilgit Baltistan, how it is mined today, why most of it is still done by hand, and what a modern operation looks like.",
+   "content": "Stand beside almost any river in Gilgit Baltistan for long enough and you will see someone washing sand for gold. It is one of the oldest jobs in the Karakoram. It is also, commercially, one of the least developed. Here is what placer gold mining in Pakistan actually involves, where the gold is, and what we are doing with our own 26 kilometre licence on the Skardu road.\n\n## What is placer gold?\n\nPlacer gold is gold that erosion has already broken out of its host rock and water has carried downstream. Gold is heavy, so it settles wherever the current slows: inside bends, behind boulders, and in the black sand layers on the riverbed. You do not need to drill or crush rock to reach it. You need to move and wash a great deal of sediment and catch the heavy fraction.\n\n## Where is placer gold found in Pakistan?\n\nMostly in the north. The Gilgit Baltistan mines department says almost every river and stream in the region carries placer gold, with the Indus and Gilgit rivers and their tributaries the best known. Bagrot valley near Gilgit and Shimshal in upper Hunza have both been the subject of published geological research on their placer deposits. Further south, Khyber Pakhtunkhwa has placer occurrences in valleys such as Kund, Alladher and Beka along the Indus suture zone.\n\n## How is placer gold mined in Gilgit Baltistan today?\n\nMostly by hand. Families work the riverbanks with pans, sluices and simple tools, often in the season when water levels drop. Abdul Bashir, a chief geologist at Koh-e-Daleel Minerals, told The Nation in 2024 that the work still runs on conventional panning and rudimentary tools, with mercury used generously to pull the gold out of the concentrate. That mercury ends up in the rivers, which is a real problem for everyone living downstream.\n\n## Why hasn't placer gold in Pakistan been developed properly?\n\nThree reasons come up again and again. There has never been systematic exploration, so nobody can say with confidence how much gold a given stretch of river holds, and the same 2024 report said the exact potential has never been identified for lack of modern exploration methods. There is very little mechanisation, so recovery rates stay low. And much of the work happens outside formal licensing, which means no one invests in equipment and no one is accountable for the mercury.\n\n## How much gold can a placer operation recover?\n\nAnyone who gives you a confident number without testing that exact stretch of river is guessing. Grade changes from one bend to the next. The honest method is bulk sampling: dig and process a measured volume from several points and see what it actually yields. That is what we do before we talk tonnage with anyone, and it is why we share recovery data after an NDA rather than publishing a headline figure.\n\n## What does a modern placer gold operation look like?\n\nExcavators or small dredges to move sediment, trommels to screen out boulders, and sluices and jigs to concentrate the heavy fraction, with gold then separated by gravity rather than mercury. It remains a fairly low-capital business compared with hard-rock mining, and it reaches production much faster. The main costs are fuel, equipment, and getting both to site, which is why access is the first thing to check on any placer ground.\n\n## Where is Durr & Zircon's placer gold licence?\n\nOur placer gold licence covers 26 kilometres of riverbed in Skardu, with gold carried in black sand, and it runs along the Skardu road. It is one of our four producing blocks and is held by Durr Mines and Minerals. Being on the road means equipment, fuel and material move by truck, which removes the single largest cost in remote Karakoram work. Details are on the [Skardu placer gold concession page](/concessions/skardu-placer-gold), and supply terms are on the [placer gold page](/commodities/placer-gold).\n\n## Is placer gold mining legal in Pakistan?\n\nYes, under licence. In Gilgit Baltistan mineral titles are granted by the Mines and Minerals Department under the 2016 concession rules, and only to locally incorporated companies. A foreign investor comes in through a joint venture or farm-in with a licence holder. The stages are explained in our [licensing guide](/guides/mining-licence-gilgit-baltistan).\n\n## How do I invest in placer gold in Pakistan?\n\nYou can buy gold concentrate or dore from us, quoted FOB Karachi or CIF with assay available, or you can take a joint venture position in the operation itself. Start at the [investor desk](/investor-desk) and tell us which of the two you have in mind.",
+   "imageUrl": "/images/commodities/placer-gold-new.webp",
+   "publishDate": "2026-09-09T10:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "rare-earth-metals-mining-pakistan-gilgit-baltistan",
+   "title": "Rare Earth Metals in Pakistan and Gilgit Baltistan: What Is Real and What Is Hype",
+   "excerpt": "Where rare earth elements have actually been found in Pakistan, what Gilgit Baltistan does and does not have, and what the 2025 US shipment really tells investors.",
+   "content": "Rare earths are the most searched mineral topic in Pakistan right now, and the most exaggerated. Trillion dollar figures get repeated without a source in sight. We do not hold a rare earth licence ourselves, which puts us in a reasonable position to give you a straight picture: where they have been found, what is still unproven, and which related minerals in Gilgit Baltistan are genuinely in play.\n\n## What are rare earth metals?\n\nRare earth elements are a group of 17 metals, including neodymium, praseodymium, lanthanum and cerium. They go into the permanent magnets inside electric vehicle motors and wind turbines, into electronics, and into defence systems. They are not especially rare in the ground. What is rare is finding them concentrated enough to mine, and then separating them, which is chemically difficult and dominated by China.\n\n## Does Pakistan have rare earth deposits?\n\nPakistan has rare earth occurrences, which is not the same thing as proven deposits. Reporting in The Friday Times in December 2025 listed the main known settings: granitic and pegmatite complexes in Chagai in Balochistan, rare earth bearing granites in Dir, Swat and Kohistan, and coastal placer sands in Sindh and Balochistan. None of these yet has an internationally certified reserve estimate. CSIS made the wider point in April 2026 that more than 95 percent of Pakistan's mineral terrain remains underexplored.\n\n## Has Pakistan actually exported rare earths?\n\nYes, and it was a meaningful first even if the volume was small. In October 2025 the first shipment under the $500 million partnership between Pakistan and US Strategic Metals included rare earth elements, among them neodymium and praseodymium, alongside antimony and copper concentrate. It was more a statement of intent than a volume play, but it moved Pakistan from talking about rare earths to shipping them. The deal is covered on our [United States market page](/markets/usa).\n\n## Are there rare earth metals in Gilgit Baltistan?\n\nThis is where we want to be careful. The best documented rare earth settings in Pakistan are in Balochistan, northern Khyber Pakhtunkhwa and the coast. The north has the kind of geology where rare earths can occur, including granites and pegmatites, and it borders Kohistan, which is on the list. But we have not seen published evidence of a defined rare earth deposit in Gilgit Baltistan, and we would be suspicious of anyone claiming one without an assay to show you. None of our ten blocks is a rare earth licence.\n\n## What critical minerals does Gilgit Baltistan have instead?\n\nQuite a few, and they sit on the same government and buyer lists as rare earths. Antimony is the standout: the mines department lists grades of 50.4 to 81.5 percent at Darkot, Chupurson, Kharmang and Astak, and antimony travelled in the same October 2025 shipment to the US. Copper is on most critical mineral lists now because of electrification. Molybdenum occurs in Hunza, Skardu, Chilas and Astore, and lithium indications turn up in several places, including two of our blocks. If your mandate is critical minerals rather than rare earths specifically, the north is worth a serious look.\n\n## Can foreigners invest in rare earth mining in Pakistan?\n\nThrough the same routes as any other mineral: a joint venture or farm-in with a locally incorporated licence holder, or a Pakistani subsidiary of your own. Two practical issues are particular to rare earths. There is no domestic separation capacity, as The Friday Times noted, so anything mined leaves the country as concentrate. And federal and provincial rules are still being harmonised under the 2025 framework, so check which regime applies to the ground you are looking at before you commit.\n\n## How can I tell a real rare earth opportunity from hype?\n\nAsk for the assay, the laboratory that ran it, and exactly which elements were measured. Ask whether a figure is a grade in the rock or a value per tonne. Ask whether anyone has done metallurgical testing, because a rare earth deposit you cannot separate economically is just an interesting rock. And be very wary of any valuation in the trillions. Pakistan's own headline figure for all of its minerals combined is $8 trillion, and CSIS treats even that as aspirational.\n\n## Where should I start if I want critical minerals exposure in Pakistan?\n\nIf you want rare earths specifically, the documented ground is in Balochistan and Khyber Pakhtunkhwa, and those are the licence holders to talk to. If critical minerals more broadly is the goal, our [antimony](/commodities/antimony-concentrate) and [copper](/commodities/copper-concentrate) supply and our [concessions](/concessions) in Gilgit Baltistan are a reasonable place to begin. The [investor desk](/investor-desk) is the way in.",
+   "imageUrl": "/images/mo-1.jpg",
+   "publishDate": "2026-09-09T12:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "nephrite-jade-hilal-abad-gilgit-baltistan",
+   "title": "Nephrite Jade at Hilal Abad: White, Apple-Green and Deep Green, and What Buyers Are Asking Us",
+   "excerpt": "Photographs of the actual rough nephrite coming out of our Hilal Abad concession, and answers to what buyers and investors ask us most: which colours we have, how it compares to Pakistan's known nephrite belt further south, and how to see a physical sample.",
+   "content": "The photographs on this page are not stock images. They are rough nephrite jade pulled from our Hilal Abad concession in Kharmang, photographed on site the way our field team actually handles it. We are publishing them because the question we get asked most about this stone is some version of \"can I actually see one\", and the honest answer is yes, and here is what one looks like before anyone has done anything to it.\n\n## What colours of nephrite have you found at Hilal Abad?\n\nThree, so far. The pieces photographed here are apple-green, with paler patches running through the surface where the stone thins out toward translucent. Alongside that we have recovered a deeper, more saturated green, and separately a white nephrite. All three are field-identified by our own team. None of this is a laboratory assay, and we are not going to describe it as one. What we can say plainly is that we have handled all three colours ourselves, at the site, more than once.\n\n## Is Gilgit Baltistan actually a known source of nephrite jade?\n\nNot historically, no, and it is worth being straightforward about that rather than overselling it. Pakistan's established nephrite trade runs through Bajaur, Mohmand and Chitral in Khyber Pakhtunkhwa, where rough stone has been worked and exported for decades. Gilgit Baltistan does not have that track record. What it has, at Hilal Abad specifically, is a licensed concession where premium-grade nephrite has become the primary target following our own exploration, in ground that was originally filed for copper and iron. That makes this a genuinely new source rather than an extension of an existing one, which is a different story and a different opportunity than buying into an already-established supply chain.\n\n## Why does nephrite turn up at a site that was originally filed for copper and iron?\n\nGeology, not luck. Hilal Abad sits in ultramafic ground, the kind of olivine-rich rock that reacts with water to form serpentinite, and nephrite jade characteristically forms close to serpentinite, typically along the contact zones where it meets other rock. We have written the full geological explanation, including why the same reaction is something NASA instruments have gone looking for on Mars, in a separate piece on [serpentine at Kharmang](/news/serpentine-nephrite-kharmang-hilal-abad). The short version is that once serpentine turned up in our field work, nephrite became a reasonable thing to look for rather than a hopeful one, and that is exactly what happened.\n\n## What determines how valuable a piece of nephrite is?\n\nColour, translucency and toughness, in roughly that order for most buyers. Nephrite is denser and tougher than jadeite, which is part of why it has held a market independent of it for centuries. In Pakistan's established nephrite trade further south, rough stone has traded in the broad range of $16 to $100 per kilogram depending on quality, with finished pieces priced well above that. We are citing that range as context for how the wider Pakistani nephrite trade prices rough material, not as a quote for Hilal Abad stone specifically, and any buyer should expect final pricing to depend on the individual parcel, not a blanket figure.\n\n## Has anyone independent looked at these samples?\n\nYes, and we would be cautious of any operator who said otherwise. The vetting process, who carried it out and where buyer review happened, is laid out in full on the [nephrite jade commodity page](/commodities/nephrite-jade) rather than summarised twice here. What matters for this page is simpler: the rough stone photographed above is the same material that went through that process, not a separate showcase piece.\n\n## Can I get a physical sample before committing to anything?\n\nThat is the point of publishing these photographs rather than a rendering or a stock photo. Physical samples from Hilal Abad are available for inspection, and for serious buyers and investors we would expect nothing less than wanting to hold a piece before any commercial conversation goes further. Reach out through the [investor desk](/investor-desk) and we will arrange it.\n\n## Is Hilal Abad actually producing, or is this still exploration?\n\nIt is operational now, one of four producing blocks across our ten-concession registry. Getting equipment and people to it is a truck journey rather than a helicopter charter, and several of our earlier-stage blocks in the same district do not have that. Licence status, area and the rest of the mineral profile are on the [Hilal Abad concession page](/concessions/hilal-abad-polymetallic-complex).\n\n## Where can I see more photographs of the actual stone?\n\nOur [gallery](/gallery) carries specimen photography from across the registry, nephrite from Hilal Abad included, and it is updated as our own field photography comes in rather than sourced from stock libraries.",
+   "imageUrl": "/images/nephrite-hilal-abad-sample-1.jpg",
+   "publishDate": "2026-09-12T10:00:00Z",
+   "companyId": "zircon-mines"
+  },
+  {
+   "id": "gold-mining-gilgit-baltistan-sonewal-to-elaman-group",
+   "title": "Gold Mining in Gilgit Baltistan: The Sonewal Panners, an Unregulated Rush, and a $20 Million Kazakh Bet",
+   "excerpt": "Families have panned Gilgit Baltistan's rivers for gold for generations. Regulators are now warning about the machine-driven rush that followed them, and a Kazakh investor just committed $20 million on the strength of preliminary studies alone. Here is where a licensed, producing operation actually fits into that picture.",
+   "content": "Ask how long gold mining has gone on in Gilgit Baltistan and the honest answer is longer than any licence, ours included, has existed. What has changed recently is everything around that old practice: a genuine regulatory scramble, and a fresh nine-figure bet from Kazakhstan on ground nobody has fully proven yet. This is the fuller picture, not just our own piece of it.\n\n## Who were the original gold panners here?\n\nFamilies known as Sonewal in Shina and Mowaan in Brushaski have worked the riverbanks of Gilgit Baltistan for generations, moving from river to river the way nomadic herders move between pastures, timed to the winter months when water levels drop and more sediment is exposed. Reporting in Dawn in 2016 put the number at roughly 3,000 people earning a living this way, washing sand by hand with no modern equipment and selling what they recover directly to jewellers in Gilgit city. Some accounts trace the practice back further still, into local legend involving Alexander the Great and stories of gold-rich ground guarded by giant burrowing creatures, the kind of tale that tends to attach itself to a place people have genuinely found gold for a very long time.\n\n## Which rivers are actually involved?\n\nThe Indus and the Gilgit river carry the bulk of the documented activity, with the Shyok also named in the record. Our own licensed stretch runs along the Skardu road, and the district-by-district detail of where the wider trade has concentrated is on our [placer gold explainer](/news/placer-gold-mining-pakistan-gilgit-baltistan).\n\n## Has hand panning given way to machines?\n\nIn large part, yes, and that is precisely what has regulators worried. Recent reporting on Diamer district alone counted more than 300 excavators working the Indus riverbed there. That is a different scale of activity entirely from a family with a pan, and it is the shift that turned this from a quiet cultural practice into a live regulatory question.\n\n## What exactly are regulators worried about?\n\nDawn reported in August 2026 that Gilgit Baltistan's Environmental Protection Agency has flagged extensive, largely unregulated placer extraction as a genuine risk: oil and other material leaking from generators and machinery into rivers and streams, riverbank erosion threatening settlements and farmland, and river-flow alterations from makeshift protection walls built around extraction sites. WAPDA's Diamer-Bhasha Dam project formally raised concern about extraction between Basri and Raikot near Chilas, inside the dam's own reservoir area. GBEPA's own director, Khadim Hussain, was quoted saying the agency lacks the staff to monitor activity and enforce the law across the region. One operator was fined Rs 1 million and suspended in Nasirabad, Hunza, for violations. That is not us describing a problem to make our own position look better by comparison. That is the regulator's own account of the current state of the sector.\n\n## Where does a licensed operation sit against that backdrop?\n\nOn the right side of the paperwork, which in an unregulated sector is not a small thing. Our placer gold concession in Skardu is held under a formal mining lease, not informal riverbank extraction, and it appears as a named, licensed block on the government's own registry rather than as one of the activities GBEPA describes struggling to monitor. We are not going to claim environmental credentials we have not had independently verified. What we can say plainly is that operating under licence, with the compliance obligations that come with it, is a different category from the extraction this reporting describes, and that difference is exactly what a serious investor or buyer should be checking for before engaging with any operator in this sector.\n\n## Is real capital actually moving into this sector right now?\n\nYes, and recently. Kazakhstan's Elaman Group, led by founder and managing partner Azamat Utegenov, told Pakistan's Board of Investment in February 2026 that it plans to invest $20 million into placer gold in Gilgit Baltistan, with further phases to follow, after completing what the company itself described as preliminary studies. Read that carefully: a serious international investor is committing eight figures on the strength of preliminary work, not a producing asset. Our own placer licence is past that stage. It is operational now, not under study.\n\n## What does 'operational now' actually mean for this concession?\n\nA running placer operation on a licensed stretch of riverbed, reachable by road rather than requiring the kind of remote access that adds cost to everything from fuel to equipment transport. Area, licence status and how it fits alongside our other nine concessions are on the [Skardu placer gold concession page](/concessions/skardu-placer-gold), and the commercial terms for buying the gold itself are on our [placer gold commodity page](/commodities/placer-gold).\n\n## How do I buy from this operation or discuss investing in it?\n\nThrough the [investor desk](/investor-desk). Tell us whether you are after material, a stake in the operation, or simply want the documentation that shows this is a licensed lease rather than one of the extraction sites currently under regulatory scrutiny, and we will take it from there.",
+   "imageUrl": "/images/commodities/placer-gold-new.webp",
+   "publishDate": "2026-09-13T09:00:00Z",
+   "companyId": "durr-zircon"
+  },
+  {
+   "id": "how-to-invest-in-mining-sector-pakistan",
+   "title": "How Investors Can Invest in Pakistan's Mining Sector: Legal Routes, Geology, Returns and Risks",
+   "excerpt": "The practical side of investing in mining in Pakistan: the company structure you need, what the law says about taking profits home, what the geology of Gilgit Baltistan does and does not prove, how returns work in each route, and the risks worth pricing in.",
+   "content": "Most of what we get asked on calls from abroad is not whether Pakistan has minerals. It is how the money actually moves: what company you need, whether profits can leave the country, and what exactly you are buying. This is the process as we walk investors through it, including the parts that slow deals down. The wider case for Gilgit Baltistan is in our [investment opportunity piece](/news/best-mining-investment-opportunity-gilgit-baltistan-pakistan); this one is about the mechanics.\n\n## What are the ways to invest in mining in Pakistan?\n\nBroadly five, and they differ mainly in how, and how soon, you earn. Buying material is the simplest: you pay for concentrate, gold or stone per shipment and make your margin on resale or processing, with no stake in the ground. An offtake agreement is the same idea over time, a committed monthly tonnage at agreed terms. A joint venture puts your capital beside an existing title and field team, and you share production profit according to the agreement. A farm-in earns you a stake by funding a defined exploration programme, so your return arrives later and depends on what that work proves. Equity or an outright acquisition buys you into the company itself, with returns through dividends or the value of the business. Each route is set out on our [investment page](/invest).\n\n## Can a foreign company fully own a mining business in Pakistan?\n\nYes, through a Pakistani company. Mining is not on Pakistan's short list of sectors closed to foreign investors, which covers arms and ammunition, high explosives, radioactive substances and currency printing, and a Pakistani company can be wholly foreign owned. What Gilgit Baltistan's concession rules require is that the title holder is registered in Pakistan, not that its owners are Pakistani. So the realistic options are partnering with a company that already holds a licence, or setting up a subsidiary of your own. Partnering is usually faster, because a fresh application starts from nothing.\n\n## How do I set up a Pakistani company as a foreign investor?\n\nOnline, through the Securities and Exchange Commission of Pakistan. Directors and shareholders each register on SECP's LEAP portal, foreign nationals using a passport, and the company is incorporated there. The step foreign investors most often underestimate is security clearance. Where a company has foreign shareholders or directors, their details are passed through the Board of Investment to the Ministry of Interior for clearance. It is routine, but it is not instant, so start it early rather than when you are ready to sign.\n\n## Can I take my profits out of Pakistan?\n\nYes, and it is written into law rather than left to discretion. Section 6 of the Foreign Private Investment (Promotion and Protection) Act, 1976 lets a foreign investor in an approved undertaking repatriate the original investment, the profits earned on it, and any gain from reinvested profits or capital appreciation, in the currency of the country the investment came from. The Act's definition of foreign private investment expressly includes the development and extraction of mineral resources. Two honest qualifications: the protection attaches to investment approved by the Federal Government, and remittances run through Pakistan's foreign exchange rules and the State Bank, so paperwork and timing are real considerations even though the right itself is clear.\n\n## What legal protections do foreign mining investors have?\n\nThree worth knowing, all in the same 1976 Act. Section 5 says foreign investment cannot be taken over except under due process with adequate compensation, paid in the investor's own currency. Section 8 says a foreign investor cannot be taxed more heavily on income than a Pakistani citizen in the same position, and that any double taxation treaty with your home country applies. Section 9 gives equal treatment under import and export rules. None of that replaces a well-drafted contract, but it is the floor you are building on.\n\n## What is the geology of Gilgit Baltistan, in plain terms?\n\nSome of the most geologically violent ground on the planet, which is exactly why it is mineralised. Gilgit Baltistan sits where the Indian plate drove into Eurasia. Two great fault zones cross it, the Main Mantle Thrust to the south and the Main Karakoram Thrust to the north, and between them lies the Kohistan Island Arc, the remains of a chain of volcanic islands crushed between the two plates. That is the kind of setting where geologists expect copper, gold, lead and molybdenum, and the region does host them: porphyry copper systems have been traced through the Kohistan arc, and the [full mineral picture by district](/news/mines-of-gilgit-baltistan-pakistan-minerals-guide) follows the same fault lines. Every one of our ten blocks sits inside this collision belt.\n\n## What does the geology not prove?\n\nTonnage. Favourable geology tells you where to look, not how much is there. By the Center for Strategic and International Studies' count this spring, well over nine tenths of the country's prospective ground has never been properly explored, and Gilgit Baltistan is no exception. Our own registry reflects that plainly: four of our ten blocks are producing and six are at exploration or reconnaissance stage, where identifications come from our own field work and the laboratory detail sits in the data room. Anyone showing you a confident reserve figure for early-stage ground here should be able to tell you who calculated it and how.\n\n## What returns can mining investors in Pakistan expect?\n\nIt depends almost entirely on the route and the stage, and we will not quote a number for our own ground before you have seen the data. For context, Pakistan's National Minerals Harmonisation Framework, unveiled in 2025, is built around an investor return target of roughly 18 percent. That is a national policy aim, not a promise from us or anyone else. In practice, buying material pays back fastest with the least geological risk; a joint venture on a producing block sits in the middle; a farm-in on an exploration block carries the most risk and the most upside, because you are paying to find out whether the ground is as good as its geology suggests.\n\n## What are the real risks of investing in Pakistani mining?\n\nName them upfront, because the deals that hold up are the ones where they were priced in. Geological risk: early-stage ground can disappoint. Price risk: copper, gold and antimony move with world markets. Policy risk: the 2025 framework still depends on each province adopting it. Remittance timing, as above. And security, which varies sharply by region. Gilgit Baltistan's picture is calmer than Balochistan's, where most of the headline projects sit, but you should make your own assessment; we arrange the NOCs and security permissions for any site visit.\n\n## How do I check a mining company before investing?\n\nVerify the licence against the government's register of title holders, take your own split samples to an independent laboratory, ask to see the signed community agreements, and visit the site. Our [due diligence checklist for Gilgit Baltistan operators](/guides/mining-companies-gilgit-baltistan) sets out each step. Hold us to it too.\n\n## How do I start investing with Durr & Zircon?\n\nTell us which route you are considering through the [investor desk](/investor-desk), and which block or commodity interests you; the full registry, with stage, area and licence holder for every block, is on the [concessions page](/concessions). Once an NDA is signed, the licences, lab results and field reports for that block are opened to you, and we organise the site visit with the permits in hand. If you are investing from a particular country, the context for your market is on our [market pages](/markets).",
+   "imageUrl": "/blogs/b6.jpeg",
+   "publishDate": "2026-09-26T09:00:00Z",
+   "companyId": "durr-zircon"
+  }
+ ],
+ "faq": [
+  {
+   "question": "What is Durr & Zircon Consortium (GOS)?",
+   "answer": "Durr & Zircon Consortium is an investor-facing platform representing three licensed mining operators across Gilgit Baltistan, in Skardu, Gilgit, and Ghizer. We connect global capital with copper, marble, gold, lithium, nephrite, serpentine, antimony, and polymetallic assets, backed by geological reports, government permits, and a team that stands behind every conversation and site visit."
+  },
+  {
+   "question": "Which minerals and mine sites are in the portfolio?",
+   "answer": "The portfolio spans ten licensed concessions on our mine registry, including copper at Gultari, marble at Bagicha, placer gold in Skardu, and additional polymetallic holdings across the region. Each operator maintains active leases under Pakistan's regulatory framework. Browse the full breakdown on the Concessions page, our company history on About, or fly to coordinates on the interactive 3D mine map."
+  },
+  {
+   "question": "How do international investors begin due diligence?",
+   "answer": "Start through the Investor Desk inquiry form, email info@gbmines.com, or call +92 316 9244827 (Mon–Fri, 9am–6pm PKT). We share operator profiles, geological documentation, and arrange guided field visits once your interest and scope are clear. Every engagement is handled with transparency from first contact onward."
+  },
+  {
+   "question": "Does GOS manage permits and security for field visits?",
+   "answer": "Yes. We coordinate NOCs, security permissions, and liaison with local authorities so you can focus on the opportunity. Guided trips across Skardu, Gilgit, and Ghizer are arranged with your safety as the priority, from arrival through departure."
+  },
+  {
+   "question": "What documentation is available for review?",
+   "answer": "Investors can access company history and leadership on the About page, and full concession-by-concession detail, including licence status, on the Concessions page. Geological reports, permits, and supporting files are listed under Documents. Our News section publishes regional geology, commodity outlooks, and operational updates to support informed decision-making."
+  },
+  {
+   "question": "Are these operations fully licensed and operational?",
+   "answer": "Each operator is incorporated under the Securities and Exchange Commission of Pakistan with secured mining leases in strategic locations. Operational status, mine names, and concession boundaries are published on company profiles and the interactive map, so you can verify licenses and coordinates before any site visit."
+  }
+ ],
+ "directors": [
+  {
+   "name": "Tabish Hassan",
+   "role": "CEO",
+   "bio": "Leads Durr & Zircon Consortium across all three operating companies, including strategy, licensing, and investor relations.",
+   "motto": "Proved what these mountains actually hold.",
+   "statement": "These mountains have been talked about for generations, but nobody ever went up and proved what was inside them. We did. Now that the Government of Gilgit Baltistan and Pakistan have opened this sector properly, our work is to turn what we found into something that leaves this whole region better off.",
+   "photo": "/images/directors/Tabish Hassan.jpeg"
+  },
+  {
+   "name": "Zain Abbas",
+   "role": "Director",
+   "bio": "Director across the consortium's operating companies, working on operations and business development.",
+   "motto": "Young, local, and licensed. That's new here.",
+   "statement": "We are young, we are from this land, and we hold these licences legally. That combination simply did not exist here before. Any serious investor, anywhere in the world, can now come to Gilgit Baltistan, stand on the ground themselves, and build something alongside us.",
+   "photo": "/images/directors/Zain Abbas.jpeg",
+   "linkedin": "https://www.linkedin.com/in/zain-abbas1/"
+  },
+  {
+   "name": "Daniyal Ali",
+   "role": "Director",
+   "bio": "Director across the consortium's operating companies, working on operations and business development.",
+   "motto": "Every valley's people share in what it yields.",
+   "statement": "Every valley we work in belongs to the people who live in it, and they sit at the table with us. If this land is going to become wealthy, the families who own it have to become wealthy with it. That is not just something we say, it is written into our community agreements.",
+   "photo": "/images/directors/Daniyal Ali.jpeg"
+  },
+  {
+   "name": "Sabi ul Hasaan",
+   "role": "Director",
+   "bio": "Director across the consortium's operating companies, working on operations and business development.",
+   "motto": "Walked these seams ourselves, at altitude.",
+   "statement": "We have walked these seams ourselves, at altitude and in the cold, long before anyone else was interested in them. That is why we can speak about the potential of these mines with confidence instead of guesswork.",
+   "photo": "/images/directors/Sabi ul Hasaan (1).jpeg"
+  },
+  {
+   "name": "Zubair Abbas",
+   "role": "Legal Advisor",
+   "bio": "Advises on regulatory compliance, licensing, and contractual matters across the consortium's mining leases and exploration licences.",
+   "motto": "Clean paperwork is the real way in.",
+   "statement": "Foreign capital rarely struggles here for lack of minerals; it struggles for lack of clean paperwork. Our licences, incorporation records and community agreements are complete and open to inspection, and we walk every investor through the legal route into Pakistan step by step.",
+   "photo": "/images/directors/Zubair Abbas.jpeg"
+  },
+  {
+   "name": "Kumail Abbas",
+   "role": "Project Director",
+   "bio": "Oversees field projects and site operations across the consortium's licensed concessions.",
+   "motto": "On the sites, not behind a desk.",
+   "statement": "I spend my time on the sites, not behind a desk. We are a young team that grew up beneath these mountains, and getting to be the generation that finally opens them up, properly and on record, genuinely feels like a blessing.",
+   "photo": "/images/directors/kunail abbas.jpeg"
+  }
+ ],
+ "gallery": [
+  {
+   "id": "gal-mo-1",
+   "url": "/images/mo-1.jpg",
+   "title": "Molybdenum - Gultari Mine",
+   "description": "Molybdenum discovered at Durr & Zircon Mines Consortium, Gultari. A potential high-value resource for industrial applications.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Molybdenum",
+   "properties": "Molybdenite"
+  },
+  {
+   "id": "gal-mo-2",
+   "url": "/images/mo-2.jpg",
+   "title": "Molybdenum Ore Sample",
+   "description": "Close-up of Molybdenum ore from the Gultari site. This mineral is essential for high-strength steel alloys.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Molybdenum",
+   "properties": "Molybdenite, Quartz"
+  },
+  {
+   "id": "gal-mo-3",
+   "url": "/images/mo-3.jpg",
+   "title": "Mineral Exploration - Gultari",
+   "description": "Surveying the Gultari mine for Molybdenum deposits. The site shows promising geological indicators.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Molybdenum",
+   "properties": "Molybdenite"
+  },
+  {
+   "id": "gal-durr-qz-1",
+   "url": "/images/durr-quartz-1.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-2",
+   "url": "/images/durr-quartz-2.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-3",
+   "url": "/images/durr-quartz-3.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-4",
+   "url": "/images/durr-quartz-4.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-5",
+   "url": "/images/durr-quartz-5.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-6",
+   "url": "/images/durr-quartz-6.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-7",
+   "url": "/images/durr-quartz-7.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-8",
+   "url": "/images/durr-quartz-8.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-durr-qz-9",
+   "url": "/images/durr-quartz-9.jpg",
+   "title": "Quartz Specimen - Gultari & Bagicha",
+   "description": "High-quality Quartz crystal. These gemstones are found in Gultari, Bagicha, and other mines.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-ruby-bagicha",
+   "url": "/images/ruby-bagicha.jpg",
+   "title": "Ruby Specimen - Bagicha",
+   "description": "Precious Ruby gemstone found in the Bagicha mine.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Ruby",
+   "properties": "Ruby, Gemstone"
+  },
+  {
+   "id": "gal-lithium-bagicha",
+   "url": "/images/lithium-bagicha.jpg",
+   "title": "Lithium Ore - Bagicha",
+   "description": "Lithium deposits found in the Bagicha mine.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Lithium",
+   "properties": "Lithium, Spodumene"
+  },
+  {
+   "id": "gal-lithium-bagicha-2",
+   "url": "/images/lithium-bagicha-2.jpg",
+   "title": "Lithium Ore - Bagicha",
+   "description": "Additional Lithium ore sample from Bagicha mine.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Lithium",
+   "properties": "Lithium, Spodumene"
+  },
+  {
+   "id": "gal-lead-gultari-1",
+   "url": "/images/lead-gultari-1.jpg",
+   "title": "Lead Ore - Gultari",
+   "description": "High-grade Lead ore found in Gultari mine.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Lead",
+   "properties": "Galena, Lead"
+  },
+  {
+   "id": "gal-lead-gultari-2",
+   "url": "/images/lead-gultari-2.jpg",
+   "title": "Lead Ore - Gultari",
+   "description": "High-grade Lead ore found in Gultari mine.",
+   "companyName": "Durr & Zircon Mines Consortium",
+   "mineral": "Lead",
+   "properties": "Galena, Lead"
+  },
+  {
+   "id": "gal-zn-01",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-01.jpg",
+   "title": "Torch Test on Rough Nephrite - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-02",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-02.jpg",
+   "title": "Torch Test on a Cut Block - Hilal Abad",
+   "description": "The same field check on a squared block. The even glow across the face points to consistent, fine-grained material.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-03",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-03.jpg",
+   "title": "Torch Test on a Nephrite Slab - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-04",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-04.jpg",
+   "title": "Dark Green Nephrite - Hilal Abad",
+   "description": "Dark green, fibrous nephrite in hand. The parallel grain is the interlocking tremolite-actinolite fibre structure that gives nephrite its toughness.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-05",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-05.jpg",
+   "title": "Dark Green Nephrite, Two Pieces - Hilal Abad",
+   "description": "Two pieces of the dark green material laid side by side to compare colour and grain.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-06",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-06.jpg",
+   "title": "Torch Test on Dark Nephrite - Hilal Abad",
+   "description": "Light carried into dark green nephrite along its grain.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-07",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-07.jpg",
+   "title": "Apple-Green Nephrite - Hilal Abad",
+   "description": "Apple-green nephrite with lighter flecks, the colour range most sought after by carvers.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-08",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-08.jpg",
+   "title": "Torch Test on a Green Boulder Piece - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-09",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-09.jpg",
+   "title": "Torch Test on a Dark Slab - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-10",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-10.jpg",
+   "title": "Green Nephrite Slab - Hilal Abad",
+   "description": "A large green slab held up at the site, showing its colour and pale inclusions.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-11",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-11.jpg",
+   "title": "Green Nephrite Slab, Close View - Hilal Abad",
+   "description": "Closer view of the same slab, with the surface texture visible.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-12",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-12.jpg",
+   "title": "Torch Test Across a Slab - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-13",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-13.jpg",
+   "title": "Torch Test, Second Position - Hilal Abad",
+   "description": "The same slab with the light moved along the stone to check that translucency holds across it.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-14",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-14.jpg",
+   "title": "Torch Glow Through Dark Nephrite - Hilal Abad",
+   "description": "Strong yellow-green glow from a torch pressed against dark nephrite.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-15",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-15.jpg",
+   "title": "Cut Nephrite Block - Hilal Abad",
+   "description": "A cut and faced block of green nephrite, the form in which material is assessed by buyers.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-16",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-16.jpg",
+   "title": "Phone-Torch Field Check - Hilal Abad",
+   "description": "A quick check with a phone torch, the simplest first look at translucency on site.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-17",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-17.jpg",
+   "title": "Nephrite Edge Translucency - Hilal Abad",
+   "description": "A thin edge held to the light. Fine nephrite lets light through at the edges even when the body looks opaque.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-18",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-18.jpg",
+   "title": "Weathered Outcrop - Hilal Abad",
+   "description": "Weathered rock exposure at the concession, with iron staining on the surface.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-19",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-19.jpg",
+   "title": "Green Stone Boulder - Hilal Abad",
+   "description": "A large green boulder on the hillside at the concession.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-20",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-20.jpg",
+   "title": "Fractured Boulder - Hilal Abad",
+   "description": "A split boulder showing the green interior beneath the weathered skin.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-21",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-21.jpg",
+   "title": "Boulder Surface Detail - Hilal Abad",
+   "description": "Close view of a boulder surface, with green and brown mottling.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-22",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-22.jpg",
+   "title": "Green Rock Face - Hilal Abad",
+   "description": "Smoothed green rock face with dark veining, photographed in place.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-23",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-23.jpg",
+   "title": "Cliff Exposure - Hilal Abad",
+   "description": "Banded cliff exposure at the site.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-24",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-24.jpg",
+   "title": "Outcrop with Green Patches - Hilal Abad",
+   "description": "Outcrop surface with patches of green stone set in the host rock.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-25",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-25.jpg",
+   "title": "Outcrop, Second Section - Hilal Abad",
+   "description": "A further section of the same outcrop.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Serpentine",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-zn-26",
+   "url": "/images/gallery/hilal-abad-nephrite/hilal-abad-nephrite-26.jpg",
+   "title": "In-Situ Torch Test - Hilal Abad",
+   "description": "Torch test made directly on the outcrop, before any material is moved.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-hilal-abad-1",
+   "url": "/images/nephrite-hilal-abad-sample-1.jpg",
+   "title": "Nephrite Jade - Hilal Abad",
+   "description": "Rough nephrite jade recovered at our Hilal Abad concession, Kharmang. Apple-green tone with white surface patches, photographed on site.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-hilal-abad-2",
+   "url": "/images/nephrite-hilal-abad-sample-2.jpg",
+   "title": "Nephrite Jade - Hilal Abad, Second Angle",
+   "description": "A second angle of rough nephrite jade from Hilal Abad, Kharmang, showing the stone's waxy surface and colour variation.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-1",
+   "url": "/images/nephrite-1.jpg",
+   "title": "Nephrite Specimen - Hilal Abad",
+   "description": "Rough green nephrite from the Hilal Abad concession, Kharmang.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Gemstone",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-2",
+   "url": "/images/nephrite-2.jpg",
+   "title": "Torch Test on a Large Specimen - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Gemstone",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-gupis-1",
+   "url": "/images/nephrite-gupis-1.jpg",
+   "title": "Torch Test, Hand Specimen - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Gemstone",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-gupis-2",
+   "url": "/images/nephrite-gupis-2.jpg",
+   "title": "Torch Test on a Squared Block - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Gemstone",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-nephrite-gupis-4",
+   "url": "/images/nephrite-gupis-4.jpg",
+   "title": "Torch Test on a Hand Piece - Hilal Abad",
+   "description": "A torch held against the stone: light carrying through it, rather than bouncing off the surface, is the first field check for nephrite quality.",
+   "companyName": "Zircon Mines",
+   "mineral": "Nephrite Jade",
+   "properties": "Nephrite, Gemstone",
+   "site": "Hilal Abad, Kharmang"
+  },
+  {
+   "id": "gal-askoli-copper-vein-01",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-copper-vein-01.jpg",
+   "title": "Copper Vein in Outcrop - Askoli, Shigar",
+   "description": "Orange-weathered copper vein cutting grey host rock at Askoli. The rusty staining marks where copper and iron sulphides have oxidised at the surface.",
+   "companyName": "Zircon Mines",
+   "mineral": "Copper",
+   "properties": "Copper, Iron Oxide",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-copper-vein-02",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-copper-vein-02.jpg",
+   "title": "Copper Vein, Second Exposure - Askoli, Shigar",
+   "description": "A second exposure of the same vein system further along the outcrop.",
+   "companyName": "Zircon Mines",
+   "mineral": "Copper",
+   "properties": "Copper, Iron Oxide",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-chalcopyrite-01",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-chalcopyrite-01.jpg",
+   "title": "Chalcopyrite Sample - Askoli, Shigar",
+   "description": "Chalcopyrite, the copper-iron sulphide that is the world's main copper ore, in a hand sample from Askoli. The brassy, tarnished surface is typical of the mineral.",
+   "companyName": "Zircon Mines",
+   "mineral": "Copper",
+   "properties": "Chalcopyrite, Copper",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-chalcopyrite-02",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-chalcopyrite-02.jpg",
+   "title": "Chalcopyrite, Second Sample - Askoli, Shigar",
+   "description": "A second chalcopyrite hand sample, showing the brassy-bronze tarnish the mineral takes on in air.",
+   "companyName": "Zircon Mines",
+   "mineral": "Copper",
+   "properties": "Chalcopyrite, Copper",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-chalcopyrite-03",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-chalcopyrite-03.jpg",
+   "title": "Chalcopyrite, Third Sample - Askoli, Shigar",
+   "description": "A third chalcopyrite sample from the same ground, darker where the surface has weathered.",
+   "companyName": "Zircon Mines",
+   "mineral": "Copper",
+   "properties": "Chalcopyrite, Copper",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-antimony-01",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-antimony-01.jpg",
+   "title": "Antimony Ore Sample - Askoli, Shigar",
+   "description": "A dense, metallic grey sample identified in the field as antimony ore. Antimony is on both the US and EU critical minerals lists.",
+   "companyName": "Zircon Mines",
+   "mineral": "Antimony",
+   "properties": "Antimony",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-garnet-01",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-garnet-01.jpg",
+   "title": "Garnet in Host Rock - Askoli, Shigar",
+   "description": "Deep red garnet crystals set in a pale patch of the host rock.",
+   "companyName": "Zircon Mines",
+   "mineral": "Garnet",
+   "properties": "Garnet, Gemstone",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-garnet-02",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-garnet-02.jpg",
+   "title": "Garnet Cluster, Close View - Askoli, Shigar",
+   "description": "Closer view of a garnet cluster, with a hand for scale.",
+   "companyName": "Zircon Mines",
+   "mineral": "Garnet",
+   "properties": "Garnet, Gemstone",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-garnet-03",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-garnet-03.jpg",
+   "title": "Garnet-Bearing Boulder - Askoli, Shigar",
+   "description": "A boulder whose surface is studded with small dark garnet crystals.",
+   "companyName": "Zircon Mines",
+   "mineral": "Garnet",
+   "properties": "Garnet, Gemstone",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-garnet-04",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-garnet-04.jpg",
+   "title": "Garnet-Bearing Boulder, Surface Detail - Askoli, Shigar",
+   "description": "The same boulder up close, where the density of garnet crystals in the rock is clear.",
+   "companyName": "Zircon Mines",
+   "mineral": "Garnet",
+   "properties": "Garnet, Gemstone",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-garnet-05",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-garnet-05.jpg",
+   "title": "Garnet Boulder, Second Angle - Askoli, Shigar",
+   "description": "A further angle on the garnet-bearing boulder.",
+   "companyName": "Zircon Mines",
+   "mineral": "Garnet",
+   "properties": "Garnet, Gemstone",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-lithium-01",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-lithium-01.jpg",
+   "title": "Lithium-Bearing Pegmatite - Askoli, Shigar",
+   "description": "Pale pink-white pegmatite identified in the field as lithium-bearing. Rock of this kind hosts spodumene, the main hard-rock lithium ore; grade is established by laboratory assay, not by eye.",
+   "companyName": "Zircon Mines",
+   "mineral": "Lithium",
+   "properties": "Pegmatite, Lithium",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-lithium-02",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-lithium-02.jpg",
+   "title": "Lithium Pegmatite, Hand Sample - Askoli, Shigar",
+   "description": "A white pegmatite hand sample from the same ground.",
+   "companyName": "Zircon Mines",
+   "mineral": "Lithium",
+   "properties": "Pegmatite, Lithium",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-lithium-03",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-lithium-03.jpg",
+   "title": "Lithium Pegmatite Block - Askoli, Shigar",
+   "description": "A larger block of pale pegmatite, held to show its size.",
+   "companyName": "Zircon Mines",
+   "mineral": "Lithium",
+   "properties": "Pegmatite, Lithium",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-lithium-04",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-lithium-04.jpg",
+   "title": "Lithium Pegmatite Slab - Askoli, Shigar",
+   "description": "A slab of light grey pegmatite with its granular texture visible.",
+   "companyName": "Zircon Mines",
+   "mineral": "Lithium",
+   "properties": "Pegmatite, Lithium",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-askoli-lithium-05",
+   "url": "/images/gallery/askoli-shigar/askoli-shigar-lithium-05.jpg",
+   "title": "Lithium Pegmatite in the Field - Askoli, Shigar",
+   "description": "Pegmatite lying where it was found at the Askoli site.",
+   "companyName": "Zircon Mines",
+   "mineral": "Lithium",
+   "properties": "Pegmatite, Lithium",
+   "site": "Askoli, Shigar"
+  },
+  {
+   "id": "gal-qz-6",
+   "url": "/images/quartz-6.jpg",
+   "title": "White Quartz Cluster",
+   "description": "A cluster of white quartz crystals from Zircon Mines ground.",
+   "companyName": "Zircon Mines",
+   "mineral": "Quartz",
+   "properties": "Quartz, Gemstone"
+  },
+  {
+   "id": "gal-copper-jutial",
+   "url": "/images/copper-generic-1.jpg",
+   "title": "Copper Ore - Jutial",
+   "description": "Copper ore extracted from the Jutial Nala mine.",
+   "companyName": "Earth Lux Mines",
+   "mineral": "Copper",
+   "properties": "Copper Ore"
+  },
+  {
+   "id": "gal-copper-gupis",
+   "url": "/images/copper-generic-2.jpg",
+   "title": "Copper Ore - Gupis",
+   "description": "High-quality copper deposits from the Gupis site.",
+   "companyName": "Earth Lux Mines",
+   "mineral": "Copper",
+   "properties": "Copper Ore"
+  },
+  {
+   "id": "gal-copper-earth-lux",
+   "url": "/images/copper-generic-3.jpg",
+   "title": "Copper Ore - Earth Lux Mines",
+   "description": "Green-stained copper ore from Earth Lux ground, where both the Jutial Nala and Gupis blocks carry copper.",
+   "companyName": "Earth Lux Mines",
+   "mineral": "Copper",
+   "properties": "Copper Ore"
+  },
+  {
+   "id": "gal-lead-jutial-1",
+   "url": "/images/lead-jutial-1.jpg",
+   "title": "Lead Ore - Jutial",
+   "description": "Lead ore deposits explored at Jutial site.",
+   "companyName": "Earth Lux Mines",
+   "mineral": "Lead",
+   "properties": "Galena, Lead"
+  },
+  {
+   "id": "gal-lead-jutial-2",
+   "url": "/images/lead-jutial-2.jpg",
+   "title": "Lead Ore - Jutial",
+   "description": "Lead ore deposits explored at Jutial site.",
+   "companyName": "Earth Lux Mines",
+   "mineral": "Lead",
+   "properties": "Galena, Lead"
+  }
+ ]
+}

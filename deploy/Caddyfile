@@ -1,0 +1,34 @@
+# Automatic HTTPS (Let's Encrypt) for the platform's domain, e.g. ops.gbmines.com.
+{$OPS_DOMAIN} {
+	encode zstd gzip
+
+	# The only paths the public internet needs: website lead intake + content,
+	# public website images, and investor data-room links.
+	@public path /api/public/* /dr/*
+	handle @public {
+		reverse_proxy web:9100
+	}
+
+	# Everything else is staff-only. To restrict it to the office network or a
+	# VPN, uncomment and set your ranges:
+	# @outside not remote_ip 203.0.113.0/24 10.8.0.0/24
+	# respond @outside "Not found" 404
+
+	handle_path /n8n/* {
+		reverse_proxy n8n:5678
+	}
+
+	handle {
+		reverse_proxy web:9100
+	}
+
+	header {
+		-Server
+	}
+	log {
+		output file /data/access.log {
+			roll_size 50mb
+			roll_keep 10
+		}
+	}
+}
