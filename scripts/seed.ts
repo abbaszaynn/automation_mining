@@ -32,7 +32,7 @@ type Site = {
     id: string;
     name: string;
     locations: { name: string; polygon: { lat: number; lng: number }[] }[];
-    deposits: { name: string; location?: string; type?: string; details?: string[]; licenceHolder?: string; status?: string }[];
+    deposits: { name: string; location?: string; type?: string; details?: string[]; licenceHolder?: string; status?: string; roadAccess?: boolean }[];
     documents: { id: string; title: string; type: string; url: string; access?: string }[];
   }[];
   news: { id: string; title: string; excerpt: string; content: string; imageUrl: string; publishDate: string; companyId?: string }[];
@@ -87,14 +87,16 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     }
 
     // ── People (demo accounts) ───────────────────────────────────────────────
+    // The real team, as listed on gbmines.com (leadership page). Names and
+    // titles are theirs; the sign-in addresses and platform roles are a
+    // suggested starting point: change them under People & access.
     const demoPeople = [
       { key: "ceo", email: "tabish@gbmines.com", name: "Tabish Hassan", title: "Chief Executive Officer", role: "ceo", dept: "Administration", all: true, digest: 8, wa: true },
-      { key: "admin", email: "zain@gbmines.com", name: "Zain Abbas", title: "AI Automation Engineer", role: "admin", dept: "Administration", all: true },
-      { key: "head", email: "imran@gbmines.com", name: "Imran Baig", title: "Head of Compliance", role: "manager", dept: "Compliance & Licensing", all: true },
-      { key: "compliance", email: "sana@gbmines.com", name: "Sana Mir", title: "Compliance Officer", role: "compliance", dept: "Compliance & Licensing", all: true },
-      { key: "ir", email: "daniyal@gbmines.com", name: "Daniyal Ali", title: "Investor Relations", role: "investor_relations", dept: "Investor Relations", all: true },
-      { key: "web", email: "hira@gbmines.com", name: "Hira Javed", title: "Website Editor", role: "web_editor", dept: "Communications", all: true },
-      { key: "field", email: "faisal@gbmines.com", name: "Faisal Shah", title: "Field Geologist", role: "staff", dept: "Geology & Field Operations", all: false },
+      { key: "admin", email: "zain@gbmines.com", name: "Zain Abbas", title: "Director", role: "admin", dept: "Administration", all: true },
+      { key: "ir", email: "daniyal@gbmines.com", name: "Daniyal Ali", title: "Director", role: "investor_relations", dept: "Investor Relations", all: true },
+      { key: "head", email: "sabi@gbmines.com", name: "Sabi ul Hasaan", title: "Director", role: "manager", dept: "Compliance & Licensing", all: true },
+      { key: "compliance", email: "zubair@gbmines.com", name: "Zubair Abbas", title: "Legal Advisor", role: "compliance", dept: "Compliance & Licensing", all: true },
+      { key: "field", email: "kumail@gbmines.com", name: "Kumail Abbas", title: "Project Director", role: "manager", dept: "Geology & Field Operations", all: true },
     ] as const;
     // Production: one administrator, who must replace the one-time password.
     const people: readonly { key: string; email: string; name: string; title: string; role: string; dept: string; all: boolean; digest?: number; wa?: boolean }[] = demo
@@ -111,10 +113,10 @@ export async function seed(opts: SeedOptions = { demo: true }) {
       uid[p.key] = u.id;
     }
     if (demo) {
-      await tx`insert into user_companies (user_id, company_id) values (${uid.field}, ${durr.id}), (${uid.field}, ${zircon.id})`;
       await tx`update departments set head_id = ${uid.head} where id = ${dept["Compliance & Licensing"]}`;
       await tx`update departments set head_id = ${uid.ceo} where id = ${dept["Administration"]}`;
       await tx`update departments set head_id = ${uid.ir} where id = ${dept["Investor Relations"]}`;
+      await tx`update departments set head_id = ${uid.field} where id = ${dept["Geology & Field Operations"]}`;
     }
 
     // ── Authorities ──────────────────────────────────────────────────────────
@@ -145,11 +147,24 @@ export async function seed(opts: SeedOptions = { demo: true }) {
         const minerals = (d.details ?? []).filter((x) => !/^area|riverbed|licen/i.test(x)).map((x) => x.split(",")[0].replace(/indications?|initial samples recovered|vein exposed at surface/gi, "").trim()).filter(Boolean).slice(0, 5);
         const licenceType = /exploration/i.test((d.details ?? []).join(" ")) ? "exploration_licence" : /reconnaissance/i.test((d.details ?? []).join(" ")) ? "reconnaissance_licence" : "mining_lease";
         const exp = days(expiryPlan[(n - 1) % expiryPlan.length]);
+        // The website's own name for the deposit; add the place when the name alone is generic.
+        const title = d.name.toLowerCase().includes(place.toLowerCase().split(" ")[0]) ? d.name : `${place} — ${d.name}`;
+        const details = d.details ?? [];
+        const riverbed = details.join(" ").match(/Riverbed Length:\s*([^,]+)/i)?.[1];
+        const stated = /exploration|reconnaissance/i.test(details.join(" "));
+        const facts = [
+          `Licence holder: ${d.licenceHolder ?? c.name}.`,
+          d.status ? `Site status on gbmines.com: ${d.status}.` : null,
+          d.type ? `Principal resource: ${d.type}.` : null,
+          d.roadAccess ? "Road access to site." : null,
+          riverbed ? `Riverbed length: ${riverbed.trim()}.` : null,
+          stated ? null : "Licence type to be confirmed from the deed.",
+        ].filter(Boolean).join(" ");
         const [l] = await tx`
           insert into leases ${tx({
             companyId: holderCompany(d.licenceHolder ?? c.name),
             leaseNo: `GB-${String(n).padStart(2, "0")}-TBC`,
-            name: `${place} — ${d.type ?? d.name}`,
+            name: title,
             minerals,
             district: d.location ?? null,
             areaHectares: Number.isFinite(areaKm) ? areaKm * 100 : null,
@@ -163,8 +178,8 @@ export async function seed(opts: SeedOptions = { demo: true }) {
             conditions: d.status === "Operational" ? "Operational. Quarterly production returns to the Mines Department." : "Exploratory phase. Annual work programme and exploration report required.",
             polygon: loc ? tx.json(loc.polygon as never) : null,
             notes: demo
-              ? "Licence number, grant and expiry dates and fees are DEMO values. Enter them from the original deed."
-              : "Site and boundary imported from gbmines.com. Enter the licence number, dates and fees from the original deed.",
+              ? `${facts} Licence number, grant and expiry dates and fees are DEMO values: enter them from the original deed.`
+              : `${facts} Site and boundary imported from gbmines.com. Enter the licence number, dates and fees from the original deed.`,
           })} returning id`;
         leaseIds[place.toLowerCase()] = l.id;
         n++;
@@ -174,8 +189,25 @@ export async function seed(opts: SeedOptions = { demo: true }) {
 
     if (demo) {
     // ── Vault documents (demo files) ─────────────────────────────────────────
-    const docLicence = await addDoc(tx, { title: "Mining lease deed — Bagicha", category: "lease_deed", confidentiality: "confidential", companyId: durr.id, leaseId: lease("bagicha"), lines: ["Grant of mining lease, Bagicha, District Skardu.", "Area and coordinates as per Schedule A."], tags: ["bagicha", "marble", "lease"] });
-    const docGeo = await addDoc(tx, { title: "Geological report — Shigar copper deposit", category: "geological_report", confidentiality: "confidential", companyId: zircon.id, leaseId: lease("shigar"), lines: ["Surface sampling programme, Shigar.", "Copper with gold, lead and lithium indications."], tags: ["shigar", "copper", "report"] });
+    // The documents listed on gbmines.com, filed against the right company and
+    // site. The files themselves are placeholders until the originals are uploaded.
+    const docCategory: Record<string, string> = { Map: "survey_map", "Geological Report": "geological_report", License: "corporate" };
+    for (const c of site.companies) {
+      for (const w of c.documents) {
+        const holder = /zircon/i.test(w.url) ? zircon.id : /durr/i.test(w.url) ? durr.id : c.id === "earth-lux-mines" ? earth.id : durr.id;
+        const place = w.title.split(" - ")[1]?.trim();
+        const title = w.type === "License" ? `${w.title} — ${holder === zircon.id ? "Zircon Mines (Pvt) Ltd" : "Durr Mines and Minerals (Pvt) Ltd"}` : w.title.replace(" - ", " — ");
+        await addDoc(tx, {
+          title,
+          category: docCategory[w.type] ?? "general",
+          confidentiality: w.type === "License" ? "internal" : "confidential",
+          companyId: holder,
+          leaseId: place ? lease(place.toLowerCase().split(" ")[0]) : null,
+          lines: [`Listed on gbmines.com (${w.type}).`, "Placeholder: upload the original file as a new version."],
+          tags: [w.type.toLowerCase(), ...(place ? [place.toLowerCase()] : [])],
+        });
+      }
+    }
     const docRestricted = await addDoc(tx, { title: "Consortium shareholding & cap table", category: "corporate", confidentiality: "restricted", companyId: parent.id, lines: ["Shareholding of Durr & Zircon Consortium.", "Restricted: CEO and administrators only."], tags: ["corporate", "shares"] });
     await addDoc(tx, { title: "SECP certificate of incorporation — Earth Lux", category: "corporate", confidentiality: "internal", companyId: earth.id, lines: ["Corporate Unique Identification No. 0238137", "Incorporated 28 August 2023, Gilgit."], tags: ["secp", "incorporation"] });
     await addDoc(tx, { title: "GB Mineral Corridor Report 2026", category: "investor", confidentiality: "public", companyId: parent.id, lines: ["Investor report published on gbmines.com/documents."], tags: ["investor", "report"] });
@@ -294,13 +326,12 @@ export async function seed(opts: SeedOptions = { demo: true }) {
           "Durr & Zircon Ops — local demo accounts (development only)",
           `Password for every account: ${password}`,
           "",
-          "tabish@gbmines.com   CEO",
-          "zain@gbmines.com     System administrator",
-          "imran@gbmines.com    Department head (Compliance)",
-          "sana@gbmines.com     Compliance officer",
-          "daniyal@gbmines.com  Investor relations",
-          "hira@gbmines.com     Website editor",
-          "faisal@gbmines.com   Field geologist (staff)",
+          "tabish@gbmines.com   Tabish Hassan, CEO",
+          "zain@gbmines.com     Zain Abbas, Director (system administrator)",
+          "daniyal@gbmines.com  Daniyal Ali, Director (investor relations)",
+          "sabi@gbmines.com     Sabi ul Hasaan, Director (head of compliance & licensing)",
+          "zubair@gbmines.com   Zubair Abbas, Legal Advisor (compliance)",
+          "kumail@gbmines.com   Kumail Abbas, Project Director (field operations)",
         ]
       : [
           "Durr & Zircon Ops — first administrator",
