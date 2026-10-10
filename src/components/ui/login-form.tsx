@@ -1,6 +1,6 @@
 "use client";
 
-import { Lock, Mail } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import { useState } from "react";
 import { ActionForm, SubmitButton } from "@/components/ui/client";
 import type { ActionResult } from "@/lib/action";
@@ -13,12 +13,14 @@ import type { ActionResult } from "@/lib/action";
  */
 export default function LoginForm({ action, next }: { action: (fd: FormData) => Promise<ActionResult>; next?: string }) {
   const [hint, setHint] = useState(false);
+  const [show, setShow] = useState(false);
   const field =
-    "flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-line-strong bg-transparent pl-6 transition-colors focus-within:border-ink-3";
-  const input = "h-full w-full bg-transparent pr-4 text-sm text-ink outline-none placeholder:text-ink-3";
+    "flex h-12 w-full items-center gap-2 overflow-hidden rounded-full border border-line-strong bg-transparent pl-5 transition-[border-color,box-shadow] focus-within:border-ink-3 focus-within:ring-4 focus-within:ring-ink/10";
+  // The pill shows focus; the bare input inside must not draw its own outline.
+  const input = "h-full w-full bg-transparent pr-4 text-base text-ink outline-none placeholder:text-ink-3 focus-visible:outline-none sm:text-sm";
 
   return (
-    <ActionForm action={action} className="flex w-80 flex-col items-center justify-center md:w-96">
+    <ActionForm action={action} inlineError className="flex w-full max-w-sm flex-col items-center justify-center">
       <input suppressHydrationWarning type="hidden" name="next" value={next ?? ""} />
       <h2 className="text-4xl font-medium text-ink">Sign in</h2>
       <p className="mt-3 text-center text-sm text-ink-3">Welcome back! Please sign in to continue</p>
@@ -29,7 +31,16 @@ export default function LoginForm({ action, next }: { action: (fd: FormData) => 
       </div>
       <div className={`${field} mt-6`}>
         <Lock className="size-4 shrink-0 text-ink-3" aria-hidden />
-        <input suppressHydrationWarning name="password" type="password" placeholder="Password" autoComplete="current-password" required className={input} aria-label="Password" />
+        <input suppressHydrationWarning name="password" type={show ? "text" : "password"} placeholder="Password" autoComplete="current-password" required className={input} aria-label="Password" />
+        <button
+          type="button"
+          onClick={() => setShow((v) => !v)}
+          className="mr-1.5 inline-flex size-9 shrink-0 items-center justify-center rounded-full text-ink-3 transition-colors hover:bg-surface-2 hover:text-ink"
+          aria-label={show ? "Hide password" : "Show password"}
+          aria-pressed={show}
+        >
+          {show ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+        </button>
       </div>
 
       <div className="mt-8 flex w-full items-center justify-between text-ink-3">

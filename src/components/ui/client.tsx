@@ -4,7 +4,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import { X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useActionState, useEffect, useRef, type ReactNode } from "react";
+import { createContext, startTransition, useActionState, useContext, useEffect, useRef, type ReactNode } from "react";
 import { useFormStatus } from "react-dom";
 import { toast } from "sonner";
 import type { ActionResult } from "@/lib/action";
@@ -13,9 +13,14 @@ import { buttonClass } from "./primitives";
 
 // ── Forms ────────────────────────────────────────────────────────────────────
 
+/** Pending state of the enclosing ActionForm (it submits via onSubmit, so useFormStatus alone can't see it). */
+const PendingContext = createContext(false);
+
 /**
  * A form bound to a server action. Shows the outcome as a toast, can reset or
  * navigate on success, and keeps the user's input when the action fails.
+ * (A plain `<form action>` would be cleared by React after every submit,
+ * including a failed sign-in, so it is submitted from onSubmit instead.)
  */
 export function ActionForm<T>({
   action,
@@ -26,6 +31,7 @@ export function ActionForm<T>({
   onSuccess,
   id,
   refresh = true,
+  inlineError,
 }: {
   action: (fd: FormData) => Promise<ActionResult<T>>;
   children: ReactNode;
@@ -37,33 +43,49 @@ export function ActionForm<T>({
   id?: string;
   /** Re-render server data after success (default). Off when the page itself would redirect away. */
   refresh?: boolean;
+  /** Show a failure under the form as well as in a toast (sign-in and other short forms). */
+  inlineError?: boolean;
 }) {
   const router = useRouter();
   const ref = useRef<HTMLFormElement>(null);
-  const [state, formAction] = useActionState(async (_: ActionResult<T> | null, fd: FormData) => action(fd), null);
+  const [state, formAction, pending] = useActionState(async (_: ActionResult<T> | null, fd: FormData) => action(fd), null);
 
   useEffect(() => {
     if (!state) return;
     if (state.ok) {
       if (state.message) toast.success(state.message);
-      if (resetOnSuccess) ref.current?.reset();
+      if (resetOnSuccess || !redirectTo) ref.current?.reset();
       onSuccess?.(state.data);
       if (redirectTo) {
         const id = (state.data as { id?: string } | undefined)?.id;
         router.push(id ? redirectTo.replace("{id}", id) : redirectTo.replace(/\/?\{id\}.*$/, ""));
       }
       else if (refresh) router.refresh();
-    } else {
+    } else if (!inlineError) {
       toast.error(state.error);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state]);
 
   return (
-    <form ref={ref} id={id} action={formAction} className={className}>
-      {children}
+    <form
+      ref={ref}
+      id={id}
+      className={className}
+      aria-busy={pending}
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (pending) return;
+        const fd = new FormData(e.currentTarget);
+        startTransition(() => formAction(fd));
+      }}
+    >
+      <PendingContext.Provider value={pending}>{children}</PendingContext.Provider>
       {state && !state.ok && (
-        <p role="alert" className="sr-only">
+        <p
+          role="alert"
+          className={inlineError ? "mt-4 w-full rounded-xl bg-danger-soft px-4 py-2.5 text-sm text-danger animate-[fade-in_150ms_ease-out]" : "sr-only"}
+        >
           {state.error}
         </p>
       )}
@@ -90,7 +112,8 @@ export function SubmitButton({
   value?: string;
   formAction?: (fd: FormData) => void;
 }) {
-  const { pending } = useFormStatus();
+  const inForm = useContext(PendingContext);
+  const pending = useFormStatus().pending || inForm;
   return (
     <button
       type="submit"
@@ -167,7 +190,8 @@ function ConfirmSubmit({
   size: "sm" | "md";
   className?: string;
 }) {
-  const { pending } = useFormStatus();
+  const inForm = useContext(PendingContext);
+  const pending = useFormStatus().pending || inForm;
   return (
     <button
       type="submit"

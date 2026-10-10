@@ -33,7 +33,7 @@ export function TaskRow({ t, showOwner = true }: { t: TaskRowData; showOwner?: b
       <Link href={`/deadlines/${t.id}`} className="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-sunk">
         <Dot tone={u === "overdue" ? "danger" : u === "today" || u === "soon" ? "warn" : u === "done" ? "ok" : "neutral"} />
         <span className="min-w-0 flex-1">
-          <span className={cn("block truncate text-base font-medium", t.status === "done" || t.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : "text-ink")}>
+          <span className={cn("line-clamp-2 block text-base font-medium sm:line-clamp-1", t.status === "done" || t.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : "text-ink")}>
             {t.title}
           </span>
           <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-3">

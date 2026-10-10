@@ -60,17 +60,20 @@ export function AnnouncementPill({
   href,
   cta = "Read more",
   tone = "neutral",
+  className,
 }: {
   children: React.ReactNode;
   href?: string;
   cta?: string;
   tone?: "neutral" | "danger";
+  className?: string;
 }) {
   return (
     <aside
       className={cn(
         "inline-flex max-w-full flex-wrap items-center justify-center gap-2 rounded-full border px-4 py-2 backdrop-blur-sm",
-        tone === "danger" ? "border-danger/40 bg-danger-soft" : "border-line-strong bg-pill"
+        tone === "danger" ? "border-danger/40 bg-danger-soft" : "border-line-strong bg-pill",
+        className
       )}
     >
       <span className={cn("text-center text-xs", tone === "danger" ? "text-danger" : "text-ink-2")}>{children}</span>
@@ -105,7 +108,7 @@ export function GradientHeading({ children, className }: { children: React.React
 /** Centred hero block with the template's fade-in entrance. */
 export function HeroSection({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
-    <section className={cn("relative flex flex-col items-center px-2 pt-6 animate-[fade-up_0.6s_ease-out]", className)}>
+    <section className={cn("relative flex flex-col items-center px-2 pt-6 animate-[fade-up_0.3s_ease-out]", className)}>
       {children}
     </section>
   );

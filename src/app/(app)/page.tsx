@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarClock, CheckCircle2, Search } from "lucide-react";
-import { AnnouncementPill, GlowFrame, GradientHeading, HeroSection, saasButtonClass } from "@/components/ui/saa-s-template";
+import { GlowFrame, GradientHeading, HeroSection, saasButtonClass } from "@/components/ui/saa-s-template";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { DeadlineHorizon } from "@/components/charts/deadline-horizon";
@@ -41,92 +41,107 @@ export default async function CommandCenter() {
   const openValue = activeStages.filter((s) => s !== "won").reduce((a, s) => a + (stageCount[s]?.value ?? 0), 0);
 
   return (
-    <div className="flex flex-col gap-12">
-      {/* ── Hero: the morning brief, in the SaaS-template layout ───────────── */}
-      <HeroSection>
-        {overdue.length > 0 && oldest ? (
-          <AnnouncementPill tone="danger" href="/deadlines?view=overdue" cta="Review">
-            {plural(overdue.length, "deadline")} overdue · oldest: {oldest.title}
-          </AnnouncementPill>
-        ) : canDecide && d.approvals.length > 0 ? (
-          <AnnouncementPill href="#approvals" cta="Decide">
-            {plural(d.approvals.length, "approval")} waiting for you
-          </AnnouncementPill>
-        ) : (
-          <AnnouncementPill href="/deadlines" cta="Open deadlines">
-            Nothing overdue across the group
-          </AnnouncementPill>
-        )}
+    <div className="flex flex-col gap-8">
+      {/* ── Brief: who, what's urgent, and the four numbers that matter ─────── */}
+      <HeroSection className="items-stretch px-0 pt-0">
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="min-w-0">
+            <p className="text-sm text-ink-3">
+              {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Karachi" })}
+            </p>
+            <GradientHeading className="mt-1 max-w-none px-0 text-left text-3xl md:text-4xl lg:text-4xl">
+              {greeting()}, {session.user.name.split(" ")[0]}.
+            </GradientHeading>
+            <div className="mt-3 max-w-3xl space-y-1 text-sm leading-relaxed text-ink-2 md:text-base">
+              <p>
+                {overdue.length === 0 ? (
+                  <>Nothing is overdue. </>
+                ) : (
+                  <>
+                    <Link href="/deadlines?view=overdue" className="font-medium text-danger underline-offset-4 hover:underline">
+                      {plural(overdue.length, "deadline")} {overdue.length === 1 ? "is" : "are"} overdue
+                    </Link>
+                    {oldest?.ownerName ? <> (oldest with {oldest.ownerName})</> : null}.{" "}
+                  </>
+                )}
+                {thisWeek.length > 0 && <>{plural(thisWeek.length, "more is", "more are")} due this week. </>}
+                {committee && (
+                  <>
+                    <Link href={`/deadlines/${committee.id}`} className="font-medium text-ink hover:underline">
+                      {committee.title}
+                    </Link>{" "}
+                    is {dueLabel(committee.dueAt).toLowerCase().replace("due ", "")}.
+                  </>
+                )}
+              </p>
+              <p>
+                {d.leadStats.week > 0 ? <>{plural(d.leadStats.week, "new lead")} this week</> : <>No new leads this week</>}
+                {topLead && (
+                  <>
+                    ; strongest:{" "}
+                    <Link href={`/leads/${topLead.id}`} className="font-medium text-ink hover:underline">
+                      {topLead.entity ?? topLead.name}
+                    </Link>
+                    {topLead.country ? ` (${topLead.country}, ${topLead.score}/100)` : ` (${topLead.score}/100)`}
+                  </>
+                )}
+                .{" "}
+                {d.leadStats.stale > 0 && (
+                  <Link href="/leads?stage=new" className="font-medium text-warn hover:underline">
+                    {plural(d.leadStats.stale, "lead is", "leads are")} waiting for a first reply.
+                  </Link>
+                )}
+              </p>
+            </div>
+          </div>
 
-        <p className="mt-8 text-sm text-ink-3">
-          {new Date().toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "Asia/Karachi" })}
-        </p>
-        <GradientHeading className="mt-3">
-          {greeting()}, <br className="hidden sm:block" />
-          {session.user.name.split(" ")[0]}.
-        </GradientHeading>
-
-        <div className="mt-6 max-w-2xl space-y-2 text-center text-sm leading-relaxed text-ink-2 md:text-base">
-          <p>
-            {overdue.length === 0 ? (
-              <>Nothing is overdue. </>
-            ) : (
-              <>
-                <Link href="/deadlines?view=overdue" className="font-medium text-danger underline-offset-4 hover:underline">
-                  {plural(overdue.length, "deadline")} {overdue.length === 1 ? "is" : "are"} overdue
-                </Link>
-                {oldest?.ownerName ? <> (oldest with {oldest.ownerName})</> : null}.{" "}
-              </>
-            )}
-            {thisWeek.length > 0 && <>{plural(thisWeek.length, "more is", "more are")} due this week. </>}
-            {committee && (
-              <>
-                <Link href={`/deadlines/${committee.id}`} className="font-medium text-ink hover:underline">
-                  {committee.title}
-                </Link>{" "}
-                is {dueLabel(committee.dueAt).toLowerCase().replace("due ", "")}.
-              </>
-            )}
-          </p>
-          <p>
-            {d.leadStats.week > 0 ? <>{plural(d.leadStats.week, "new lead")} this week</> : <>No new leads this week</>}
-            {topLead && (
-              <>
-                ; strongest:{" "}
-                <Link href={`/leads/${topLead.id}`} className="font-medium text-ink hover:underline">
-                  {topLead.entity ?? topLead.name}
-                </Link>
-                {topLead.country ? ` (${topLead.country}, ${topLead.score}/100)` : ` (${topLead.score}/100)`}
-              </>
-            )}
-            .{" "}
-            {d.leadStats.stale > 0 && (
-              <Link href="/leads?stage=new" className="font-medium text-warn hover:underline">
-                {plural(d.leadStats.stale, "lead is", "leads are")} waiting for a first reply.
-              </Link>
-            )}
-          </p>
+          <form
+            action="/deadlines"
+            className="relative z-10 flex h-12 w-full shrink-0 items-center gap-2 rounded-full border border-line-strong bg-surface pl-4 pr-1 shadow-card transition-[border-color,box-shadow] focus-within:border-ink-3 focus-within:shadow-pop lg:w-[380px]"
+          >
+            <Search className="size-4 shrink-0 text-ink-3" aria-hidden />
+            <input suppressHydrationWarning
+              name="q"
+              placeholder="Find work: Mines Department, Shigar…"
+              className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-3"
+              aria-label="Find pending work"
+            />
+            <button type="submit" className={saasButtonClass("gradient", "default", "h-10 rounded-full px-5")}>
+              Find
+            </button>
+          </form>
         </div>
 
-        <form
-          action="/deadlines"
-          className="relative z-10 mt-10 flex h-14 w-full max-w-xl items-center gap-2 rounded-full border border-line-strong bg-surface pl-5 pr-1.5 shadow-card transition-[border-color,box-shadow] focus-within:border-ink-3 focus-within:shadow-pop"
-        >
-          <Search className="size-4 shrink-0 text-ink-3" aria-hidden />
-          <input suppressHydrationWarning
-            name="q"
-            placeholder='Ask: "What is pending with the Mines Department?"'
-            className="h-full min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-3"
-            aria-label="Ask about pending work"
-          />
-          <button type="submit" className={saasButtonClass("gradient", "default", "h-11 rounded-full px-6")}>
-            Ask
-          </button>
-        </form>
+
+        {/* KPI tiles: tap to jump straight to the list behind the number. */}
+        <dl className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          {(
+            [
+              ["Overdue", overdue.length, "/deadlines?view=overdue", overdue.length > 0 ? "danger" : null],
+              ["Due this week", thisWeek.length, "/deadlines?view=week", thisWeek.length > 0 ? "warn" : null],
+              ["New leads", d.leadStats.week, "/leads", null],
+              ["Letters to confirm", d.letters.triage, "/correspondence", d.letters.triage > 0 ? "warn" : null],
+            ] as const
+          ).map(([label, value, href, tone]) => (
+            <Link
+              key={label}
+              href={href}
+              className="group rounded-xl border border-line bg-surface px-4 py-3 transition-[border-color,transform] duration-150 hover:-translate-y-0.5 hover:border-line-strong active:translate-y-0"
+            >
+              <dt className="flex items-center justify-between text-xs text-ink-3">
+                {label}
+                <ArrowRight className="size-3.5 opacity-0 transition-opacity group-hover:opacity-100" aria-hidden />
+              </dt>
+              <dd className={cn("tabular mt-1 text-2xl font-semibold", tone === "danger" ? "text-danger" : tone === "warn" ? "text-warn" : "text-ink")}>
+                {value}
+              </dd>
+            </Link>
+          ))}
+        </dl>
       </HeroSection>
 
-      {/* ── The "preview": live deadline horizon in the template's glow frame ── */}
-      <GlowFrame className="mx-auto max-w-5xl">
+      {/* ── Live deadline horizon in the template's glow frame ─────────────── */}
+      <GlowFrame>
         <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-4">
           <div>
             <h2 className="text-md font-semibold text-ink">Deadline horizon</h2>
@@ -134,19 +149,6 @@ export default async function CommandCenter() {
               {overdue.length} overdue · {d.open.length - overdue.length} due in the next 30 days
             </p>
           </div>
-          <dl className="flex gap-6 text-right">
-            {[
-              ["Overdue", overdue.length, overdue.length > 0],
-              ["This week", thisWeek.length, false],
-              ["New leads", d.leadStats.week, false],
-              ["Letters to confirm", d.letters.triage, false],
-            ].map(([label, value, alert]) => (
-              <div key={label as string} className="hidden sm:block">
-                <dt className="text-2xs uppercase tracking-wide text-ink-3">{label}</dt>
-                <dd className={cn("tabular text-xl font-medium", alert ? "text-danger" : "text-ink")}>{value as number}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
         <div className="px-5 pb-4 pt-5">
           <DeadlineHorizon

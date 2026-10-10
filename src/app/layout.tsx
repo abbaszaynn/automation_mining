@@ -33,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Toaster
           position="bottom-right"
+          mobileOffset={{ bottom: 84 }}
           toastOptions={{
             classNames: {
               toast: "!bg-surface !text-ink !border-line !shadow-pop !rounded-xl !font-sans",

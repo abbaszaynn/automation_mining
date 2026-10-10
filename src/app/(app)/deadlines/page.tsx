@@ -1,4 +1,5 @@
 import { CalendarCheck2, Download, Plus, Search } from "lucide-react";
+import { FilterForm } from "@/components/filter-form";
 import { GroupedTasks } from "@/components/task-list";
 import { ButtonLink, EmptyState, Input, PageHeader, Select, Tabs } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
@@ -69,11 +70,11 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
         ]}
       />
 
-      <form className="mt-4 flex flex-col gap-2 sm:flex-row" action="/deadlines">
+      <FilterForm className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row" action="/deadlines">
         <input suppressHydrationWarning type="hidden" name="view" value={view} />
-        <div className="relative flex-1">
+        <div className="relative col-span-2 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
-          <Input name="q" defaultValue={sp.q} placeholder="Search: authority, lease, company, person, reference…" className="pl-9" />
+          <Input type="search" name="q" defaultValue={sp.q} placeholder="Search: authority, lease, company, person, reference…" className="pl-9" />
         </div>
         <Select name="owner" defaultValue={sp.owner ?? ""} className="sm:w-48" aria-label="Owner">
           <option value="">Anyone</option>
@@ -91,8 +92,8 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
             </option>
           ))}
         </Select>
-        <button className="sr-only">Filter</button>
-      </form>
+        <button className="sr-only">Apply filters</button>
+      </FilterForm>
       {words && (
         <p className="mt-3 text-sm text-ink-2">
           Showing {view === "done" ? "closed" : "open"} work matching <strong className="text-ink">{words.join(" ")}</strong> ·{" "}

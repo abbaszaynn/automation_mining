@@ -1,4 +1,5 @@
 import { FileImage, FileStack, FileText, Lock, Search, Upload } from "lucide-react";
+import { FilterForm } from "@/components/filter-form";
 import Link from "next/link";
 import { Badge, ButtonLink, EmptyState, Input, PageHeader, Select } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
@@ -47,10 +48,10 @@ export default async function VaultPage({ searchParams }: { searchParams: Promis
           )
         }
       />
-      <form action="/vault" className="mb-5 flex flex-col gap-2 sm:flex-row">
-        <div className="relative flex-1">
+      <FilterForm action="/vault" className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-row">
+        <div className="relative col-span-2 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
-          <Input name="q" defaultValue={q} placeholder="Search titles, tags and the text inside documents…" className="pl-9" />
+          <Input type="search" name="q" defaultValue={q} placeholder="Search titles, tags and the text inside documents…" className="pl-9" />
         </div>
         <Select name="category" defaultValue={sp.category ?? ""} className="sm:w-52" aria-label="Category">
           <option value="">All categories</option>
@@ -69,7 +70,7 @@ export default async function VaultPage({ searchParams }: { searchParams: Promis
           ))}
         </Select>
         <button className="sr-only">Search</button>
-      </form>
+      </FilterForm>
 
       {docs.length === 0 ? (
         <EmptyState icon={<FileStack />} title={q ? `Nothing matches "${q}"` : "The vault is empty"} className="rounded-xl border border-line bg-surface">

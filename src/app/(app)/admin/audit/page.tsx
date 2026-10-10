@@ -1,4 +1,5 @@
 import { Download, ShieldAlert, ShieldCheck } from "lucide-react";
+import { FilterForm } from "@/components/filter-form";
 import Link from "next/link";
 import { ButtonLink, Input, PageHeader, Panel, Select } from "@/components/ui/primitives";
 import { formatDateTime } from "@/lib/utils";
@@ -58,8 +59,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
           </p>
         )}
       </Panel>
-      <form action="/admin/audit" className="mb-4 flex flex-col gap-2 sm:flex-row">
-        <Input name="q" defaultValue={sp.q} placeholder="Search actions, people, references…" className="flex-1" />
+      <FilterForm action="/admin/audit" className="mb-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row">
+        <Input type="search" name="q" defaultValue={sp.q} placeholder="Search actions, people, references…" className="col-span-2 flex-1" />
         <Select name="area" defaultValue={sp.area ?? ""} className="sm:w-44" aria-label="Area">
           <option value="">All areas</option>
           {["auth", "task", "letter", "lead", "dataroom", "document", "lease", "cms", "user", "approval", "settings", "export"].map((a) => (
@@ -76,8 +77,8 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
             </option>
           ))}
         </Select>
-        <button className="sr-only">Filter</button>
-      </form>
+        <button className="sr-only">Apply filters</button>
+      </FilterForm>
       <div className="overflow-hidden rounded-xl border border-line bg-surface">
         <div className="overflow-x-auto">
           <table className="w-full text-sm">

@@ -27,7 +27,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState, useTransition, type ReactNode } from "react";
+import { Suspense, useEffect, useState, useTransition, type ReactNode } from "react";
 import { Mark } from "@/components/brand";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { DropdownMenu, MenuItem, MenuLabel, MenuSeparator } from "@/components/ui/client";
@@ -38,6 +38,7 @@ import { signOut } from "@/server/auth/actions";
 import { markAllRead, setScope } from "@/server/services/shell-actions";
 import type { ShellData } from "@/server/services/shell";
 import { CommandPalette } from "./command-palette";
+import { NavProgress } from "./nav-progress";
 
 type NavItem = { href: string; label: string; icon: ReactNode; perm?: Permission; count?: number; tone?: "danger" };
 
@@ -60,8 +61,13 @@ export function AppShell({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  // The section being opened, highlighted at once while its page loads.
+  const [target, setTarget] = useState<string | null>(null);
 
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+    setTarget(null);
+  }, [pathname]);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -110,7 +116,17 @@ export function AppShell({
     .map((g) => ({ ...g, items: (g.items as NavItem[]).filter((i) => !i.perm || can(user.role, i.perm)) }))
     .filter((g) => g.items.length > 0);
 
-  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"));
+  // Phone tab bar: the four most-used sections this person can open, then "More".
+  const TAB_ORDER = ["/", "/my-work", "/deadlines", "/leads", "/correspondence", "/vault", "/website"];
+  const SHORT: Record<string, string> = { "/leads": "Leads", "/correspondence": "Letters", "/vault": "Vault" };
+  const tabs = groups
+    .flatMap((g) => g.items)
+    .filter((i) => TAB_ORDER.includes(i.href))
+    .sort((a, b) => TAB_ORDER.indexOf(a.href) - TAB_ORDER.indexOf(b.href))
+    .slice(0, 4);
+
+  const current = target ?? pathname;
+  const isActive = (href: string) => (href === "/" ? current === "/" : current === href || current.startsWith(href + "/"));
 
   const sidebar = (
     <div className="flex h-full flex-col">
@@ -153,6 +169,7 @@ export function AppShell({
                   <li key={i.href}>
                     <Link
                       href={i.href}
+                      onClick={() => setTarget(i.href)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "group flex h-9 items-center gap-3 rounded-lg px-3 text-sm transition-colors [&_svg]:size-[17px] [&_svg]:shrink-0",
@@ -247,7 +264,55 @@ export function AppShell({
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-10">{children}</main>
+      <main className="mx-auto w-full max-w-7xl px-4 pb-28 pt-6 sm:px-6 sm:pt-8 lg:px-10 lg:pb-16">{children}</main>
+
+      {/* Phone tab bar */}
+      <nav
+        aria-label="Quick"
+        className="fixed inset-x-0 bottom-0 z-30 grid border-t border-line/60 bg-header pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
+        style={{ gridTemplateColumns: `repeat(${tabs.length + 1}, minmax(0, 1fr))` }}
+      >
+        {tabs.map((t) => {
+          const active = isActive(t.href);
+          return (
+            <Link
+              key={t.href}
+              href={t.href}
+              onClick={() => setTarget(t.href)}
+              aria-current={active ? "page" : undefined}
+              className={cn(
+                "relative flex h-16 flex-col items-center justify-center gap-1 text-[11px] transition-colors [&_svg]:size-5",
+                active ? "font-medium text-ink" : "text-ink-3 active:text-ink"
+              )}
+            >
+              {t.icon}
+              <span className="max-w-full truncate px-1">{SHORT[t.href] ?? t.label}</span>
+              {!!t.count && (
+                <span
+                  className={cn(
+                    "tabular absolute left-1/2 top-2 ml-1.5 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] font-semibold",
+                    t.tone === "danger" ? "bg-danger text-white" : "bg-ink text-canvas"
+                  )}
+                >
+                  {t.count}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="flex h-16 flex-col items-center justify-center gap-1 text-[11px] text-ink-3 active:text-ink [&_svg]:size-5"
+        >
+          <Menu />
+          More
+        </button>
+      </nav>
+
+      <Suspense>
+        <NavProgress />
+      </Suspense>
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} role={user.role} />
     </div>

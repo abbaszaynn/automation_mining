@@ -1,4 +1,5 @@
 import { Handshake, LayoutList, Plus, Rows3, Search } from "lucide-react";
+import { FilterForm } from "@/components/filter-form";
 import Link from "next/link";
 import { Avatar, Badge, ButtonLink, EmptyState, Input, PageHeader, Select } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
@@ -62,11 +63,11 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
         }
       />
 
-      <form action="/leads" className="mb-5 flex flex-col gap-2 sm:flex-row">
+      <FilterForm action="/leads" className="mb-5 grid grid-cols-2 gap-2 sm:flex sm:flex-row">
         {!board && <input suppressHydrationWarning type="hidden" name="view" value="table" />}
-        <div className="relative flex-1">
+        <div className="relative col-span-2 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
-          <Input name="q" defaultValue={sp.q} placeholder="Search name, fund, country, site…" className="pl-9" />
+          <Input type="search" name="q" defaultValue={sp.q} placeholder="Search name, fund, country, site…" className="pl-9" />
         </div>
         <Select name="kind" defaultValue={sp.kind ?? ""} className="sm:w-40" aria-label="Kind">
           <option value="">All kinds</option>
@@ -83,8 +84,8 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
             </option>
           ))}
         </Select>
-        <button className="sr-only">Filter</button>
-      </form>
+        <button className="sr-only">Apply filters</button>
+      </FilterForm>
 
       {leads.length === 0 ? (
         <EmptyState icon={<Handshake />} title="No leads match" className="rounded-xl border border-line bg-surface">
