@@ -26,9 +26,23 @@ export type SessionUser = {
 
 export type Session = { id: string; mfaPassed: boolean; user: SessionUser };
 
+/**
+ * The visitor's address. Caddy overwrites X-Forwarded-For with the address it
+ * sees. Behind Cloudflare that is Cloudflare's, so the real one comes from
+ * CF-Connecting-IP — trusted only with TRUST_CLOUDFLARE, where the origin
+ * refuses anything that did not come through Cloudflare (deploy/Caddyfile.cloud).
+ */
+export function ipFrom(h: Headers): string | null {
+  return (
+    (env.trustCloudflare ? h.get("cf-connecting-ip")?.trim() : null) ||
+    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    h.get("x-real-ip") ||
+    null
+  );
+}
+
 export async function clientIp(): Promise<string | null> {
-  const h = await headers();
-  return h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || null;
+  return ipFrom(await headers());
 }
 
 export async function createSession(userId: string, mfaPassed: boolean, remember = true) {

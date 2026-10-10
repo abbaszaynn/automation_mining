@@ -8,3 +8,4 @@ storage/
 tsconfig.tsbuildinfo
 next-env.d.ts
 .next-build/
+deploy/certs/

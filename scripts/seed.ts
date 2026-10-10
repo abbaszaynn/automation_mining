@@ -311,6 +311,7 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     .concat(["", `Website API key (gbmines.com OPS_API_KEY): ${result.apiKey}`, ""])
     .join("\n");
   const file = demo ? ".data/demo-credentials.txt" : ".data/first-admin.txt";
+  mkdirSync(".data", { recursive: true });
   writeFileSync(file, creds, { mode: 0o600 });
   console.log(`› Seeded (${demo ? "demo" : "production"}). Sign-in details and the website API key are in ${file}`);
 }

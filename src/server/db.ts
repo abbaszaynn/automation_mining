@@ -4,15 +4,19 @@ import type { Role } from "@/lib/permissions";
 
 /**
  * One pool per process. Columns come back camelCased, and `tx(obj)` insert
- * helpers accept camelCase keys.
+ * helpers accept camelCase keys. TLS comes from `?sslmode=require` in the URL.
+ * Behind a transaction pooler (Supabase/Supavisor on port 6543) prepared
+ * statements must be off; every request context is set per transaction, so
+ * nothing else depends on keeping one server connection.
  */
 const g = globalThis as unknown as { __dzSql?: postgres.Sql };
 export const sql: postgres.Sql =
   g.__dzSql ??
   postgres(env.databaseUrl, {
     transform: postgres.camel,
-    max: 10,
+    max: env.dbPoolMax,
     idle_timeout: 30,
+    prepare: env.dbPrepare,
     onnotice: () => {},
   });
 if (!env.isProd) g.__dzSql = sql;

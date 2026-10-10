@@ -18,18 +18,26 @@ export async function migrate() {
   if (!appPassword) throw new Error("APP_DB_PASSWORD is not set");
   if (!IDENT.test(appRole)) throw new Error(`APP_DB_ROLE "${appRole}" is not a safe identifier`);
 
-  const sql = postgres(ownerUrl, { onnotice: () => {}, max: 1 });
+  const sql = postgres(ownerUrl, { onnotice: () => {}, max: 1, prepare: !/:6543\//.test(ownerUrl) });
   try {
     const [{ exists }] = await sql`select exists(select 1 from pg_roles where rolname = ${appRole}) as exists`;
     // Role DDL takes no bind parameters: the identifier is validated above and
-    // the password is quoted by the server's own literal quoting.
+    // the password is quoted by the server's own literal quoting. New roles are
+    // never superuser or BYPASSRLS by default; we don't name those attributes
+    // because a non-superuser owner (Supabase's "postgres") may not set them.
     const [{ lit }] = await sql`select quote_literal(${appPassword}) as lit`;
     if (!exists) {
-      await sql.unsafe(`create role ${appRole} login password ${lit} nosuperuser nocreatedb nocreaterole nobypassrls`);
+      await sql.unsafe(`create role ${appRole} login password ${lit} nocreatedb nocreaterole`);
       console.log(`› Created application role ${appRole}`);
     } else {
-      await sql.unsafe(`alter role ${appRole} login password ${lit} nosuperuser nobypassrls`);
+      await sql.unsafe(`alter role ${appRole} login password ${lit}`);
     }
+    const [attrs] = await sql`select rolsuper, rolbypassrls from pg_roles where rolname = ${appRole}`;
+    if (attrs.rolsuper || attrs.rolbypassrls) {
+      throw new Error(`Role ${appRole} is superuser or BYPASSRLS; row-level security would not apply. Fix the role first.`);
+    }
+    // Supabase keeps extensions (pgcrypto, pg_trgm) in their own schema.
+    await sql.unsafe(`alter role ${appRole} set search_path = public, extensions`);
 
     await sql`create table if not exists _migrations (name text primary key, applied_at timestamptz not null default now())`;
     const applied = new Set((await sql<{ name: string }[]>`select name from _migrations`).map((r) => r.name));

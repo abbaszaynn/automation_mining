@@ -17,9 +17,8 @@ git clone <repo> /srv/dz-ops && cd /srv/dz-ops
 cp deploy/.env.production.example deploy/.env && chmod 600 deploy/.env
 # Fill every secret:  openssl rand -hex 32
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm migrate \
-  npx tsx scripts/setup-production.ts you@gbmines.com "Your Name"
-docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm migrate cat .data/first-admin.txt
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env run --rm migrate sh -c \
+  'npx tsx scripts/setup-production.ts you@gbmines.com "Your Name" && cat .data/first-admin.txt'
 ```
 
 `setup-production.ts` loads the real companies, the ten concessions with their

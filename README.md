@@ -55,10 +55,15 @@ worker, Caddy (automatic HTTPS), daily encrypted backups to a second site, and
 optional Ollama (letter-reading model) and n8n. See
 [docs/operations.md](docs/operations.md).
 
+Low-cost cloud alternative: Supabase Postgres + Cloudflare R2 + an Oracle
+Always Free VM behind Cloudflare. See
+[docs/cloud-deployment.md](docs/cloud-deployment.md).
+
 ## Documentation
 
 - [User guide](docs/user-guide.md): how each role uses the platform day to day
 - [Operations](docs/operations.md): deploy, configure, back up, restore, WhatsApp, AI
+- [Cloud deployment](docs/cloud-deployment.md): Supabase + Cloudflare R2 + Oracle VM
 - [Website integration](docs/website-integration.md): how gbmines.com connects
 - [Security](docs/security.md): every control in the proposal, and how it is met
 

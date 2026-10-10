@@ -17,7 +17,7 @@ RUN npm run build && npm prune --omit=dev && npm install --no-save tsx dotenv
 FROM node:22-bookworm-slim AS run
 WORKDIR /app
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
-RUN groupadd -r app && useradd -r -g app -d /app app && mkdir -p /app/storage && chown app:app /app/storage
+RUN groupadd -r app && useradd -r -g app -d /app app && mkdir -p /app/storage /app/.data && chown app:app /app/storage /app/.data
 COPY --from=build --chown=app:app /app/.next ./.next
 COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/public ./public

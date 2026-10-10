@@ -1,8 +1,8 @@
 import { FileLock2, ShieldCheck } from "lucide-react";
-import { headers } from "next/headers";
 import { Mark } from "@/components/brand";
 import { formatDate } from "@/lib/utils";
 import { audit } from "@/server/audit";
+import { clientIp } from "@/server/auth/session";
 import { asSystem, SYSTEM } from "@/server/db";
 import { findGrant } from "@/server/services/dataroom";
 import { notify } from "@/server/services/notify";
@@ -27,7 +27,7 @@ export default async function DataRoomViewer({ params }: { params: Promise<{ tok
   }
 
   // Count this view and tell the owner (on the first view only).
-  const ip = (await headers()).get("x-forwarded-for")?.split(",")[0]?.trim() ?? null;
+  const ip = await clientIp();
   await asSystem(async (tx) => {
     await tx`update data_room_grants set views = views + 1, last_viewed_at = now() where id = ${grant.id}`;
     await tx`insert into lead_activities (lead_id, type, body) values (${grant.leadId}, 'data_room', ${`Opened "${grant.title}" (view ${grant.views + 1} of ${grant.maxViews}).`})`;

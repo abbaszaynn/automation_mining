@@ -1,0 +1,79 @@
+# Low-cost cloud stack: Supabase (database) + Cloudflare R2 (files, backups)
+# + one small VM (this file) behind Cloudflare. Setup: docs/cloud-deployment.md
+#   cp deploy/.env.cloud.example deploy/.env  &&  edit it  &&  chmod 600 deploy/.env
+#   docker compose -f deploy/docker-compose.cloud.yml --env-file deploy/.env up -d --build
+# Optional: add  --profile ai  (local letter-reading model)  and/or  --profile automation  (n8n)
+#
+# The on-premises stack with its own Postgres is deploy/docker-compose.yml.
+
+name: dz-ops
+
+x-app: &app
+  build: { context: .., dockerfile: Dockerfile }
+  image: dz-ops:latest
+  restart: unless-stopped
+  env_file: .env
+  environment:
+    STORAGE_DRIVER: s3
+    TRUST_CLOUDFLARE: "true"
+    OLLAMA_URL: http://ollama:11434
+
+services:
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["npx", "tsx", "scripts/migrate.ts"]
+
+  web:
+    <<: *app
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    expose: ["9100"]
+
+  worker:
+    <<: *app
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+    command: ["npx", "tsx", "src/server/worker/index.ts"]
+
+  proxy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment:
+      OPS_DOMAIN: ${OPS_DOMAIN}
+    volumes:
+      - ./Caddyfile.cloud:/etc/caddy/Caddyfile:ro
+      - ./certs:/certs:ro
+      - caddy:/data
+    depends_on: [web]
+
+  backup:
+    build: { context: ., dockerfile: backup.Dockerfile }
+    image: dz-ops-backup:latest
+    restart: unless-stopped
+    env_file: .env
+
+  ollama:
+    image: ollama/ollama:latest
+    profiles: ["ai"]
+    restart: unless-stopped
+    volumes: [ollama:/root/.ollama]
+
+  n8n:
+    image: n8nio/n8n:latest
+    profiles: ["automation"]
+    restart: unless-stopped
+    environment:
+      N8N_HOST: ${OPS_DOMAIN}
+      N8N_PATH: /n8n/
+      N8N_PROTOCOL: https
+      WEBHOOK_URL: https://${OPS_DOMAIN}/n8n/
+      GENERIC_TIMEZONE: Asia/Karachi
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY}
+    volumes: [n8n:/home/node/.n8n]
+
+volumes:
+  caddy:
+  ollama:
+  n8n:

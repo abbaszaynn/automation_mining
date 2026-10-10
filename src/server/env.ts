@@ -18,9 +18,22 @@ export const env = {
   isProd: process.env.NODE_ENV === "production",
   timezone: process.env.APP_TIMEZONE ?? "Asia/Karachi",
   databaseUrl: required("DATABASE_URL"),
+  dbPoolMax: Number(process.env.DATABASE_POOL_MAX ?? 10),
+  /** Off for transaction poolers (port 6543 or DATABASE_PREPARE=false). */
+  dbPrepare: process.env.DATABASE_PREPARE ? process.env.DATABASE_PREPARE !== "false" : !/:6543\//.test(process.env.DATABASE_URL ?? ""),
   appSecret: Buffer.from(secret, "hex"),
   require2fa: (process.env.AUTH_REQUIRE_2FA ?? "true") !== "false",
+  storageDriver: (process.env.STORAGE_DRIVER ?? "local") as "local" | "s3",
   storageDir: process.env.STORAGE_DIR ?? "./storage",
+  s3: {
+    endpoint: (process.env.S3_ENDPOINT ?? "").replace(/\/$/, ""),
+    bucket: process.env.S3_BUCKET ?? "",
+    region: process.env.S3_REGION ?? "auto",
+    accessKeyId: process.env.S3_ACCESS_KEY_ID ?? "",
+    secretAccessKey: process.env.S3_SECRET_ACCESS_KEY ?? "",
+  },
+  /** Set only when Cloudflare is the sole way in (origin locked to its ranges). */
+  trustCloudflare: process.env.TRUST_CLOUDFLARE === "true",
   aiProvider: (process.env.AI_PROVIDER ?? "none") as "none" | "ollama",
   ollamaUrl: process.env.OLLAMA_URL ?? "http://localhost:11434",
   ollamaModel: process.env.OLLAMA_MODEL ?? "qwen2.5:7b-instruct",

@@ -5,7 +5,7 @@
 | File | Purpose |
 |---|---|
 | `src/lib/lead-delivery.ts` | Sends every form to the platform **and** Web3Forms in parallel. Success if either accepts it; the mailto fallback only appears if both fail. |
-| `src/app/api/leads/route.ts` | Server-side relay to the platform, so the API key never reaches the browser. Forwards the visitor IP for rate limiting. |
+| `src/app/api/leads/route.ts` | Server-side relay to the platform, so the API key never reaches the browser. Forwards the visitor IP (`x-visitor-ip`) for rate limiting. If the website itself sits behind Cloudflare, forward `CF-Connecting-IP`. |
 | `src/components/contact/InvestorDeskForm.tsx`, `ContactForm.tsx` | Use `deliverLead`. Fields and UX are unchanged. |
 | `src/lib/ops-content.ts` | Reads published content from the platform, cached 5 minutes, tagged `cms:<type>`. Returns `null` on any problem, so the site falls back to its built-in content and never goes blank. |
 | `src/lib/data.ts` | `getNews`, `getGalleryImages` and documents (via `getCompanies`) read from the platform first. |

@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
+import { ipFrom } from "@/server/auth/session";
 import { asSystem, SYSTEM } from "@/server/db";
 import { checkApiKey, rateLimit } from "@/server/services/api-keys";
 import { upsertLead } from "@/server/services/leads";
@@ -35,7 +36,9 @@ export async function POST(req: Request) {
   const site = await checkApiKey(req, "leads:write");
   if (!site) return NextResponse.json({ ok: false, error: "unauthorised" }, { status: 401 });
 
-  const visitor = req.headers.get("x-visitor-ip") ?? "unknown";
+  // Sent by the website server. If gbmines.com is behind Cloudflare it should
+  // forward CF-Connecting-IP here. Without it, fall back to the caller.
+  const visitor = req.headers.get("x-visitor-ip") ?? ipFrom(req.headers) ?? "unknown";
   if (!rateLimit(`lead:${visitor}`, 8, 60 * 60 * 1000)) {
     return NextResponse.json({ ok: false, error: "rate_limited" }, { status: 429 });
   }
