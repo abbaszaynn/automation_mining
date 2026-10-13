@@ -16,7 +16,7 @@ export default async function NewTaskPage({ searchParams }: { searchParams: Prom
 
   return (
     <>
-      <PageHeader back={{ href: "/deadlines", label: "Deadlines" }} title="New task" description="Anything with a deadline and an owner. The owner is notified at once and reminded before it is due." />
+      <PageHeader back={{ href: "/deadlines", label: "Deadlines" }} title="New task" description="The owner is notified now and reminded before it is due." />
       <Panel className="max-w-3xl">
         <ActionForm action={createTaskAction} redirectTo="/deadlines/{id}" className="grid gap-4 sm:grid-cols-2">
           {sp.lease && <input suppressHydrationWarning type="hidden" name="leaseId" value={sp.lease} />}

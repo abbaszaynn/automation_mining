@@ -17,7 +17,7 @@ export default async function MyWork({ searchParams }: { searchParams: Promise<{
     <>
       <PageHeader
         title="My work"
-        description="Tasks assigned to you. Open one to attach proof and close it; you get a reminder 7, 3 and 1 day before each deadline."
+        description="Tasks assigned to you."
       />
       <Tabs
         current={done ? "/my-work?view=done" : "/my-work"}

@@ -40,7 +40,7 @@ export default async function WebsiteHome() {
     <>
       <PageHeader
         title="Website"
-        description="Edit what gbmines.com shows without touching code. Changes stay as drafts until you publish; every version is kept and can be restored."
+        description="Edit gbmines.com. Changes stay drafts until you publish."
         actions={
           <ActionButton action={refreshWebsite} size="md">
             <Globe /> Refresh website now

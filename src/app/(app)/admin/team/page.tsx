@@ -31,7 +31,7 @@ export default async function TeamPage() {
     <>
       <PageHeader
         title="People & access"
-        description="Individual accounts only, two-factor for everyone, access scoped by role and company. Disabling someone signs them out everywhere at once."
+        description="Who can sign in, and what they can see."
         actions={
           <Dialog
             title="Add a person"

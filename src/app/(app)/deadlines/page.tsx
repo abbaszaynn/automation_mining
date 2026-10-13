@@ -45,7 +45,7 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
     <>
       <PageHeader
         title="Deadlines"
-        description="Every task from government letters, leases and the compliance calendar. Owners get reminders 7, 3 and 1 day before; missed deadlines go to the department head, then to the CEO."
+        description="Everything with a due date, across the group."
         actions={
           <>
             <ButtonLink href={`/deadlines/export?${new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][])}`} prefetch={false}>

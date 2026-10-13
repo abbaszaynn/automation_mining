@@ -190,7 +190,7 @@ export function PageHeader({
           </Link>
         )}
         <h1 className="text-xl font-semibold text-ink">{title}</h1>
-        {description && <p className="mt-1 max-w-[70ch] text-base text-ink-2">{description}</p>}
+        {description && <p className="mt-1 max-w-[70ch] text-sm text-ink-3">{description}</p>}
       </div>
       {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </header>

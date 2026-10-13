@@ -36,7 +36,7 @@ export default async function CorrespondencePage({ searchParams }: { searchParam
     <>
       <PageHeader
         title="Correspondence"
-        description="Government letters and notices. Photograph or upload a letter; the reader suggests the action, deadline and authority, and you confirm."
+        description="Government letters and the actions they need."
         actions={
           can(session.user.role, "correspondence.manage") && (
             <ButtonLink href="/correspondence/new" variant="primary">

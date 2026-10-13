@@ -15,7 +15,7 @@ export default async function UploadPage() {
   }));
   return (
     <>
-      <PageHeader back={{ href: "/vault", label: "Vault" }} title="Upload a document" description="Files are checked for type, encrypted with AES-256 and stored on the company server. Every view and download is logged." />
+      <PageHeader back={{ href: "/vault", label: "Vault" }} title="Upload a document" description="Files are encrypted when stored. Every view is logged." />
       <Panel className="max-w-3xl">
         <ActionForm action={uploadDocument} redirectTo="/vault/{id}" className="flex flex-col gap-5">
           <Field label="File" htmlFor="file" hint="PDF, image, Word, Excel or text; up to 25 MB.">

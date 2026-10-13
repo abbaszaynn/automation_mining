@@ -20,7 +20,6 @@ import {
   ScrollText,
   Search,
   Settings,
-  ShieldCheck,
   UserRound,
   Users,
   X,
@@ -222,9 +221,6 @@ export function AppShell({
             <LogOut /> Sign out
           </MenuItem>
         </DropdownMenu>
-        <p className="mt-2 flex items-center gap-1.5 px-2 text-2xs text-ink-3">
-          <ShieldCheck className="size-3.5" /> Data held in Pakistan · 2FA on
-        </p>
       </div>
     </div>
   );

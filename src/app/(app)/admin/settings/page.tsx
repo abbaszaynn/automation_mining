@@ -31,7 +31,7 @@ export default async function SettingsPage() {
 
   return (
     <>
-      <PageHeader title="Settings" description="How the automation behaves, who receives what, and the group's structure. Every change is recorded in the audit trail." />
+      <PageHeader title="Settings" description="Reminders, routing and company structure." />
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
         <div className="flex flex-col gap-6">
           {s.demo_data === true && (

@@ -13,7 +13,7 @@ export default async function NewLetter() {
   const companies = await withCtx(ctx, (tx) => tx`select id, name from companies order by kind = 'parent' desc, name`);
   return (
     <>
-      <PageHeader back={{ href: "/correspondence", label: "Correspondence" }} title="Log a letter" description="Upload a scan or take a photo. The reader runs on our own server; nothing is sent outside." />
+      <PageHeader back={{ href: "/correspondence", label: "Correspondence" }} title="Log a letter" description="Upload a scan or take a photo of the letter." />
       <Panel className="max-w-2xl">
         <ActionForm action={uploadLetter} redirectTo="/correspondence/{id}" className="flex flex-col gap-5">
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-sunk px-6 py-10 text-center transition-colors hover:border-accent hover:bg-accent-soft/40">

@@ -10,7 +10,7 @@ export default async function NewLead() {
   await requireUser("leads.manage");
   return (
     <>
-      <PageHeader back={{ href: "/leads", label: "Leads" }} title="Add a lead" description="For contacts who reached us outside the website. If the email is already on file, this is added to that lead instead of creating a duplicate." />
+      <PageHeader back={{ href: "/leads", label: "Leads" }} title="Add a lead" description="For enquiries that didn't come through the website." />
       <Panel className="max-w-3xl">
         <ActionForm action={createLeadAction} redirectTo="/leads/{id}" className="flex flex-col gap-5">
           <LeadFields withSource />

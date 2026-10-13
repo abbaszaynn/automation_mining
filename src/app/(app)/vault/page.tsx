@@ -39,7 +39,7 @@ export default async function VaultPage({ searchParams }: { searchParams: Promis
     <>
       <PageHeader
         title="Document vault"
-        description="Every company record in one place: encrypted at rest, versioned, searchable inside scanned text, and visible only to the roles allowed to see it."
+        description="Company records, encrypted and searchable."
         actions={
           can(session.user.role, "vault.manage") && (
             <ButtonLink href="/vault/upload" variant="primary">

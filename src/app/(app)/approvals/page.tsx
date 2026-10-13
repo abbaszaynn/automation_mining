@@ -28,7 +28,7 @@ export default async function ApprovalsPage() {
 
   return (
     <>
-      <PageHeader title="Approvals" description="Requests that need a decision from you. Approving runs the next step automatically and tells the requester." />
+      <PageHeader title="Approvals" description="Requests waiting for your decision." />
       <div className="flex flex-col gap-6">
         {pending.length === 0 ? (
           <EmptyState icon={<CircleCheck />} title="Nothing waiting" className="rounded-xl border border-line bg-surface">

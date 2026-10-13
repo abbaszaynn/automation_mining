@@ -92,9 +92,9 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     // suggested starting point: change them under People & access.
     const demoPeople = [
       { key: "ceo", email: "tabish@gbmines.com", name: "Tabish Hassan", title: "Chief Executive Officer", role: "ceo", dept: "Administration", all: true, digest: 8, wa: true },
-      { key: "admin", email: "zain@gbmines.com", name: "Zain Abbas", title: "Director", role: "admin", dept: "Administration", all: true },
+      { key: "admin", email: "zain@gbmines.com", name: "Zain Abbas", title: "CEO & Director", role: "admin", dept: "Administration", all: true },
       { key: "ir", email: "daniyal@gbmines.com", name: "Daniyal Ali", title: "Director", role: "investor_relations", dept: "Investor Relations", all: true },
-      { key: "head", email: "sabi@gbmines.com", name: "Sabi ul Hasaan", title: "Director", role: "manager", dept: "Compliance & Licensing", all: true },
+      { key: "head", email: "sabi@gbmines.com", name: "Sabi Uddin", title: "Director", role: "manager", dept: "Compliance & Licensing", all: true },
       { key: "compliance", email: "zubair@gbmines.com", name: "Zubair Abbas", title: "Legal Advisor", role: "compliance", dept: "Compliance & Licensing", all: true },
       { key: "field", email: "kumail@gbmines.com", name: "Kumail Abbas", title: "Project Director", role: "manager", dept: "Geology & Field Operations", all: true },
     ] as const;
@@ -327,9 +327,9 @@ export async function seed(opts: SeedOptions = { demo: true }) {
           `Password for every account: ${password}`,
           "",
           "tabish@gbmines.com   Tabish Hassan, CEO",
-          "zain@gbmines.com     Zain Abbas, Director (system administrator)",
+          "zain@gbmines.com     Zain Abbas, CEO & Director (system administrator)",
           "daniyal@gbmines.com  Daniyal Ali, Director (investor relations)",
-          "sabi@gbmines.com     Sabi ul Hasaan, Director (head of compliance & licensing)",
+          "sabi@gbmines.com     Sabi Uddin, Director (head of compliance & licensing)",
           "zubair@gbmines.com   Zubair Abbas, Legal Advisor (compliance)",
           "kumail@gbmines.com   Kumail Abbas, Project Director (field operations)",
         ]

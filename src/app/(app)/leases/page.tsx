@@ -30,7 +30,7 @@ export default async function LeasesPage() {
     <>
       <PageHeader
         title="Leases & licences"
-        description={`${leases.length} licences across the group, ${Math.round(totalHa).toLocaleString()} hectares. Renewal applications and annual fees become deadlines automatically.`}
+        description={`${leases.length} licences across the group, ${Math.round(totalHa).toLocaleString()} hectares.`}
         actions={
           manage && (
             <>

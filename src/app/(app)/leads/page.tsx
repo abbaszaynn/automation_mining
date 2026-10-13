@@ -43,7 +43,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
     <>
       <PageHeader
         title="Leads & investors"
-        description="Every enquiry from the website forms, WhatsApp and referrals. Each new lead gets an owner, a score and a reply deadline of one business day."
+        description="Enquiries from the website, WhatsApp and referrals."
         actions={
           <>
             <div className="flex rounded-lg border border-line-strong bg-surface p-0.5">
@@ -103,7 +103,7 @@ export default async function LeadsPage({ searchParams }: { searchParams: Promis
                     <p className="flex items-center justify-between text-sm font-semibold text-ink">
                       {STAGE_LABEL[s]} <span className="tabular text-xs font-normal text-ink-3">{items.length}</span>
                     </p>
-                    <p className="text-xs text-ink-3">{value > 0 ? `${compactMoney(value)} indicated` : STAGE_HINT[s].split(".")[0]}</p>
+                    {value > 0 && <p className="text-xs text-ink-3">{compactMoney(value)} indicated</p>}
                   </header>
                   <ul className="flex flex-col gap-2">
                     {items.map((l) => {

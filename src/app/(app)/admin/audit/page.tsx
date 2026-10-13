@@ -41,7 +41,7 @@ export default async function AuditPage({ searchParams }: { searchParams: Promis
     <>
       <PageHeader
         title="Audit trail"
-        description="Who viewed, changed, approved or exported what, and when. Each entry is chained to the one before it with SHA-256, so any edit or deletion of history is detected."
+        description="Every view, change and approval, in order. Tamper-evident."
         actions={
           <ButtonLink href="/admin/audit/export" prefetch={false}>
             <Download /> Export CSV

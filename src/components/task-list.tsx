@@ -36,19 +36,19 @@ export function TaskRow({ t, showOwner = true }: { t: TaskRowData; showOwner?: b
           <span className={cn("line-clamp-2 block text-base font-medium sm:line-clamp-1", t.status === "done" || t.status === "cancelled" ? "text-ink-3 line-through decoration-ink-3/40" : "text-ink")}>
             {t.title}
           </span>
-          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-3">
-            <span className="tabular font-mono">{t.ref}</span>
-            <span>{TASK_KIND_LABEL[t.kind] ?? t.kind}</span>
-            {t.companyName && <span>· {t.companyName}</span>}
-            {t.authority && <span>· {t.authority}</span>}
+          <span className="mt-0.5 block truncate text-xs text-ink-3">
+            {[TASK_KIND_LABEL[t.kind] ?? t.kind, t.companyName, t.authority].filter(Boolean).join(" · ")}
           </span>
         </span>
-        <span className="hidden items-center gap-1.5 sm:flex">
-          {t.priority === "critical" && <Badge tone="danger">Critical</Badge>}
-          {t.priority === "high" && <Badge tone="warn">High</Badge>}
-          {t.escalationLevel === 1 && <Badge tone="danger">With dept head</Badge>}
-          {t.escalationLevel >= 2 && <Badge tone="danger">With CEO</Badge>}
-          {t.status === "in_progress" && <Badge tone="info">In progress</Badge>}
+        {/* One signal at most: the thing that changes what you do next. */}
+        <span className="hidden sm:block">
+          {t.escalationLevel >= 2 ? (
+            <Badge tone="danger">With CEO</Badge>
+          ) : t.escalationLevel === 1 ? (
+            <Badge tone="danger">With dept head</Badge>
+          ) : t.priority === "critical" ? (
+            <Badge tone="danger">Critical</Badge>
+          ) : null}
         </span>
         <span
           className={cn(
@@ -73,36 +73,23 @@ export function TaskRow({ t, showOwner = true }: { t: TaskRowData; showOwner?: b
 export function GroupedTasks({ tasks, showOwner = true }: { tasks: TaskRowData[]; showOwner?: boolean }) {
   const open = tasks.filter((t) => t.status === "open" || t.status === "in_progress");
   const closed = tasks.filter((t) => !(t.status === "open" || t.status === "in_progress"));
+  const groups = GROUPS.map((g) => ({ ...g, items: open.filter((t) => g.test(daysFromToday(t.dueAt))) })).filter((g) => g.items.length);
+  if (closed.length) groups.push({ key: "closed", label: "Closed", tone: "neutral", test: () => false, items: closed });
   return (
-    <div className="flex flex-col gap-5">
-      {GROUPS.map((g) => {
-        const items = open.filter((t) => g.test(daysFromToday(t.dueAt)));
-        if (!items.length) return null;
-        return (
-          <section key={g.key} className="overflow-hidden rounded-xl border border-line bg-surface">
-            <h2 className="flex items-center gap-2 border-b border-line bg-sunk px-4 py-2 text-xs font-semibold text-ink-2">
-              <Dot tone={g.tone} />
-              {g.label}
-              <span className="tabular font-normal text-ink-3">{items.length}</span>
-            </h2>
-            <ul className="divide-y divide-line">
-              {items.map((t) => (
-                <TaskRow key={t.id} t={t} showOwner={showOwner} />
-              ))}
-            </ul>
-          </section>
-        );
-      })}
-      {closed.length > 0 && (
-        <section className="overflow-hidden rounded-xl border border-line bg-surface">
-          <h2 className="border-b border-line bg-sunk px-4 py-2 text-xs font-semibold text-ink-2">Closed</h2>
-          <ul className="divide-y divide-line">
-            {closed.map((t) => (
+    <div className="overflow-hidden rounded-xl border border-line bg-surface">
+      {groups.map((g) => (
+        <section key={g.key} className="border-t border-line first:border-t-0">
+          <h2 className="flex items-center gap-2 bg-sunk px-4 py-1.5 text-xs font-medium text-ink-3">
+            <span className={g.key === "overdue" ? "text-danger" : undefined}>{g.label}</span>
+            <span className="tabular">{g.items.length}</span>
+          </h2>
+          <ul className="divide-y divide-line border-t border-line">
+            {g.items.map((t) => (
               <TaskRow key={t.id} t={t} showOwner={showOwner} />
             ))}
           </ul>
         </section>
-      )}
+      ))}
     </div>
   );
 }
