@@ -11,6 +11,7 @@ import {
   FileStack,
   Globe,
   Handshake,
+  HardHat,
   Inbox,
   LayoutGrid,
   ListChecks,
@@ -92,6 +93,7 @@ export function AppShell({
         { href: "/deadlines", label: "Deadlines", icon: <CalendarClock />, perm: "tasks.view_all" as Permission, count: data.counts.overdue, tone: "danger" as const },
         { href: "/correspondence", label: "Letters", icon: <Inbox />, perm: "correspondence.view" as Permission, count: data.counts.triage },
         { href: "/approvals", label: "Approvals", icon: <CircleCheck />, perm: "approvals.decide" as Permission, count: data.counts.approvals },
+        { href: "/projects", label: "Projects", icon: <HardHat />, perm: "projects.view" as Permission },
       ],
     },
     {

@@ -221,6 +221,35 @@ export async function seed(opts: SeedOptions = { demo: true }) {
       });
     }
 
+    // ── Projects (real) ──────────────────────────────────────────────────────
+    // The first site project. Its ledger starts empty in production; the
+    // project director records labour, machinery, fuel, mineral and money daily.
+    const hilal = lease("hilal");
+    const [project] = await tx`
+      insert into projects ${tx({
+        companyId: zircon.id, leaseId: hilal, name: "Project Hilal Abad", status: "planning",
+        directorId: uid.field ?? uid.admin,
+        description: "First site project: Hilal Abad Polymetallic Complex (premium nephrite jade, serpentine, copper). Site work starts once the EPA NOC, mineral agreement and EL fee are complete.",
+      })} returning id`;
+    if (demo) {
+      // A few days of sample site activity, clearly marked, so every figure on the page can be seen.
+      const sample = (n: number, e: Record<string, unknown>) =>
+        tx`insert into project_entries ${tx({ projectId: project.id, companyId: zircon.id, entryDate: days(-n).toISOString().slice(0, 10), createdBy: uid.field ?? uid.admin, ...e, description: `Sample entry${e.description ? ` — ${e.description}` : ""}` })}`;
+      for (const n of [4, 3, 2, 1]) {
+        await sample(n, { category: "labour", quantity: 12 + n, unit: "workers", rate: 1500, amount: (12 + n) * 1500, party: "Local crew, Hilal Abad" });
+        await sample(n, { category: "machinery", quantity: 8, unit: "hours", rate: 9000, amount: 72000, party: "Excavator (hired)" });
+        await sample(n, { category: "fuel", quantity: 120, unit: "litres", rate: 290, amount: 34800, party: "PSO Skardu" });
+      }
+      await sample(3, { category: "transport", quantity: 3, unit: "trips", rate: 6000, amount: 18000, party: "Mazda truck GLT-1234" });
+      await sample(3, { category: "food", amount: 18500, party: "Site mess", description: "Meals and tea, four days" });
+      await sample(2, { category: "extraction", quantity: 850, unit: "kg", mineral: "Nephrite jade" });
+      await sample(1, { category: "extraction", quantity: 1.2, unit: "ton", mineral: "Serpentine" });
+      await sample(1, { category: "dispatch", quantity: 500, unit: "kg", mineral: "Nephrite jade", amount: 750000, party: "Buyer, Gilgit · truck GLT-1234" });
+      await sample(1, { category: "payment_out", amount: 120000, party: "Crew wages", description: "Wages for three days" });
+      await sample(1, { category: "payment_in", amount: 400000, party: "Buyer, Gilgit", description: "Advance for the jade dispatch" });
+      await sample(1, { category: "note", description: "Bench 2 opened. Water seepage on the north face; pump needed." });
+    }
+
     if (demo) {
     // ── Vault documents (demo files) ─────────────────────────────────────────
     // The documents listed on gbmines.com, filed against the right company and
