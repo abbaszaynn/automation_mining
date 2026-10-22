@@ -46,13 +46,15 @@ export default async function LetterPage({ params }: { params: Promise<{ id: str
   const { k, rows } = data;
   const manage = can(session.user.role, "correspondence.manage");
   const reading = k.status === "triage" && !k.aiExtraction && k.jobStatus !== "failed";
+  const guess = guessCompanyAndLease(k.rawText ?? "", k.aiExtraction?.subject ?? "", data.look.companies, data.leases);
+  const title = k.status === "triage" && k.subject === "Reading letter…" && k.aiExtraction?.subject ? k.aiExtraction.subject : k.subject;
   const fileUrl = k.documentId ? `/vault/${k.documentId}/file?inline=1` : null;
 
   return (
     <>
       <PageHeader
         back={{ href: `/correspondence?view=${k.status === "triage" ? "triage" : k.status === "open" ? "open" : "closed"}`, label: "Correspondence" }}
-        title={k.subject}
+        title={title}
         description={
           <span className="flex flex-wrap items-center gap-2">
             <span className="tabular font-mono text-sm text-ink-3">{k.ref}</span>
@@ -95,7 +97,8 @@ export default async function LetterPage({ params }: { params: Promise<{ id: str
                   <ConfirmLetterForm
                     id={k.id}
                     subject={k.subject}
-                    companyId={k.companyId}
+                    companyId={k.companyId ?? guess.companyId}
+                    leaseId={k.leaseId ?? guess.leaseId}
                     extraction={k.aiExtraction}
                     authorities={data.look.authorities}
                     companies={data.look.companies}
@@ -159,4 +162,29 @@ export default async function LetterPage({ params }: { params: Promise<{ id: str
       </div>
     </>
   );
+}
+
+/**
+ * Which group company and lease a letter is about, from the words in it:
+ * "Durr Mines and Minerals (Pvt) Ltd" → Durr Mines & Minerals; "Bagicha" →
+ * the Bagicha lease. Only suggestions: the admin confirms them in the form.
+ */
+function guessCompanyAndLease(
+  text: string,
+  subject: string,
+  companies: { id: string; name: string }[],
+  leases: { id: string; name: string; companyId: string }[]
+): { companyId: string | null; leaseId: string | null } {
+  const norm = (x: string) => ` ${x.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim()} `;
+  const body = norm(text);
+  const subj = norm(subject);
+  // A company's first two words ("durr mines", "zircon mines", "earth lux", "durr and zircon").
+  const key = (name: string) => norm(name).trim().split(" ").slice(0, name.includes("&") && /consortium/i.test(name) ? 3 : 2).join(" ");
+  const company = companies.find((c) => body.includes(` ${key(c.name)} `));
+  // A lease's place name: the part before " — ", or its first word ("Shigar Copper Deposit").
+  const place = (name: string) => norm(name.split(" — ")[0]).trim().split(" ")[0];
+  const named = leases.filter((l) => place(l.name).length > 3 && body.includes(` ${place(l.name)} `));
+  // Prefer a place in the subject line; otherwise only an unambiguous mention.
+  const lease = named.find((l) => subj.includes(` ${place(l.name)} `)) ?? (named.length === 1 ? named[0] : undefined);
+  return { companyId: company?.id ?? lease?.companyId ?? null, leaseId: lease?.id ?? null };
 }

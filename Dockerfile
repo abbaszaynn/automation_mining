@@ -25,6 +25,7 @@ COPY --from=build --chown=app:app /app/package.json /app/next.config.ts /app/tsc
 COPY --from=build --chown=app:app /app/src ./src
 COPY --from=build --chown=app:app /app/scripts ./scripts
 COPY --from=build --chown=app:app /app/db ./db
+COPY --from=build --chown=app:app /app/ocr ./ocr
 USER app
 EXPOSE 9100
 CMD ["npx", "next", "start", "-p", "9100"]

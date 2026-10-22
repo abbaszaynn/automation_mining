@@ -36,7 +36,7 @@ const config: NextConfig = {
   distDir: process.env.NEXT_DIST_DIR || ".next",
   poweredByHeader: false,
   reactStrictMode: true,
-  serverExternalPackages: ["@node-rs/argon2", "tesseract.js", "unpdf", "pdf-lib", "exceljs"],
+  serverExternalPackages: ["@node-rs/argon2", "tesseract.js", "unpdf", "@napi-rs/canvas", "pdf-lib", "exceljs"],
   experimental: {
     serverActions: { bodySizeLimit: "26mb" },
   },

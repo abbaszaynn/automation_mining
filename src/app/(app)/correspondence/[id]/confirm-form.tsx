@@ -32,6 +32,7 @@ export function ConfirmLetterForm({
   id,
   subject,
   companyId,
+  leaseId,
   extraction,
   authorities,
   companies,
@@ -42,6 +43,7 @@ export function ConfirmLetterForm({
   id: string;
   subject: string;
   companyId: string | null;
+  leaseId?: string | null;
   extraction: Extraction;
   authorities: (Opt & { shortName: string | null })[];
   companies: Opt[];
@@ -101,7 +103,7 @@ export function ConfirmLetterForm({
           </Select>
         </Field>
         <Field label="Lease concerned" htmlFor="leaseId">
-          <Select id="leaseId" name="leaseId" defaultValue="">
+          <Select id="leaseId" name="leaseId" defaultValue={leaseId ?? ""}>
             <option value="">None</option>
             {leases
               .filter((l) => !company || l.companyId === company)
@@ -127,7 +129,7 @@ export function ConfirmLetterForm({
       <fieldset className="flex flex-col gap-3">
         <legend className="mb-2 text-sm font-medium text-ink">Actions required</legend>
         {rows.map((r, i) => (
-          <div key={i} className="grid gap-2 rounded-lg border border-line bg-sunk p-3 sm:grid-cols-[1fr_9.5rem_9rem_2.25rem]">
+          <div key={i} className="grid gap-2 rounded-lg border border-line bg-sunk p-3 sm:grid-cols-[9.75rem_minmax(0,1fr)_minmax(0,1fr)_2.25rem]">
             <Input name={`a${i}_title`} defaultValue={r.title} placeholder="What must be done" required aria-label="Action" className="sm:col-span-4" />
             <Input name={`a${i}_due`} type="date" defaultValue={r.dueDate ?? ""} required aria-label="Due date" />
             <Select name={`a${i}_owner`} defaultValue={r.ownerId} aria-label="Owner">

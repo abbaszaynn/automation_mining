@@ -64,11 +64,11 @@ docker compose -f deploy/docker-compose.yml exec ollama ollama pull qwen2.5:7b-i
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d worker
 ```
 
-OCR uses Tesseract (English + Urdu). For a fully offline server, download
-`eng.traineddata` and `urd.traineddata` from the tessdata_fast repository into a
-folder and set `OCR_LANG_PATH`. Scanned PDFs without a text layer: ask staff to
-photograph pages (JPG) or scan with OCR enabled on the scanner; rasterising PDFs
-on the server is a planned improvement.
+OCR uses Tesseract (English + Urdu) with the language data shipped in `ocr/`,
+so it works offline with no download (`OCR_LANG_PATH` overrides the folder).
+Photos (JPG/PNG) and PDFs are both read; a scanned PDF with no text layer has
+its first four pages rendered and OCR'd. Handwritten parts (a pen-written date
+or signature) are not read: fill those in on the confirm form.
 
 ## 6. Backups and restore test
 

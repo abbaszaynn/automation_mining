@@ -30,7 +30,7 @@ export async function uploadDocument(fd: FormData): Promise<ActionResult<{ id: s
     }
     const upload = await readUpload(fd.get("file") as File | null);
     // Text layer for search. Images are OCR'd later by the worker if needed.
-    const text = upload.mime === "application/pdf" || upload.mime === "text/plain" ? await extractText(upload.data, upload.mime).catch(() => "") : "";
+    const text = upload.mime === "application/pdf" || upload.mime === "text/plain" ? await extractText(upload.data, upload.mime, { ocr: false }).catch(() => "") : "";
     const id = await withCtx(ctx, (tx) =>
       createDocument(tx, ctx, upload, {
         title: m.title,
