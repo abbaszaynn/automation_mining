@@ -16,7 +16,8 @@ export const metadata = { title: "Command center" };
 
 function greeting() {
   const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "numeric", hour12: false, timeZone: "Asia/Karachi" }).format(new Date()));
-  return h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+  // Pakistan Standard Time (Asia/Karachi is the zone name for all of Pakistan, Islamabad included).
+  return h >= 5 && h < 12 ? "Good morning" : h >= 12 && h < 17 ? "Good afternoon" : h >= 17 && h < 21 ? "Good evening" : "Good night";
 }
 
 export default async function CommandCenter() {
