@@ -75,9 +75,9 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     const [parent] = await tx`insert into companies ${tx({ slug: "dz-consortium", name: "Durr & Zircon Consortium", legalName: "Durr & Zircon Mines Consortium", kind: "parent", secpCuin: "0297552", address: "Office 5, Qasimi Market, in front of CMH Gilgit, Gilgit-Baltistan" })} returning id`;
     const [durr] = await tx`insert into companies ${tx({ slug: "durr-mines", name: "Durr Mines & Minerals", legalName: "Durr Mines and Minerals (Pvt) Ltd", kind: "subsidiary", parentId: parent.id })} returning id`;
     const [zircon] = await tx`insert into companies ${tx({ slug: "zircon-mines", name: "Zircon Mines", legalName: "Zircon Mines (Pvt) Ltd", kind: "subsidiary", parentId: parent.id })} returning id`;
-    const [earth] = await tx`insert into companies ${tx({ slug: "earth-lux", name: "Earth Lux Mines & Minerals", legalName: "Earth Lux Mines & Minerals (Pvt) Ltd", kind: "subsidiary", parentId: parent.id, secpCuin: "0238137" })} returning id`;
+    // Earth Lux Mines & Minerals is not run on this platform.
     const holderCompany = (holder?: string) =>
-      /zircon/i.test(holder ?? "") ? zircon.id : /earth/i.test(holder ?? "") ? earth.id : durr.id;
+      /zircon/i.test(holder ?? "") ? zircon.id : durr.id;
 
     // ── Departments ──────────────────────────────────────────────────────────
     const dept: Record<string, string> = {};
@@ -111,12 +111,6 @@ export async function seed(opts: SeedOptions = { demo: true }) {
           digestHour: p.digest ?? null, whatsappAlerts: p.wa ?? false, mustChangePassword: !demo,
         })} returning id`;
       uid[p.key] = u.id;
-    }
-    if (demo) {
-      await tx`update departments set head_id = ${uid.head} where id = ${dept["Compliance & Licensing"]}`;
-      await tx`update departments set head_id = ${uid.ceo} where id = ${dept["Administration"]}`;
-      await tx`update departments set head_id = ${uid.ir} where id = ${dept["Investor Relations"]}`;
-      await tx`update departments set head_id = ${uid.field} where id = ${dept["Geology & Field Operations"]}`;
     }
 
     // ── Authorities ──────────────────────────────────────────────────────────
@@ -205,7 +199,10 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     const lease = (k: string) => Object.entries(leaseIds).find(([key]) => key.includes(k))?.[1] ?? null;
 
     // ── Licensing deadlines (real) ────────────────────────────────────────────
-    const owner = uid.compliance ?? uid.admin;
+    // Zain Abbas is responsible for all departmental work: he heads every
+    // department (first escalation) and owns the licensing deadlines.
+    await tx`update departments set head_id = ${uid.admin}`;
+    const owner = uid.admin;
     const licensing: { lease: string; title: string; due: string; kind: string; priority: string; description: string }[] = [
       { lease: "bagicha", title: "Deposit EL fee — Bagicha", due: "2026-11-14", kind: "payment", priority: "critical", description: "Exploration licence fee to the Mines Department. Most critical mine. Attach the paid challan as proof." },
       { lease: "gultari", title: "Get NOC from EPA Skardu — Gultari", due: "2026-11-03", kind: "action", priority: "critical", description: "Required within 15 days of the Mines Department letter of 19 Oct. Attach the NOC as proof." },
@@ -313,7 +310,9 @@ export async function seed(opts: SeedOptions = { demo: true }) {
       "tasks.reminder_days": [7, 3, 1],
       "tasks.escalate_ceo_after_hours": 48,
       "leads.default_owner": uid.ir ?? uid.admin,
-      "compliance.default_owner": uid.compliance ?? uid.admin,
+      "compliance.default_owner": uid.admin,
+      // No automatic yearly filings until the company secretary confirms them (Settings → Compliance calendar).
+      "compliance.calendar": [],
       "approvals.ceo_limit_pkr": 500000,
     };
     for (const [key, value] of Object.entries(settings)) {

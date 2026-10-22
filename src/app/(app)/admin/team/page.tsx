@@ -1,11 +1,10 @@
 import { ShieldAlert, ShieldCheck, UserPlus } from "lucide-react";
-import { ActionButton, Dialog } from "@/components/ui/client";
+import { Dialog } from "@/components/ui/client";
 import { Avatar, Badge, Button, PageHeader } from "@/components/ui/primitives";
 import { ROLE_LABEL, type Role } from "@/lib/permissions";
 import { cn, timeAgo } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
-import { setUserStatus } from "../actions";
 import { ResetButtons } from "./reset-buttons";
 import { UserForm } from "./user-form";
 
@@ -92,20 +91,7 @@ export default async function TeamPage() {
                     departments={departments}
                   />
                 </Dialog>
-                {u.id !== session.user.id && (
-                  <>
-                    <ResetButtons id={u.id} name={u.name} />
-                    {u.status === "active" ? (
-                      <ActionButton action={setUserStatus} fields={{ id: u.id, status: "disabled" }} variant="danger" confirm={`Remove ${u.name}'s access now? They are signed out everywhere.`}>
-                        Disable
-                      </ActionButton>
-                    ) : (
-                      <ActionButton action={setUserStatus} fields={{ id: u.id, status: "active" }}>
-                        Enable
-                      </ActionButton>
-                    )}
-                  </>
-                )}
+                {u.id !== session.user.id && <ResetButtons id={u.id} name={u.name} status={u.status} />}
               </div>
             </li>
           ))}

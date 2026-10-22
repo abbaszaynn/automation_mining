@@ -15,7 +15,7 @@ export async function listTasks(tx: Tx, f: TaskFilter): Promise<TaskRowData[]> {
   const like = (f.words ?? []).map((w) => `%${w.replace(/[%_\\]/g, (m) => "\\" + m)}%`);
   return tx<TaskRowData[]>`
     select t.id, t.ref, t.title, t.kind, t.priority, t.status, t.due_at, t.completed_at, t.escalation_level,
-           u.name as owner_name, c.name as company_name, a.short_name as authority
+           t.created_at, u.name as owner_name, c.name as company_name, a.short_name as authority, l.name as lease_name
     from tasks t
     left join users u on u.id = t.owner_id
     left join companies c on c.id = t.company_id

@@ -1,8 +1,11 @@
-import { CalendarCheck2, Download, Plus, Search } from "lucide-react";
+import { CalendarCheck2, Download, GanttChart, List, Plus, Search } from "lucide-react";
+import Link from "next/link";
 import { FilterForm } from "@/components/filter-form";
 import { GroupedTasks } from "@/components/task-list";
+import { TaskTimeline } from "@/components/task-timeline";
 import { ButtonLink, EmptyState, Input, PageHeader, Select, Tabs } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
+import { cn } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
 import { keywords, lookups } from "@/server/queries/lookups";
@@ -11,7 +14,7 @@ import { TASK_KIND_LABEL } from "@/server/services/tasks";
 
 export const metadata = { title: "Deadlines" };
 
-type SP = { view?: string; q?: string; owner?: string; kind?: string };
+type SP = { view?: string; q?: string; owner?: string; kind?: string; layout?: string };
 
 export default async function DeadlinesPage({ searchParams }: { searchParams: Promise<SP> }) {
   const { session, ctx } = await requireUser("tasks.view_all");
@@ -37,6 +40,15 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
     if (sp.q) p.set("q", sp.q);
     if (sp.owner) p.set("owner", sp.owner);
     if (sp.kind) p.set("kind", sp.kind);
+    if (sp.layout) p.set("layout", sp.layout);
+    return `/deadlines?${p}`;
+  };
+  // Timeline for open work; closed work reads better as a list.
+  const list = sp.layout === "list" || view === "done";
+  const layoutHref = (l: "timeline" | "list") => {
+    const p = new URLSearchParams(Object.entries(sp).filter(([, v]) => v) as [string, string][]);
+    if (l === "list") p.set("layout", "list");
+    else p.delete("layout");
     return `/deadlines?${p}`;
   };
   const current = qs(view!);
@@ -72,6 +84,7 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
 
       <FilterForm className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row" action="/deadlines">
         <input suppressHydrationWarning type="hidden" name="view" value={view} />
+        {sp.layout && <input suppressHydrationWarning type="hidden" name="layout" value={sp.layout} />}
         <div className="relative col-span-2 flex-1">
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-ink-3" />
           <Input type="search" name="q" defaultValue={sp.q} placeholder="Search: authority, lease, company, person, reference…" className="pl-9" />
@@ -109,7 +122,35 @@ export default async function DeadlinesPage({ searchParams }: { searchParams: Pr
             {words ? "Try fewer words, or the authority's short name (Mines Dept, SECP, FBR)." : "When a letter is logged or a lease date approaches, its tasks appear here automatically."}
           </EmptyState>
         ) : (
-          <GroupedTasks tasks={tasks} />
+          <>
+            {view !== "done" && (
+              <div className="mb-3 flex justify-end">
+                <span className="inline-flex rounded-lg border border-line bg-surface p-0.5 text-sm">
+                  {(
+                    [
+                      ["timeline", "Timeline", <GanttChart key="g" className="size-4" />],
+                      ["list", "List", <List key="l" className="size-4" />],
+                    ] as const
+                  ).map(([key, label, icon]) => {
+                    const on = (key === "list") === list;
+                    return (
+                      <Link
+                        key={key}
+                        href={layoutHref(key)}
+                        scroll={false}
+                        aria-current={on ? "page" : undefined}
+                        className={cn("inline-flex items-center gap-1.5 rounded-md px-3 py-1 transition-colors", on ? "bg-surface-2 font-medium text-ink" : "text-ink-3 hover:text-ink")}
+                      >
+                        {icon}
+                        {label}
+                      </Link>
+                    );
+                  })}
+                </span>
+              </div>
+            )}
+            {list ? <GroupedTasks tasks={tasks} /> : <TaskTimeline tasks={tasks} />}
+          </>
         )}
       </div>
     </>

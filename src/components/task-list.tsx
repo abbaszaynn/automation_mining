@@ -16,6 +16,8 @@ export type TaskRowData = {
   ownerName: string | null;
   companyName: string | null;
   authority: string | null;
+  leaseName?: string | null;
+  createdAt?: Date;
 };
 
 const GROUPS: { key: string; label: string; tone: Tone; test: (n: number) => boolean }[] = [
