@@ -8,6 +8,7 @@ import { formObject, guard, UserError } from "@/server/action";
 import { audit } from "@/server/audit";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
+import { createTask } from "@/server/services/tasks";
 
 const date = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional();
 
@@ -152,5 +153,58 @@ export async function importLeasesAction(fd: FormData): Promise<ActionResult> {
     const msg = `Imported: ${created} new, ${updated} updated.`;
     if (problems.length) throw new UserError(`${msg} ${problems.length} row(s) skipped — ${problems.slice(0, 3).join("; ")}`);
     return ok(msg);
+  });
+}
+
+const StageUpdate = z.object({
+  id: z.string().uuid(),
+  stage: z.enum(["documents", "survey", "committee", "epa_noc", "agreement", "el_fee", "granted"]),
+  nextStep: z.string().trim().max(500).optional(),
+  nextStepDue: date,
+  note: z.string().trim().max(1000).optional(),
+});
+
+/** Move a mine along the licensing steps; every change goes into its history. */
+export async function updateLeaseStage(fd: FormData): Promise<ActionResult> {
+  return guard(async () => {
+    const { ctx } = await requireUser("leases.manage");
+    const i = StageUpdate.parse(formObject(fd));
+    await withCtx(ctx, async (tx) => {
+      const [l] = await tx`select id, name, company_id, stage from leases where id = ${i.id}`;
+      if (!l) throw new UserError("Mine not found.");
+      await tx`
+        update leases set stage = ${i.stage}, next_step = ${i.nextStep ?? null}, next_step_due = ${i.nextStepDue ?? null},
+                          stage_updated_at = now(), status = case when ${i.stage} = 'granted' and status = 'applied' then 'active' else status end
+        where id = ${i.id}`;
+      const note = i.note || (l.stage !== i.stage ? null : i.nextStep ? `Next step: ${i.nextStep}` : null);
+      await tx`insert into lease_stage_events (lease_id, company_id, stage, note, actor_id) values (${i.id}, ${l.companyId}, ${i.stage}, ${note}, ${ctx.userId})`;
+
+      // A next step with a date is a deadline like any other: one open task per
+      // mine carries it, so reminders and escalation apply. Saving again updates it.
+      const key = `lease-step:${i.id}`;
+      const [open] = await tx`select id from tasks where source_key = ${key} and status in ('open','in_progress')`;
+      if (i.nextStep && i.nextStepDue) {
+        const title = `${l.name}: ${i.nextStep}`.slice(0, 200);
+        const dueAt = new Date(`${i.nextStepDue}T12:00:00Z`); // 17:00 Pakistan time
+        if (open) {
+          await tx`update tasks set title = ${title}, due_at = ${dueAt}, escalation_level = 0 where id = ${open.id}`;
+        } else {
+          await tx`update tasks set source_key = null where source_key = ${key}`; // free the key held by a closed one
+          const [s] = await tx`select value from settings where key = 'compliance.default_owner'`;
+          await createTask(tx, ctx, {
+            title, kind: "action", priority: "high", ownerId: (s?.value as string) ?? ctx.userId!, dueAt,
+            companyId: l.companyId, leaseId: i.id, requiresProof: true, source: "lease", sourceKey: key,
+          });
+        }
+      } else if (open) {
+        await tx`update tasks set status = 'cancelled' where id = ${open.id}`;
+        await tx`insert into task_events (task_id, company_id, actor_id, type, note) values (${open.id}, ${l.companyId}, ${ctx.userId}, 'cancelled', 'Next step cleared on the mine page')`;
+      }
+      await audit(tx, ctx, "lease.stage", "lease", i.id, { from: l.stage, to: i.stage, nextStepDue: i.nextStepDue ?? null }, l.companyId);
+    });
+    revalidatePath(`/leases/${i.id}`);
+    revalidatePath("/leases");
+    revalidatePath("/");
+    return ok("Progress updated.");
   });
 }

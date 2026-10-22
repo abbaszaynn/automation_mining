@@ -1,17 +1,20 @@
 import { FileText, Plus } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { StageSteps } from "@/components/licence-track";
 import { LeaseMap } from "@/components/lease-map";
 import { TaskRow } from "@/components/task-list";
 import { Dialog } from "@/components/ui/client";
 import { Badge, Button, ButtonLink, Facts, PageHeader, Panel } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
-import { cn, daysFromToday, formatDate, money } from "@/lib/utils";
+import { stageLabel } from "@/lib/licensing";
+import { formatDate, formatDateTime, money } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
 import { listTasks } from "@/server/queries/tasks";
 import { CATEGORY_LABEL } from "@/server/services/documents";
 import { LEASE_STATUS, LICENCE_TYPE, LeaseForm } from "../lease-form";
+import { StageForm } from "./stage-form";
 
 export const metadata = { title: "Lease" };
 
@@ -22,24 +25,25 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
   const data = await withCtx(ctx, async (tx) => {
     const [l] = await tx`select l.*, c.name as company_name, c.legal_name from leases l join companies c on c.id = l.company_id where l.id = ${id}`;
     if (!l) return null;
-    const [tasks, done, docs, letters, companies] = await Promise.all([
+    const [tasks, done, docs, letters, companies, history] = await Promise.all([
       listTasks(tx, { view: "open", leaseId: id }),
       listTasks(tx, { view: "done", leaseId: id, limit: 10 }),
       tx`select id, title, category, confidentiality, updated_at from documents where lease_id = ${id} and deleted_at is null order by updated_at desc`,
       tx`select id, ref, subject, received_at from correspondence where lease_id = ${id} order by received_at desc limit 10`,
       tx<{ id: string; name: string }[]>`select id, name from companies order by name`,
+      tx`select e.stage, e.note, e.at, u.name as actor_name from lease_stage_events e left join users u on u.id = e.actor_id where e.lease_id = ${id} order by e.at desc limit 20`,
     ]);
-    return { l, tasks, done, docs, letters, companies };
+    return { l, tasks, done, docs, letters, companies, history };
   });
   if (!data) notFound();
   const { l } = data;
   const manage = can(session.user.role, "leases.manage");
-  const n = l.expiresOn ? daysFromToday(l.expiresOn) : null;
+  const due = l.nextStepDue ? new Date(l.nextStepDue).toISOString().slice(0, 10) : null;
 
   return (
     <>
       <PageHeader
-        back={{ href: "/leases", label: "Leases" }}
+        back={{ href: "/leases", label: "Mines" }}
         title={l.name}
         description={
           <span className="flex flex-wrap items-center gap-2">
@@ -101,25 +105,44 @@ export default async function LeasePage({ params }: { params: Promise<{ id: stri
         </div>
 
         <aside className="flex flex-col gap-6">
-          <Panel>
-            <p className="text-sm text-ink-3">Expiry</p>
-            <p className={cn("text-xl font-semibold", n !== null && n < 0 ? "text-danger" : n !== null && n <= 90 ? "text-warn" : "text-ink")}>
-              {l.expiresOn ? formatDate(l.expiresOn, true) : "Not recorded"}
-            </p>
-            {n !== null && <p className="text-sm text-ink-2">{n < 0 ? `Expired ${-n} days ago` : `${n} days left · renewal task opens 90 days before`}</p>}
-            <div className="mt-4 border-t border-line pt-4">
-              <Facts
-                items={[
-                  ["Type", LICENCE_TYPE[l.licenceType]],
-                  ["Minerals", l.minerals.join(", ") || null],
-                  ["Location", l.district],
-                  ["Area", l.areaHectares ? `${Number(l.areaHectares).toLocaleString()} ha` : null],
-                  ["Granted", l.grantedOn ? formatDate(l.grantedOn, true) : null],
-                  ["Annual fee", l.annualFee ? `${money(l.annualFee, l.feeCurrency)}${l.feeDueMonth ? `, due ${new Date(2000, l.feeDueMonth - 1).toLocaleString("en", { month: "long" })}` : ""}` : null],
-                  ["Royalty", l.royaltyRate],
-                ]}
-              />
-            </div>
+          <Panel title="Licensing progress" description={l.stageUpdatedAt ? `Updated ${formatDate(l.stageUpdatedAt)}` : undefined}>
+            <StageSteps stage={l.stage} nextStep={l.nextStep} nextStepDue={l.nextStepDue} />
+            {manage && (
+              <div className="mt-4 border-t border-line pt-4">
+                <Dialog title={`Update progress — ${l.name}`} trigger={<Button className="w-full">Update progress</Button>}>
+                  <StageForm id={l.id} stage={l.stage} nextStep={l.nextStep} nextStepDue={due} />
+                </Dialog>
+              </div>
+            )}
+          </Panel>
+          {data.history.length > 0 && (
+            <Panel title="History" bodyClassName="p-0">
+              <ul className="divide-y divide-line">
+                {data.history.map((e, i) => (
+                  <li key={i} className="px-4 py-2.5 text-sm">
+                    <span className="block font-medium text-ink">{stageLabel(e.stage)}</span>
+                    {e.note && <span className="block text-ink-2">{e.note}</span>}
+                    <span className="block text-xs text-ink-3">
+                      {formatDateTime(e.at)}
+                      {e.actorName ? ` · ${e.actorName}` : ""}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Panel>
+          )}
+          <Panel title="Details">
+            <Facts
+              items={[
+                ["Type", LICENCE_TYPE[l.licenceType]],
+                ["Minerals", l.minerals.join(", ") || null],
+                ["Location", l.district],
+                ["Area", l.areaHectares ? `${Number(l.areaHectares).toLocaleString()} ha` : null],
+                ["Granted", l.grantedOn ? formatDate(l.grantedOn, true) : null],
+                ["Expires", l.expiresOn ? formatDate(l.expiresOn, true) : null],
+                ["Annual fee", l.annualFee ? money(l.annualFee, l.feeCurrency) : null],
+              ]}
+            />
             {l.notes && <p className="mt-4 rounded-lg bg-sunk p-3 text-xs text-ink-2">{l.notes}</p>}
           </Panel>
           <Panel title="Documents" bodyClassName="p-0">

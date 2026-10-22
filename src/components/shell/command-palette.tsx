@@ -15,7 +15,7 @@ const PAGES: { label: string; href: string; perm?: Parameters<typeof can>[1] }[]
   { label: "Correspondence", href: "/correspondence", perm: "correspondence.view" },
   { label: "Approvals", href: "/approvals", perm: "approvals.decide" },
   { label: "Leads & investors", href: "/leads", perm: "leads.view" },
-  { label: "Leases & licences", href: "/leases", perm: "leases.view" },
+  { label: "Mines & licences", href: "/leases", perm: "leases.view" },
   { label: "Document vault", href: "/vault", perm: "vault.view" },
   { label: "Website content", href: "/website", perm: "website.manage" },
   { label: "People & access", href: "/admin/team", perm: "team.manage" },

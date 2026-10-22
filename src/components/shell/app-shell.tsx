@@ -98,7 +98,7 @@ export function AppShell({
       label: "Growth & assets",
       items: [
         { href: "/leads", label: "Leads & investors", icon: <Handshake />, perm: "leads.view" as Permission, count: data.counts.newLeads },
-        { href: "/leases", label: "Leases & licences", icon: <Map />, perm: "leases.view" as Permission },
+        { href: "/leases", label: "Mines & licences", icon: <Map />, perm: "leases.view" as Permission },
         { href: "/vault", label: "Document vault", icon: <FileStack />, perm: "vault.view" as Permission },
         { href: "/website", label: "Website", icon: <Globe />, perm: "website.manage" as Permission },
       ],

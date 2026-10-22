@@ -1,10 +1,12 @@
 import { ArrowRight, CalendarClock, CheckCircle2, Search } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { DueText, StageBar } from "@/components/licence-track";
 import { ActionButton } from "@/components/ui/client";
 import { ButtonLink, Dot, EmptyState, Panel } from "@/components/ui/primitives";
+import { LICENCE_STAGES, stageIndex } from "@/lib/licensing";
 import { can } from "@/lib/permissions";
-import { cn, compactMoney, daysFromToday, dueLabel, formatDate, plural, timeAgo } from "@/lib/utils";
+import { cn, compactMoney, daysFromToday, dueLabel, plural, timeAgo } from "@/lib/utils";
 import { getSession, requireUser } from "@/server/auth/session";
 import { loadDashboard } from "@/server/queries/dashboard";
 import { STAGES, STAGE_LABEL, type Stage } from "@/server/services/leads";
@@ -34,13 +36,17 @@ export default async function CommandCenter() {
   const activeStages = STAGES.filter((s) => s !== "lost");
   const openValue = activeStages.filter((s) => s !== "won").reduce((a, s) => a + (stageCount[s]?.value ?? 0), 0);
 
-  const attention = [...overdue, ...thisWeek].slice(0, 7);
+  // Overdue first, then whatever is due soonest (next 30 days), so the list is never empty while work is coming.
+  const attention = [...d.open].sort((a, b) => +new Date(a.dueAt) - +new Date(b.dueAt)).slice(0, 7);
+  const nextUp = attention.find((t) => daysFromToday(t.dueAt) >= 0);
   const summary =
     overdue.length > 0
       ? `${plural(overdue.length, "deadline")} overdue${thisWeek.length ? `, ${thisWeek.length} more due this week` : ""}.`
       : thisWeek.length > 0
         ? `Nothing overdue. ${plural(thisWeek.length, "deadline")} due this week.`
-        : "Nothing overdue and nothing due this week.";
+        : nextUp
+          ? `Nothing overdue. Next: ${nextUp.title}, ${dueLabel(nextUp.dueAt).toLowerCase()}.`
+          : "Nothing overdue and nothing due in the next 30 days.";
 
   return (
     <div className="flex flex-col gap-6">
@@ -129,7 +135,7 @@ export default async function CommandCenter() {
           >
             {attention.length === 0 ? (
               <EmptyState icon={<CheckCircle2 />} title="You're all clear">
-                Nothing is overdue or due in the next seven days.
+                Nothing is overdue or due in the next 30 days.
               </EmptyState>
             ) : (
               <ul className="divide-y divide-line">
@@ -174,31 +180,30 @@ export default async function CommandCenter() {
         {/* ── Side column: renewals and investors ───────────────────────────── */}
         <div className="flex flex-col gap-6">
           <Panel
-            title="Lease renewals"
+            title="Mines"
             actions={
               <ButtonLink href="/leases" variant="ghost" size="sm">
-                Leases <ArrowRight />
+                All mines <ArrowRight />
               </ButtonLink>
             }
             bodyClassName="p-0"
           >
-            {d.renewals.length === 0 ? (
-              <EmptyState icon={<CalendarClock />} title="No renewals in the next six months" />
+            {d.mines.length === 0 ? (
+              <EmptyState icon={<CalendarClock />} title="No mines on record" />
             ) : (
               <ul className="divide-y divide-line">
-                {d.renewals.slice(0, 4).map((l) => {
-                  const n = daysFromToday(l.expiresOn);
-                  return (
-                    <li key={l.id}>
-                      <Link href={`/leases/${l.id}`} className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-sunk">
-                        <span className="min-w-0 flex-1 truncate text-sm font-medium text-ink">{l.name}</span>
-                        <span className={cn("shrink-0 text-sm", n < 0 ? "font-medium text-danger" : n <= 90 ? "text-warn" : "text-ink-3")}>
-                          {n < 0 ? `Expired ${formatDate(l.expiresOn)}` : `${n} days`}
-                        </span>
-                      </Link>
-                    </li>
-                  );
-                })}
+                {d.mines.map((m) => (
+                  <li key={m.id}>
+                    <Link href={`/leases/${m.id}`} className="block px-4 py-2.5 transition-colors hover:bg-sunk">
+                      <span className="flex items-baseline justify-between gap-3">
+                        <span className="min-w-0 truncate text-sm font-medium text-ink">{m.name}</span>
+                        <span className="shrink-0 text-xs text-ink-3">{LICENCE_STAGES[stageIndex(m.stage)]?.short ?? "—"}</span>
+                      </span>
+                      <StageBar stage={m.stage} className="mt-1.5" />
+                      {m.nextStepDue && <DueText due={m.nextStepDue} className="mt-1 block text-xs" />}
+                    </Link>
+                  </li>
+                ))}
               </ul>
             )}
           </Panel>

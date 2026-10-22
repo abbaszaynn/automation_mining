@@ -134,58 +134,95 @@ export async function seed(opts: SeedOptions = { demo: true }) {
       auth[short] = a.id;
     }
 
-    // ── Leases (real sites & polygons, demo dates) ───────────────────────────
+    // ── Mines (real sites & polygons, real licensing status) ──────────────────
+    // Earth Lux holds no licences on this platform; its sites stay off it.
+    // Where each mine stands, as reported by management on 22 October 2026.
+    // Steps: documents → survey → committee → epa_noc → agreement → el_fee → granted.
+    type Status = { stage: string; next: string; due?: string; name?: string; district?: string; licenceType?: string };
+    const STATUS: Record<string, Status> = {
+      bagicha: { stage: "el_fee", licenceType: "exploration_licence", due: "2026-11-14", next: "Deposit the exploration licence (EL) fee with the Mines Department. Most critical." },
+      gultari: { stage: "epa_noc", due: "2026-11-03", next: "Get the NOC from EPA Skardu within 15 days of the Mines Department letter of 19 Oct, and sign the mineral agreement." },
+      kharmang: { stage: "epa_noc", name: "Mehdiabad, Kharmang — Polymetallic Structure", district: "Mehdiabad, Kharmang", next: "Approved by the Mines Committee. Get the NOC from EPA Skardu, then sign the mineral agreement." },
+      skardu: { stage: "committee", name: "Skardu — Placer Gold", next: "Topography map approved by the surveyor. Next: Mines Committee." },
+      hilal: { stage: "epa_noc", licenceType: "exploration_licence", due: "2026-10-30", next: "Get the NOC from EPA Skardu and sign the mineral agreement by 30 Oct. The EL fee is then due within one month of signing." },
+      shigar: { stage: "survey", name: "Shigar (Askoli) Copper Deposit", district: "Askoli, Shigar", next: "File still with the Skardu department. Get the topography map from the surveyor, Mines Department Gilgit." },
+      gojal: { stage: "survey", next: "Detailed geological report and documents submitted. Waiting for the surveyor to make the topography map." },
+      ishkoman: { stage: "survey", next: "Detailed geological report and documents submitted. Waiting for the surveyor to make the topography map." },
+    };
+    const onDate = (d: string, hour = 17) => new Date(`${d}T${String(hour - 5).padStart(2, "0")}:00:00Z`); // hour in Pakistan time
+
     const leaseIds: Record<string, string> = {};
+    const leaseCompany: Record<string, string> = {};
     let n = 1;
     const allLocations = site.companies.flatMap((c) => c.locations);
-    const expiryPlan = [70, 400, 900, 1300, 160, 30, 600, 1500, 820, 1100]; // days from today: some due soon on purpose
     for (const c of site.companies) {
+      if (c.id === "earth-lux-mines") continue;
       for (const d of c.deposits) {
         const place = (d.location ?? d.name).split(",")[0].trim();
-        const loc = allLocations.find((l) => l.name.toLowerCase().includes(place.toLowerCase().split(" ")[0]));
-        const areaKm = Number((d.details ?? []).join(" ").match(/Area:\s*([\d.]+)\s*sq/i)?.[1] ?? NaN);
-        const minerals = (d.details ?? []).filter((x) => !/^area|riverbed|licen/i.test(x)).map((x) => x.split(",")[0].replace(/indications?|initial samples recovered|vein exposed at surface/gi, "").trim()).filter(Boolean).slice(0, 5);
-        const licenceType = /exploration/i.test((d.details ?? []).join(" ")) ? "exploration_licence" : /reconnaissance/i.test((d.details ?? []).join(" ")) ? "reconnaissance_licence" : "mining_lease";
-        const exp = days(expiryPlan[(n - 1) % expiryPlan.length]);
-        // The website's own name for the deposit; add the place when the name alone is generic.
-        const title = d.name.toLowerCase().includes(place.toLowerCase().split(" ")[0]) ? d.name : `${place} — ${d.name}`;
+        const key = place.toLowerCase().split(" ")[0];
+        const st = STATUS[key];
+        const loc = allLocations.find((l) => l.name.toLowerCase().includes(key));
         const details = d.details ?? [];
+        const areaKm = Number(details.join(" ").match(/Area:\s*([\d.]+)\s*sq/i)?.[1] ?? NaN);
+        const minerals = details.filter((x) => !/^area|riverbed|licen/i.test(x)).map((x) => x.split(",")[0].replace(/indications?|initial samples recovered|vein exposed at surface/gi, "").trim()).filter(Boolean).slice(0, 5);
+        const licenceType = st?.licenceType ?? (/exploration/i.test(details.join(" ")) ? "exploration_licence" : /reconnaissance/i.test(details.join(" ")) ? "reconnaissance_licence" : "exploration_licence");
+        // The website's own name for the deposit; add the place when the name alone is generic.
+        const title = st?.name ?? (d.name.toLowerCase().includes(key) ? d.name : `${place} — ${d.name}`);
         const riverbed = details.join(" ").match(/Riverbed Length:\s*([^,]+)/i)?.[1];
-        const stated = /exploration|reconnaissance/i.test(details.join(" "));
         const facts = [
           `Licence holder: ${d.licenceHolder ?? c.name}.`,
-          d.status ? `Site status on gbmines.com: ${d.status}.` : null,
           d.type ? `Principal resource: ${d.type}.` : null,
           d.roadAccess ? "Road access to site." : null,
           riverbed ? `Riverbed length: ${riverbed.trim()}.` : null,
-          stated ? null : "Licence type to be confirmed from the deed.",
         ].filter(Boolean).join(" ");
+        const companyId = holderCompany(d.licenceHolder ?? c.name);
         const [l] = await tx`
           insert into leases ${tx({
-            companyId: holderCompany(d.licenceHolder ?? c.name),
+            companyId,
             leaseNo: `GB-${String(n).padStart(2, "0")}-TBC`,
             name: title,
             minerals,
-            district: d.location ?? null,
+            district: st?.district ?? d.location ?? null,
             areaHectares: Number.isFinite(areaKm) ? areaKm * 100 : null,
             licenceType,
-            status: "active",
-            grantedOn: demo ? new Date(exp.getTime() - 5 * 365 * DAY) : null,
-            expiresOn: demo ? exp : null,
-            annualFee: demo ? (licenceType === "mining_lease" ? 250000 : 100000) : null,
-            feeDueMonth: demo ? ((n * 3) % 12) + 1 : null,
+            status: "applied",
             royaltyRate: "As per GB Mining Concession Rules",
-            conditions: d.status === "Operational" ? "Operational. Quarterly production returns to the Mines Department." : "Exploratory phase. Annual work programme and exploration report required.",
             polygon: loc ? tx.json(loc.polygon as never) : null,
-            notes: demo
-              ? `${facts} Licence number, grant and expiry dates and fees are DEMO values: enter them from the original deed.`
-              : `${facts} Site and boundary imported from gbmines.com. Enter the licence number, dates and fees from the original deed.`,
+            notes: `${facts} Site and boundary from gbmines.com. Enter the licence number once the licence is granted.`,
+            stage: st?.stage ?? null,
+            nextStep: st?.next ?? null,
+            nextStepDue: st?.due ?? null,
+            stageUpdatedAt: st ? new Date() : null,
           })} returning id`;
+        if (st) {
+          await tx`insert into lease_stage_events (lease_id, company_id, stage, note) values (${l.id}, ${companyId}, ${st.stage}, ${`Status recorded: ${st.next}`})`;
+        }
         leaseIds[place.toLowerCase()] = l.id;
+        leaseCompany[l.id] = companyId;
         n++;
       }
     }
     const lease = (k: string) => Object.entries(leaseIds).find(([key]) => key.includes(k))?.[1] ?? null;
+
+    // ── Licensing deadlines (real) ────────────────────────────────────────────
+    const owner = uid.compliance ?? uid.admin;
+    const licensing: { lease: string; title: string; due: string; kind: string; priority: string; description: string }[] = [
+      { lease: "bagicha", title: "Deposit EL fee — Bagicha", due: "2026-11-14", kind: "payment", priority: "critical", description: "Exploration licence fee to the Mines Department. Most critical mine. Attach the paid challan as proof." },
+      { lease: "gultari", title: "Get NOC from EPA Skardu — Gultari", due: "2026-11-03", kind: "action", priority: "critical", description: "Required within 15 days of the Mines Department letter of 19 Oct. Attach the NOC as proof." },
+      { lease: "gultari", title: "Sign mineral agreement — Gultari", due: "2026-11-03", kind: "action", priority: "high", description: "Per the Mines Department letter of 19 Oct. Check the letter for the exact signing date and move this deadline if it differs." },
+      { lease: "hilal", title: "Sign mineral agreement with the Mines Department — Hilal Abad", due: "2026-10-30", kind: "action", priority: "critical", description: "Zircon Mines must sign by 30 Oct. The EL fee falls due one month after signing." },
+      { lease: "hilal", title: "Get NOC from EPA Skardu — Hilal Abad", due: "2026-10-30", kind: "action", priority: "high", description: "Needed alongside the mineral agreement. Attach the NOC as proof." },
+      { lease: "hilal", title: "Deposit EL fee — Hilal Abad", due: "2026-11-30", kind: "payment", priority: "high", description: "Due within one month of signing the mineral agreement. If the agreement is signed on a date other than 30 Oct, move this deadline to one month after it." },
+    ];
+    for (const t of licensing) {
+      const leaseId = lease(t.lease);
+      if (!leaseId) continue;
+      await createTask(tx, ctx, {
+        title: t.title, description: t.description, kind: t.kind, priority: t.priority, ownerId: owner,
+        dueAt: onDate(t.due), companyId: leaseCompany[leaseId], departmentId: dept["Compliance & Licensing"], leaseId,
+        requiresProof: true, source: "manual", sourceKey: `licensing:${t.lease}:${t.title}`,
+      });
+    }
 
     if (demo) {
     // ── Vault documents (demo files) ─────────────────────────────────────────
@@ -193,8 +230,9 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     // site. The files themselves are placeholders until the originals are uploaded.
     const docCategory: Record<string, string> = { Map: "survey_map", "Geological Report": "geological_report", License: "corporate" };
     for (const c of site.companies) {
+      if (c.id === "earth-lux-mines") continue;
       for (const w of c.documents) {
-        const holder = /zircon/i.test(w.url) ? zircon.id : /durr/i.test(w.url) ? durr.id : c.id === "earth-lux-mines" ? earth.id : durr.id;
+        const holder = /zircon/i.test(w.url) ? zircon.id : durr.id;
         const place = w.title.split(" - ")[1]?.trim();
         const title = w.type === "License" ? `${w.title} — ${holder === zircon.id ? "Zircon Mines (Pvt) Ltd" : "Durr Mines and Minerals (Pvt) Ltd"}` : w.title.replace(" - ", " — ");
         await addDoc(tx, {
@@ -209,39 +247,10 @@ export async function seed(opts: SeedOptions = { demo: true }) {
       }
     }
     const docRestricted = await addDoc(tx, { title: "Consortium shareholding & cap table", category: "corporate", confidentiality: "restricted", companyId: parent.id, lines: ["Shareholding of Durr & Zircon Consortium.", "Restricted: CEO and administrators only."], tags: ["corporate", "shares"] });
-    await addDoc(tx, { title: "SECP certificate of incorporation — Earth Lux", category: "corporate", confidentiality: "internal", companyId: earth.id, lines: ["Corporate Unique Identification No. 0238137", "Incorporated 28 August 2023, Gilgit."], tags: ["secp", "incorporation"] });
     await addDoc(tx, { title: "GB Mineral Corridor Report 2026", category: "investor", confidentiality: "public", companyId: parent.id, lines: ["Investor report published on gbmines.com/documents."], tags: ["investor", "report"] });
 
-    // ── Correspondence & tasks (demo) ────────────────────────────────────────
     const letterDoc = async (title: string, lines: string[], companyId: string) =>
       addDoc(tx, { title, category: "correspondence", confidentiality: "internal", companyId, lines });
-
-    const l1doc = await letterDoc("Mines Dept letter — quarterly production return", ["No. DG(M&M)/GB/2026/1187", "Subject: Submission of quarterly production return", "You are directed to submit the production return for the quarter ending September within 15 days."], durr.id);
-    const [l1] = await tx`
-      insert into correspondence ${tx({ companyId: durr.id, authorityId: auth["Mines Dept"], theirRef: "DG(M&M)/GB/2026/1187", subject: "Submission of quarterly production return (Jul–Sep)", summary: "Mines Department directs Durr Mines to submit the quarterly production return for the Bagicha and Skardu placer operations within 15 days.", receivedVia: "post", receivedAt: days(-17), letterDate: days(-18), leaseId: lease("bagicha"), documentId: l1doc, status: "open", createdBy: uid.compliance })}
-      returning id`;
-    await createTask(tx, { ...ctx, userId: uid.compliance }, { title: "Submit quarterly production return to Mines Dept", description: "Bagicha marble and Skardu placer gold, July–September. Attach the receiving copy stamped by the Directorate.", kind: "submission", priority: "high", ownerId: uid.compliance, dueAt: days(-2, 17), companyId: durr.id, departmentId: dept["Compliance & Licensing"], correspondenceId: l1.id, leaseId: lease("bagicha"), source: "ai" });
-
-    const l2doc = await letterDoc("Notice of hearing — Licensing Committee", ["No. MMD/LC/2026/442", "Subject: Hearing on renewal of mining lease, Hilal Abad", "The Chief Executive or authorised representative is required to appear before the Licensing Committee."], zircon.id);
-    const [l2] = await tx`
-      insert into correspondence ${tx({ companyId: zircon.id, authorityId: auth["Mines Dept"], theirRef: "MMD/LC/2026/442", subject: "Hearing before the Licensing Committee — Hilal Abad lease", summary: "The Licensing Committee requires an authorised representative to appear with the original lease deed and the last two annual work reports.", receivedVia: "whatsapp", receivedAt: days(-3), letterDate: days(-4), leaseId: lease("hilal"), documentId: l2doc, status: "open", createdBy: uid.compliance })}
-      returning id`;
-    await createTask(tx, { ...ctx, userId: uid.compliance }, { title: "Appear before Licensing Committee — Hilal Abad", description: "Carry the original lease deed, last two annual work reports and the authority letter for the representative.", kind: "committee", priority: "critical", ownerId: uid.head, dueAt: days(2, 10), companyId: zircon.id, departmentId: dept["Compliance & Licensing"], correspondenceId: l2.id, leaseId: lease("hilal"), source: "ai" });
-    await createTask(tx, { ...ctx, userId: uid.compliance }, { title: "Prepare authority letter for the committee representative", kind: "action", priority: "high", ownerId: uid.compliance, dueAt: days(1, 15), companyId: zircon.id, departmentId: dept["Compliance & Licensing"], correspondenceId: l2.id, source: "manual" });
-
-    const l3doc = await letterDoc("EPA notice — environmental monitoring report", ["No. EPA-GB/2026/319", "Subject: Environmental monitoring report", "Submit the half-yearly environmental monitoring report for Jutial Nala."], earth.id);
-    const [l3] = await tx`
-      insert into correspondence ${tx({ companyId: earth.id, authorityId: auth["GB-EPA"], theirRef: "EPA-GB/2026/319", subject: "Half-yearly environmental monitoring report — Jutial Nala", summary: "GB-EPA asks for the half-yearly environmental monitoring report for the Jutial Nala site.", receivedVia: "email", receivedAt: days(-12), letterDate: days(-13), leaseId: lease("jutial"), documentId: l3doc, status: "closed", createdBy: uid.compliance })}
-      returning id`;
-    const done = await createTask(tx, { ...ctx, userId: uid.compliance }, { title: "Submit environmental monitoring report to GB-EPA", kind: "submission", priority: "normal", ownerId: uid.compliance, dueAt: days(-1), companyId: earth.id, departmentId: dept["Compliance & Licensing"], correspondenceId: l3.id, leaseId: lease("jutial"), source: "ai" });
-    const proof = await addDoc(tx, { title: "Receiving copy — EPA monitoring report", category: "proof_of_completion", confidentiality: "internal", companyId: earth.id, lines: ["Received by GB-EPA, stamped."] });
-    if (done) {
-      await tx`update tasks set status = 'done', completed_at = ${days(-3)}, completed_by = ${uid.compliance}, proof_document_id = ${proof}, completion_note = 'Delivered by hand, receiving copy attached.' where id = ${done.id}`;
-      await tx`insert into task_events (task_id, company_id, actor_id, type, note, at) values (${done.id}, ${earth.id}, ${uid.compliance}, 'done', 'Delivered by hand, receiving copy attached.', ${days(-3)})`;
-    }
-
-    await createTask(tx, ctx, { title: "Renew vehicle fitness certificates (field fleet)", kind: "action", priority: "normal", ownerId: uid.field, dueAt: days(6), companyId: durr.id, departmentId: dept["Geology & Field Operations"], requiresProof: true });
-    await createTask(tx, ctx, { title: "Collect Shigar surface samples for assay", description: "Twelve grab samples along the mapped vein; GPS-tag each.", kind: "inspection", priority: "normal", ownerId: uid.field, dueAt: days(11), companyId: zircon.id, departmentId: dept["Geology & Field Operations"], leaseId: lease("shigar") });
 
     // Letter waiting for the admin to confirm what the reader extracted.
     const l4doc = await letterDoc("FBR notice — withholding statement", ["No. FBR/IR/GLT/2026/88", "Subject: Filing of withholding tax statement", "Please file the quarterly withholding statement within 10 days."], parent.id);

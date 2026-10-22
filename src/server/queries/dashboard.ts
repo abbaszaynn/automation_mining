@@ -24,7 +24,7 @@ export async function loadDashboard(ctx: Ctx) {
       from companies c
       left join tasks t on t.company_id = c.id
       group by c.id, c.name, c.kind
-      having count(t.id) > 0 or c.kind <> 'parent'
+      having count(t.id) > 0 or exists (select 1 from leases l where l.company_id = c.id)
       order by c.kind = 'parent' desc, c.name`;
 
     const pipeline = await tx`
@@ -47,6 +47,12 @@ export async function loadDashboard(ctx: Ctx) {
       where l.expires_on is not null and l.expires_on < now() + interval '180 days' and l.status <> 'relinquished'
       order by l.expires_on limit 6`;
 
+    const mines = await tx`
+      select l.id, l.name, l.stage, l.next_step, l.next_step_due, c.name as company_name
+      from leases l join companies c on c.id = l.company_id
+      where l.status <> 'relinquished'
+      order by l.next_step_due nulls last, c.name, l.name`;
+
     const [leaseStats] = await tx`
       select count(*)::int as total,
              count(*) filter (where status in ('active','renewal_due'))::int as active,
@@ -68,6 +74,6 @@ export async function loadDashboard(ctx: Ctx) {
              count(*) filter (where received_at > now() - interval '7 days')::int as week
       from correspondence`;
 
-    return { open, byCompany, pipeline, hotLeads, leadStats, renewals, leaseStats, approvals, completed, letters };
+    return { open, byCompany, pipeline, hotLeads, leadStats, renewals, mines, leaseStats, approvals, completed, letters };
   });
 }
