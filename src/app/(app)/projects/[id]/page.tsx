@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { MoneyBar, ZirconixNotice } from "@/components/money";
 import { Dialog } from "@/components/ui/client";
 import { Badge, Button, EmptyState, PageHeader, Panel } from "@/components/ui/primitives";
 import { can } from "@/lib/permissions";
@@ -7,7 +8,10 @@ import { ENTRY_TYPES, formatWeight, PROJECT_STATUS, pkr } from "@/lib/projects";
 import { cn, formatDate } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
+import { zirconixAppUrl } from "@/server/env";
+import { findZxProject, projectMoney, projectPosition } from "@/server/queries/finance";
 import { loadProject } from "@/server/queries/projects";
+import { zirconix } from "@/server/zirconix";
 import { ProjectForm } from "../project-form";
 import { EntryForm } from "./entry-form";
 import { VoidButton } from "./void-button";
@@ -53,12 +57,23 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
   });
   if (!data) notFound();
   const { project: p, totals: t } = data;
+
+  // The official money, from Zirconix; the ledger below is what the site reports.
+  const money = await zirconix(async (zx) => {
+    const zxId = await findZxProject(zx, p.id, p.zirconixProjectId);
+    return {
+      project: zxId ? await projectMoney(zx, zxId) : null,
+      choices: data.editing ? await zx<{ projectId: string; name: string }[]>`select project_id, name from ops.project_finance order by name` : [],
+    };
+  });
+  const zxp = money.ok ? money.data.project?.finance : undefined;
+  const pos = zxp ? projectPosition(zxp) : null;
   const owed = t.spent - t.paid;
   const onSite = t.extractedKg - t.dispatchedKg;
   const maxCost = Math.max(1, ...data.byCategory.map((x) => x.amount));
 
   const tiles: [string, string, string?, string?][] = [
-    ["Spent", pkr(t.spent), p.budget ? `of ${pkr(Number(p.budget))} budget` : "all costs"],
+    ["Site costs", pkr(t.spent), p.budget ? `site-reported · of ${pkr(Number(p.budget))} budget` : "site-reported, all costs"],
     ["Paid out", pkr(t.paid), "wages and suppliers"],
     ["Still owed", pkr(Math.max(0, owed)), "spent − paid", owed > 0 ? "warn" : undefined],
     ["Received", pkr(t.received), "for material sold", t.received > 0 ? "ok" : undefined],
@@ -84,11 +99,55 @@ export default async function ProjectPage({ params, searchParams }: { params: Pr
         actions={
           data.editing && (
             <Dialog title={`Edit ${p.name}`} wide trigger={<Button>Edit project</Button>}>
-              <ProjectForm project={p as never} {...data.editing} />
+              <ProjectForm project={p as never} {...data.editing} zirconixProjects={money.ok ? money.data.choices : null} />
             </Dialog>
           )
         }
       />
+
+      {money.ok && !zxp ? (
+        manage && (
+          <p className="mb-4 rounded-lg border border-line bg-sunk px-4 py-2.5 text-sm text-ink-2">
+            Not linked to Zirconix yet, so investor money for this project isn&apos;t shown. Choose its Zirconix project under <strong>Edit project</strong>.
+          </p>
+        )
+      ) : !money.ok ? (
+        <ZirconixNotice state={money} appUrl={zirconixAppUrl} admin={can(session.user.role, "settings.manage")} className="mb-4" />
+      ) : null}
+      {zxp && pos && (
+        <section className="mb-4 rounded-xl border border-line bg-surface p-4">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-md font-semibold text-ink">Money</h2>
+            <span className="text-2xs text-ink-3">{money.ok && money.demo ? "Sample figures" : "Live from Zirconix"} · official figures</span>
+          </div>
+          <dl className="mb-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-5">
+            {(
+              [
+                ["Received from investors", zxp.invested, zxp.committed ? `of ${pkr(zxp.committed)} committed` : undefined],
+                ["Sent to site", zxp.transferred, "transfers to directors"],
+                ["Spent", zxp.spent, "with receipts in Zirconix"],
+                ["With directors", pos.withDirectors, "sent, receipts to come"],
+                ["Left", pos.left, "received − spent"],
+              ] as const
+            ).map(([k, v, sub]) => (
+              <div key={k}>
+                <dt className="text-2xs text-ink-3">{k}</dt>
+                <dd className={cn("tabular text-lg font-semibold", v < 0 ? "text-danger" : "text-ink")}>{pkr(v)}</dd>
+                {sub && <dd className="text-2xs text-ink-3">{sub}</dd>}
+              </div>
+            ))}
+          </dl>
+          <MoneyBar invested={zxp.invested} transferred={zxp.transferred} spent={zxp.spent} committed={zxp.committed} />
+          <p className="mt-3 border-t border-line pt-3 text-xs text-ink-2">
+            Site-reported costs (ledger below): <strong className="tabular text-ink">{pkr(t.spent)}</strong> · receipted in Zirconix: <strong className="tabular text-ink">{pkr(zxp.spent)}</strong>
+            {Math.abs(t.spent - zxp.spent) >= 1 && (
+              <span className={cn("ml-1", t.spent > zxp.spent ? "text-warn" : "text-ink-3")}>
+                · {pkr(Math.abs(t.spent - zxp.spent))} {t.spent > zxp.spent ? "of site costs have no receipt in Zirconix yet" : "more receipted than the site reported"}
+              </span>
+            )}
+          </p>
+        </section>
+      )}
 
       {/* The figures that make the project accountable, all computed from the ledger. */}
       <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">

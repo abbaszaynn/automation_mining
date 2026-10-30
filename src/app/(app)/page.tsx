@@ -22,7 +22,7 @@ function greeting() {
 
 export default async function CommandCenter() {
   const s = await getSession();
-  if (s && !can(s.user.role, "dashboard.view")) redirect(s.user.role === "web_editor" ? "/website" : "/my-work");
+  if (s && !can(s.user.role, "dashboard.view")) redirect(s.user.role === "web_editor" ? "/website" : s.user.role === "investor" ? "/portal" : "/my-work");
   const { session, ctx } = await requireUser("dashboard.view");
   const d = await loadDashboard(ctx);
   const canDecide = can(session.user.role, "approvals.decide");

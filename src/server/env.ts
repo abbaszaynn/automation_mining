@@ -44,9 +44,16 @@ export const env = {
   whatsappToken: process.env.WHATSAPP_TOKEN || undefined,
   whatsappPhoneId: process.env.WHATSAPP_PHONE_NUMBER_ID || undefined,
   whatsappTemplate: process.env.WHATSAPP_TEMPLATE || "ops_alert",
+  /** Read-only link to Zirconix, the finance app (role ops_reader, views in schema ops). */
+  zirconixUrl: process.env.ZIRCONIX_DATABASE_URL || undefined,
+  /** Set by `npm run dev` when it serves sample Zirconix figures from a local database. */
+  zirconixDemo: process.env.ZIRCONIX_DEMO === "true",
   websiteRevalidateUrl: process.env.WEBSITE_REVALIDATE_URL || undefined,
   websiteRevalidateSecret: process.env.WEBSITE_REVALIDATE_SECRET || undefined,
 };
+
+/** Zirconix itself, where deposits, transfers and receipts are entered and approved. */
+export const zirconixAppUrl = (process.env.ZIRCONIX_APP_URL ?? "https://zirconix.gbmines.com").replace(/\/$/, "");
 
 /** Public website, for previews and "view on website" links. */
 export const websiteUrl = (process.env.WEBSITE_URL ?? "https://gbmines.com").replace(/\/$/, "");

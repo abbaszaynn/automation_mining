@@ -29,7 +29,7 @@ const EVENT_LABEL: Record<string, string> = {
 export default async function TaskPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-  const { session, ctx } = await requireUser();
+  const { session, ctx } = await requireUser("tasks.own");
 
   const data = await withCtx(ctx, async (tx) => {
     const [t] = await tx`

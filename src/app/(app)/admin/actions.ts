@@ -9,7 +9,7 @@ import { formObject, guard, UserError } from "@/server/action";
 import { audit } from "@/server/audit";
 import { hashPassword } from "@/server/auth/password";
 import { requireUser } from "@/server/auth/session";
-import { withCtx } from "@/server/db";
+import { withCtx, type Tx } from "@/server/db";
 import { newApiKey } from "@/server/services/api-keys";
 
 function tempPassword() {
@@ -25,16 +25,38 @@ const UserForm = z.object({
   departmentId: z.string().uuid().optional(),
   allCompanies: z.string().optional(),
   digestHour: z.coerce.number().int().min(0).max(23).optional(),
+  zirconixInvestorId: z.string().uuid().optional(),
 });
+
+const uuids = (fd: FormData, key: string) => fd.getAll(key).map(String).filter((x) => /^[0-9a-f-]{36}$/.test(x));
+
+/**
+ * Investors get no company access at all: only the projects ticked for them
+ * (row-level security reads user_projects) and their own Zirconix record.
+ */
+async function setInvestorAccess(tx: Tx, id: string, investor: boolean, fd: FormData, zirconixInvestorId: string | undefined) {
+  await tx`delete from user_projects where user_id = ${id}`;
+  if (!investor) {
+    await tx`update users set zirconix_investor_id = null where id = ${id}`;
+    return [];
+  }
+  const projectIds = uuids(fd, "projectIds");
+  for (const p of projectIds) await tx`insert into user_projects (user_id, project_id) values (${id}, ${p})`;
+  // The record can only be chosen while Zirconix is connected; otherwise keep what is there.
+  if (fd.has("zirconixInvestorId")) await tx`update users set zirconix_investor_id = ${zirconixInvestorId ?? null} where id = ${id}`;
+  return projectIds;
+}
 
 export async function createUserAction(fd: FormData): Promise<ActionResult<{ password: string }>> {
   return guard(async () => {
     const { session, ctx } = await requireUser("team.manage");
     const i = UserForm.parse(formObject(fd));
     if (i.role === "ceo" && session.user.role !== "ceo" && session.user.role !== "admin") throw new UserError("Not allowed.");
-    const companyIds = fd.getAll("companyIds").map(String).filter((x) => /^[0-9a-f-]{36}$/.test(x));
-    const all = i.allCompanies === "on";
-    if (!all && companyIds.length === 0) throw new UserError("Choose at least one company, or give access to all.");
+    const investor = i.role === "investor";
+    const companyIds = investor ? [] : uuids(fd, "companyIds");
+    const all = !investor && i.allCompanies === "on";
+    if (!investor && !all && companyIds.length === 0) throw new UserError("Choose at least one company, or give access to all.");
+    if (investor && uuids(fd, "projectIds").length === 0) throw new UserError("Choose the project(s) this investor is in.");
     const password = tempPassword();
     await withCtx(ctx, async (tx) => {
       const [u] = await tx`
@@ -44,7 +66,8 @@ export async function createUserAction(fd: FormData): Promise<ActionResult<{ pas
           passwordHash: await hashPassword(password), mustChangePassword: true,
         })} returning id`;
       for (const c of all ? [] : companyIds) await tx`insert into user_companies (user_id, company_id) values (${u.id}, ${c})`;
-      await audit(tx, ctx, "user.created", "user", u.id, { email: i.email, role: i.role, all, companyIds });
+      const projectIds = await setInvestorAccess(tx, u.id, investor, fd, i.zirconixInvestorId);
+      await audit(tx, ctx, "user.created", "user", u.id, { email: i.email, role: i.role, all, companyIds, projectIds, zirconixInvestorId: i.zirconixInvestorId ?? null });
     });
     revalidatePath("/admin/team");
     return ok("Account created. Give them the one-time password in person; they set 2FA and their own password on first sign-in.", { password });
@@ -57,8 +80,9 @@ export async function updateUserAction(fd: FormData): Promise<ActionResult> {
     const id = z.string().uuid().parse(fd.get("id"));
     const i = UserForm.omit({ email: true }).parse(formObject(fd));
     if (id === session.user.id && i.role !== session.user.role) throw new UserError("You can't change your own role. Ask another administrator.");
-    const companyIds = fd.getAll("companyIds").map(String).filter((x) => /^[0-9a-f-]{36}$/.test(x));
-    const all = i.allCompanies === "on";
+    const investor = i.role === "investor";
+    const companyIds = investor ? [] : uuids(fd, "companyIds");
+    const all = !investor && i.allCompanies === "on";
     await withCtx(ctx, async (tx) => {
       const [before] = await tx`select role, all_companies from users where id = ${id}`;
       await tx`
@@ -67,9 +91,10 @@ export async function updateUserAction(fd: FormData): Promise<ActionResult> {
         where id = ${id}`;
       await tx`delete from user_companies where user_id = ${id}`;
       for (const c of all ? [] : companyIds) await tx`insert into user_companies (user_id, company_id) values (${id}, ${c})`;
+      const projectIds = await setInvestorAccess(tx, id, investor, fd, i.zirconixInvestorId);
       // Access changed: end their sessions so the new scope applies at once.
       if (before.role !== i.role || before.allCompanies !== all) await tx`delete from sessions where user_id = ${id}`;
-      await audit(tx, ctx, "user.updated", "user", id, { role: { from: before.role, to: i.role }, all, companyIds });
+      await audit(tx, ctx, "user.updated", "user", id, { role: { from: before.role, to: i.role }, all, companyIds, projectIds });
     });
     revalidatePath("/admin/team");
     return ok("Saved.");

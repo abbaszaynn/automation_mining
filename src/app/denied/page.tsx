@@ -12,8 +12,8 @@ export default function Denied() {
         <p className="mt-2 text-base text-ink-2">
           Access is set per role and per company. If you need it for your work, ask a system administrator.
         </p>
-        <ButtonLink href="/my-work" variant="primary" className="mt-6">
-          Go to my work
+        <ButtonLink href="/" variant="primary" className="mt-6">
+          Go to my start page
         </ButtonLink>
       </div>
     </main>

@@ -5,6 +5,7 @@ import { ROLE_LABEL, type Role } from "@/lib/permissions";
 import { cn, timeAgo } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
+import { zirconix } from "@/server/zirconix";
 import { ResetButtons } from "./reset-buttons";
 import { UserForm } from "./user-form";
 
@@ -12,10 +13,12 @@ export const metadata = { title: "People & access" };
 
 export default async function TeamPage() {
   const { session, ctx } = await requireUser("team.manage");
-  const { users, companies, departments } = await withCtx(ctx, async (tx) => ({
+  const { users, companies, departments, projects } = await withCtx(ctx, async (tx) => ({
     users: await tx`
       select u.id, u.name, u.email, u.title, u.phone, u.role, u.department_id, u.all_companies, u.digest_hour, u.status,
-             u.totp_enabled, u.last_login_at, u.locked_until, u.must_change_password, d.name as department_name,
+             u.totp_enabled, u.last_login_at, u.locked_until, u.must_change_password, d.name as department_name, u.zirconix_investor_id,
+             coalesce(array(select project_id::text from user_projects up where up.user_id = u.id), '{}') as project_ids,
+             coalesce(array(select p.name from user_projects up join projects p on p.id = up.project_id where up.user_id = u.id), '{}') as project_names,
              coalesce(array(select company_id::text from user_companies uc where uc.user_id = u.id), '{}') as company_ids,
              coalesce(array(select c.name from user_companies uc join companies c on c.id = uc.company_id where uc.user_id = u.id), '{}') as company_names,
              (select count(*)::int from sessions s where s.user_id = u.id and s.expires_at > now()) as sessions
@@ -23,7 +26,12 @@ export default async function TeamPage() {
       order by u.status, u.name`,
     companies: await tx<{ id: string; name: string }[]>`select id, name from companies order by name`,
     departments: await tx<{ id: string; name: string }[]>`select id, name from departments order by name`,
+    projects: await tx<{ id: string; name: string }[]>`select id, name from projects order by name`,
   }));
+  // Investor records live in Zirconix; null when it isn't connected.
+  const zx = await zirconix((zx) => zx<{ id: string; name: string }[]>`select id, name from ops.investors order by name`);
+  const investors = zx.ok ? zx.data : null;
+  const lists = { companies, departments, projects, investors };
   const no2fa = users.filter((u) => u.status === "active" && !u.totpEnabled).length;
 
   return (
@@ -41,7 +49,7 @@ export default async function TeamPage() {
               </Button>
             }
           >
-            <UserForm companies={companies} departments={departments} />
+            <UserForm {...lists} />
           </Dialog>
         }
       />
@@ -68,7 +76,11 @@ export default async function TeamPage() {
               </div>
               <div className="flex flex-wrap items-center gap-1.5 lg:w-[22rem]">
                 <Badge tone={u.role === "ceo" || u.role === "admin" ? "accent" : "neutral"}>{ROLE_LABEL[u.role as Role]}</Badge>
-                <Badge>{u.allCompanies ? "All companies" : u.companyNames.join(", ") || "No company"}</Badge>
+                {u.role === "investor" ? (
+                  <Badge>{u.projectNames.join(", ") || "No project"}</Badge>
+                ) : (
+                  <Badge>{u.allCompanies ? "All companies" : u.companyNames.join(", ") || "No company"}</Badge>
+                )}
                 {u.totpEnabled ? (
                   <Badge tone="ok">
                     <ShieldCheck className="size-3" /> 2FA
@@ -86,9 +98,11 @@ export default async function TeamPage() {
               <div className="flex flex-wrap gap-1">
                 <Dialog title={`Edit ${u.name}`} wide trigger={<Button size="sm">Edit</Button>}>
                   <UserForm
-                    user={{ id: u.id, name: u.name, email: u.email, title: u.title, phone: u.phone, role: u.role, departmentId: u.departmentId, allCompanies: u.allCompanies, companyIds: u.companyIds, digestHour: u.digestHour }}
-                    companies={companies}
-                    departments={departments}
+                    user={{
+                      id: u.id, name: u.name, email: u.email, title: u.title, phone: u.phone, role: u.role, departmentId: u.departmentId, allCompanies: u.allCompanies,
+                      companyIds: u.companyIds, digestHour: u.digestHour, zirconixInvestorId: u.zirconixInvestorId, projectIds: u.projectIds,
+                    }}
+                    {...lists}
                   />
                 </Dialog>
                 {u.id !== session.user.id && <ResetButtons id={u.id} name={u.name} status={u.status} />}

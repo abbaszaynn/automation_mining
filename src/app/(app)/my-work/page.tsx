@@ -8,7 +8,7 @@ import { listTasks } from "@/server/queries/tasks";
 export const metadata = { title: "My work" };
 
 export default async function MyWork({ searchParams }: { searchParams: Promise<{ view?: string }> }) {
-  const { session, ctx } = await requireUser();
+  const { session, ctx } = await requireUser("tasks.own");
   const { view } = await searchParams;
   const done = view === "done";
   const tasks = await withCtx(ctx, (tx) => listTasks(tx, { view: done ? "done" : "open", ownerId: session.user.id, limit: 100 }));

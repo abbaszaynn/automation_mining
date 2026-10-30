@@ -8,12 +8,25 @@ import { saveProject } from "./actions";
 type Opt = { id: string; name: string };
 type Project = {
   id: string; name: string; companyId: string; leaseId: string | null; status: string; directorId: string | null;
-  startedOn: string | Date | null; budget: string | number | null; description: string | null;
+  startedOn: string | Date | null; budget: string | number | null; description: string | null; zirconixProjectId?: string | null;
 };
 
 const iso = (d: string | Date | null) => (d ? new Date(d).toISOString().slice(0, 10) : "");
 
-export function ProjectForm({ project, companies, leases, users }: { project?: Project; companies: Opt[]; leases: Opt[]; users: Opt[] }) {
+export function ProjectForm({
+  project,
+  companies,
+  leases,
+  users,
+  zirconixProjects,
+}: {
+  project?: Project;
+  companies: Opt[];
+  leases: Opt[];
+  users: Opt[];
+  /** Projects in Zirconix; null when Zirconix isn't connected. */
+  zirconixProjects?: { projectId: string; name: string }[] | null;
+}) {
   return (
     <ActionForm action={saveProject} redirectTo={project ? undefined : "/projects/{id}"} className="grid gap-4 sm:grid-cols-2">
       {project && <input suppressHydrationWarning type="hidden" name="id" value={project.id} />}
@@ -57,6 +70,16 @@ export function ProjectForm({ project, companies, leases, users }: { project?: P
       <Field label="Budget (PKR, optional)" htmlFor="budget">
         <Input id="budget" name="budget" type="number" min="0" step="any" defaultValue={project?.budget ?? ""} />
       </Field>
+      {zirconixProjects && (
+        <Field label="Project in Zirconix" htmlFor="zirconixProjectId" hint="Where its investor money and spending are recorded.">
+          <Select id="zirconixProjectId" name="zirconixProjectId" defaultValue={project?.zirconixProjectId ?? ""}>
+            <option value="">Not linked</option>
+            {zirconixProjects.map((z) => (
+              <option key={z.projectId} value={z.projectId}>{z.name}</option>
+            ))}
+          </Select>
+        </Field>
+      )}
       <Field label="About the project" htmlFor="description" className="sm:col-span-2">
         <Textarea id="description" name="description" defaultValue={project?.description ?? ""} className="min-h-20" />
       </Field>
