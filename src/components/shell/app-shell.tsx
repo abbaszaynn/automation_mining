@@ -11,7 +11,9 @@ import {
   FileStack,
   Globe,
   Handshake,
+  Briefcase,
   HardHat,
+  Landmark,
   Inbox,
   LayoutGrid,
   ListChecks,
@@ -84,7 +86,8 @@ export function AppShell({
     {
       items: [
         { href: "/", label: "Overview", icon: <LayoutGrid />, perm: "dashboard.view" as Permission },
-        { href: "/my-work", label: "My work", icon: <ListChecks />, count: data.counts.myOpen },
+        { href: "/my-work", label: "My work", icon: <ListChecks />, perm: "tasks.own" as Permission, count: data.counts.myOpen },
+        { href: "/portal", label: "My investment", icon: <Briefcase />, perm: "portal.view" as Permission },
       ],
     },
     {
@@ -94,6 +97,7 @@ export function AppShell({
         { href: "/correspondence", label: "Letters", icon: <Inbox />, perm: "correspondence.view" as Permission, count: data.counts.triage },
         { href: "/approvals", label: "Approvals", icon: <CircleCheck />, perm: "approvals.decide" as Permission, count: data.counts.approvals },
         { href: "/projects", label: "Projects", icon: <HardHat />, perm: "projects.view" as Permission },
+        { href: "/finance", label: "Finance", icon: <Landmark />, perm: "finance.view" as Permission },
       ],
     },
     {
@@ -118,8 +122,8 @@ export function AppShell({
     .filter((g) => g.items.length > 0);
 
   // Phone tab bar: the four most-used sections this person can open, then "More".
-  const TAB_ORDER = ["/", "/my-work", "/deadlines", "/leads", "/correspondence", "/vault", "/website"];
-  const SHORT: Record<string, string> = { "/leads": "Leads", "/correspondence": "Letters", "/vault": "Vault" };
+  const TAB_ORDER = ["/", "/portal", "/my-work", "/deadlines", "/finance", "/leads", "/correspondence", "/vault", "/website"];
+  const SHORT: Record<string, string> = { "/leads": "Leads", "/correspondence": "Letters", "/vault": "Vault", "/portal": "Investment" };
   const tabs = groups
     .flatMap((g) => g.items)
     .filter((i) => TAB_ORDER.includes(i.href))

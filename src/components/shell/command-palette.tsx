@@ -10,13 +10,15 @@ import { globalSearch, type SearchHit } from "@/server/services/shell-actions";
 
 const PAGES: { label: string; href: string; perm?: Parameters<typeof can>[1] }[] = [
   { label: "Command center", href: "/", perm: "dashboard.view" },
-  { label: "My work", href: "/my-work" },
+  { label: "My work", href: "/my-work", perm: "tasks.own" },
+  { label: "My investment", href: "/portal", perm: "portal.view" },
   { label: "Deadlines", href: "/deadlines", perm: "tasks.view_all" },
   { label: "Correspondence", href: "/correspondence", perm: "correspondence.view" },
   { label: "Approvals", href: "/approvals", perm: "approvals.decide" },
   { label: "Leads & investors", href: "/leads", perm: "leads.view" },
   { label: "Mines & licences", href: "/leases", perm: "leases.view" },
   { label: "Projects", href: "/projects", perm: "projects.view" },
+  { label: "Finance", href: "/finance", perm: "finance.view" },
   { label: "Document vault", href: "/vault", perm: "vault.view" },
   { label: "Website content", href: "/website", perm: "website.manage" },
   { label: "People & access", href: "/admin/team", perm: "team.manage" },

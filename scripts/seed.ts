@@ -369,6 +369,7 @@ export async function seed(opts: SeedOptions = { demo: true }) {
           "sabi@gbmines.com     Sabi Uddin, Director (head of compliance & licensing)",
           "zubair@gbmines.com   Zubair Abbas, Legal Advisor (compliance)",
           "kumail@gbmines.com   Kumail Abbas, Project Director (field operations)",
+          "investor.demo@gbmines.com  Sample Investor A (investor portal, sample figures)",
         ]
       : [
           "Durr & Zircon Ops — first administrator",

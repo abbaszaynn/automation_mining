@@ -26,7 +26,7 @@ export type SearchHit = { type: string; title: string; sub: string; href: string
 export async function globalSearch(q: string): Promise<SearchHit[]> {
   const { ctx } = await requireUser();
   const term = q.trim().slice(0, 80);
-  if (term.length < 2) return [];
+  if (term.length < 2 || ctx.role === "investor") return [];
   const like = `%${term.replace(/[%_\\]/g, (m) => "\\" + m)}%`;
   return withCtx(ctx, async (tx) => {
     const rows = await tx`

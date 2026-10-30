@@ -35,6 +35,17 @@ async function main() {
   await migrate();
   const { seedIfEmpty } = await import("./seed");
   await seedIfEmpty();
+  // Demo data: serve sample Zirconix figures unless a real Zirconix is configured.
+  const { startZirconixDemo } = await import("./zirconix-demo");
+  const zirconixDemo = await startZirconixDemo().catch((err) => {
+    console.warn("› Sample Zirconix figures unavailable:", err instanceof Error ? err.message : err);
+    return null;
+  });
+  if (zirconixDemo) {
+    process.env.ZIRCONIX_DATABASE_URL = zirconixDemo;
+    process.env.ZIRCONIX_DEMO = "true";
+    console.log("› Finance shows sample Zirconix figures (set ZIRCONIX_DATABASE_URL for the real ones)");
+  }
 
   const children: ChildProcess[] = [];
   const run = (label: string, cmd: string) => {

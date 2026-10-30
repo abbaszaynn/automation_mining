@@ -86,6 +86,7 @@ const ProjectForm = z.object({
   startedOn: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   budget: num,
   description: z.string().trim().max(2000).optional(),
+  zirconixProjectId: z.string().uuid().optional(),
 });
 
 export async function saveProject(fd: FormData): Promise<ActionResult<{ id: string }>> {
@@ -95,6 +96,8 @@ export async function saveProject(fd: FormData): Promise<ActionResult<{ id: stri
     const row = {
       name: i.name, companyId: i.companyId, leaseId: i.leaseId ?? null, status: i.status, directorId: i.directorId ?? null,
       startedOn: i.startedOn ?? null, budget: i.budget ?? null, description: i.description ?? null,
+      // The link is only offered while Zirconix is connected; otherwise leave it as it is.
+      ...(fd.has("zirconixProjectId") ? { zirconixProjectId: i.zirconixProjectId ?? null } : {}),
     };
     const id = await withCtx(ctx, async (tx) => {
       if (i.id) {
