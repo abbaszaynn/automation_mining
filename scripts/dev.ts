@@ -26,7 +26,7 @@ async function main() {
     console.error("  Stop it with Ctrl+C in that window, or close everything with:");
     console.error(
       process.platform === "win32"
-        ? `  Get-NetTCPConnection -State Listen -LocalPort ${busy.join(",")} | % { Stop-Process -Id $_.OwningProcess -Force }\n`
+        ? `  Get-Process -Name postgres -ErrorAction SilentlyContinue | Stop-Process -Force; Get-NetTCPConnection -State Listen -LocalPort ${busy.join(",")} -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess -Unique | Where-Object { $_ -gt 0 } | % { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }\n`
         : `  kill $(lsof -t -i:${busy.join(" -i:")})\n`
     );
     process.exit(1);
