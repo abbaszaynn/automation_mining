@@ -10,6 +10,7 @@ import { withCtx } from "@/server/db";
 import { lookups } from "@/server/queries/lookups";
 import { TASK_KIND_LABEL } from "@/server/services/tasks";
 import { addTaskNote, completeTaskAction, reassignAction, rescheduleAction, setStatusAction } from "../actions";
+import { MAX_UPLOAD_MB } from "@/server/storage";
 
 export const metadata = { title: "Task" };
 
@@ -154,7 +155,7 @@ export default async function TaskPage({ params }: { params: Promise<{ id: strin
             >
               <ActionForm action={completeTaskAction} className="flex flex-col gap-4">
                 <input suppressHydrationWarning type="hidden" name="id" value={t.id} />
-                <Field label={t.requiresProof ? "Proof (required)" : "Proof (optional)"} htmlFor="proof" hint="PDF, photo, Word or Excel, up to 25 MB. Stored encrypted in the vault.">
+                <Field label={t.requiresProof ? "Proof (required)" : "Proof (optional)"} htmlFor="proof" hint={`PDF, photo, Word or Excel, up to ${MAX_UPLOAD_MB} MB. Stored encrypted in the vault.`}>
                   <Input
                     id="proof"
                     name="proof"

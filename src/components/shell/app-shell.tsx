@@ -53,11 +53,14 @@ export function AppShell({
   user,
   scope,
   data,
+  demo,
   children,
 }: {
   user: { name: string; email: string; role: Role; title: string | null };
   scope: string;
   data: ShellData;
+  /** Public portfolio demo: say so, and that changes don't last. */
+  demo?: boolean;
   children: ReactNode;
 }) {
   const pathname = usePathname();
@@ -253,6 +256,11 @@ export function AppShell({
         <Link href="/" className="flex items-center lg:hidden" aria-label="Home">
           <Mark className="size-7" />
         </Link>
+        {demo && (
+          <span className="truncate rounded-full border border-info/30 bg-info-soft px-2.5 py-1 text-2xs font-medium text-info" title="Shared demo accounts. Everything is reset every night.">
+            Live demo<span className="hidden sm:inline"> · changes reset every night</span>
+          </span>
+        )}
         <div className="ml-auto flex items-center gap-1">
           <button
             onClick={() => setPaletteOpen(true)}

@@ -23,7 +23,7 @@ export const env = {
   dbPrepare: process.env.DATABASE_PREPARE ? process.env.DATABASE_PREPARE !== "false" : !/:6543\//.test(process.env.DATABASE_URL ?? ""),
   appSecret: Buffer.from(secret, "hex"),
   require2fa: (process.env.AUTH_REQUIRE_2FA ?? "true") !== "false",
-  storageDriver: (process.env.STORAGE_DRIVER ?? "local") as "local" | "s3",
+  storageDriver: (process.env.STORAGE_DRIVER ?? "local") as "local" | "s3" | "db",
   storageDir: process.env.STORAGE_DIR ?? "./storage",
   s3: {
     endpoint: (process.env.S3_ENDPOINT ?? "").replace(/\/$/, ""),
@@ -48,6 +48,15 @@ export const env = {
   zirconixUrl: process.env.ZIRCONIX_DATABASE_URL || undefined,
   /** Set by `npm run dev` when it serves sample Zirconix figures from a local database. */
   zirconixDemo: process.env.ZIRCONIX_DEMO === "true",
+  /**
+   * Public portfolio demo: demo sign-in buttons, a banner, a nightly reset, and
+   * account, people and settings changes switched off. Never on a real install.
+   */
+  demoMode: process.env.DEMO_MODE === "true",
+  /** The shared demo password shown on the sign-in page (DEMO_MODE only). */
+  demoPassword: process.env.SEED_PASSWORD ?? "",
+  /** Vercel Cron sends it as a Bearer token to /api/demo/reset. */
+  cronSecret: process.env.CRON_SECRET || undefined,
   websiteRevalidateUrl: process.env.WEBSITE_REVALIDATE_URL || undefined,
   websiteRevalidateSecret: process.env.WEBSITE_REVALIDATE_SECRET || undefined,
 };

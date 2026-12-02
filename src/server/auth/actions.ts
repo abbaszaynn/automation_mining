@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { fail, ok, type ActionResult } from "@/lib/action";
-import { guard, UserError } from "../action";
+import { guard, notInDemo, UserError } from "../action";
 import { audit } from "../audit";
 import { asSystem, SYSTEM } from "../db";
 import { env } from "../env";
@@ -52,7 +52,8 @@ export async function signIn(fd: FormData): Promise<ActionResult> {
 
       if (!good) {
         const failures = user.failedLogins + 1;
-        const lock = failures >= MAX_ACCOUNT_FAILURES;
+        // Demo accounts are shared: one visitor's typos must not lock out the rest.
+        const lock = failures >= MAX_ACCOUNT_FAILURES && !env.demoMode;
         await tx`
           update users set failed_logins = ${lock ? 0 : failures},
                            locked_until = ${lock ? new Date(Date.now() + LOCK_MINUTES * 60_000) : null}
@@ -128,6 +129,7 @@ export async function beginTotpSetup(): Promise<{ secret: string }> {
 
 export async function confirmTotpSetup(fd: FormData): Promise<ActionResult<{ codes: string[] }>> {
   return guard(async () => {
+    notInDemo("Two-factor setup");
     const session = await requirePartialSession();
     const secret = String(fd.get("secret") ?? "");
     const code = String(fd.get("code") ?? "");
@@ -173,6 +175,7 @@ const changePasswordSchema = z.object({
 
 export async function changePassword(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing the password");
     const { session, ctx } = await requireUser();
     const input = changePasswordSchema.parse({ current: fd.get("current"), next: fd.get("next") });
     const problem = passwordProblem(input.next);
@@ -191,6 +194,7 @@ export async function changePassword(fd: FormData): Promise<ActionResult> {
 
 export async function signOutEverywhere(): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Signing out other devices");
     const { session, ctx } = await requireUser();
     await asSystem(async (tx) => {
       await tx`delete from sessions where user_id = ${session.user.id} and id <> ${session.id}`;

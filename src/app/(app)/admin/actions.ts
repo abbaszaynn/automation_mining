@@ -5,7 +5,7 @@ import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { ok, type ActionResult } from "@/lib/action";
 import { ROLES } from "@/lib/permissions";
-import { formObject, guard, UserError } from "@/server/action";
+import { formObject, guard, notInDemo, UserError } from "@/server/action";
 import { audit } from "@/server/audit";
 import { hashPassword } from "@/server/auth/password";
 import { requireUser } from "@/server/auth/session";
@@ -49,6 +49,7 @@ async function setInvestorAccess(tx: Tx, id: string, investor: boolean, fd: Form
 
 export async function createUserAction(fd: FormData): Promise<ActionResult<{ password: string }>> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { session, ctx } = await requireUser("team.manage");
     const i = UserForm.parse(formObject(fd));
     if (i.role === "ceo" && session.user.role !== "ceo" && session.user.role !== "admin") throw new UserError("Not allowed.");
@@ -76,6 +77,7 @@ export async function createUserAction(fd: FormData): Promise<ActionResult<{ pas
 
 export async function updateUserAction(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { session, ctx } = await requireUser("team.manage");
     const id = z.string().uuid().parse(fd.get("id"));
     const i = UserForm.omit({ email: true }).parse(formObject(fd));
@@ -104,6 +106,7 @@ export async function updateUserAction(fd: FormData): Promise<ActionResult> {
 /** Leavers: access ends the same day. Sessions are destroyed immediately. */
 export async function setUserStatus(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { session, ctx } = await requireUser("team.manage");
     const id = z.string().uuid().parse(fd.get("id"));
     const status = z.enum(["active", "disabled"]).parse(fd.get("status"));
@@ -124,6 +127,7 @@ export async function setUserStatus(fd: FormData): Promise<ActionResult> {
 
 export async function resetAccess(fd: FormData): Promise<ActionResult<{ password?: string }>> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("team.manage");
     const id = z.string().uuid().parse(fd.get("id"));
     const what = z.enum(["password", "2fa"]).parse(fd.get("what"));
@@ -143,6 +147,7 @@ export async function resetAccess(fd: FormData): Promise<ActionResult<{ password
 
 export async function saveWorkflowSettings(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const o = formObject(fd);
     const days = (o.reminderDays ?? "7,3,1").split(/[,\s]+/).map(Number).filter((n) => Number.isInteger(n) && n > 0 && n <= 60);
@@ -167,6 +172,7 @@ export async function saveWorkflowSettings(fd: FormData): Promise<ActionResult> 
 
 export async function saveCalendar(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const count = Number(fd.get("count") ?? 0);
     const items: Record<string, unknown>[] = [];
@@ -190,6 +196,7 @@ export async function saveCalendar(fd: FormData): Promise<ActionResult> {
 
 export async function createApiKeyAction(fd: FormData): Promise<ActionResult<{ key: string }>> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const name = z.string().trim().min(2).max(80).parse(fd.get("name"));
     const scopes = fd.getAll("scopes").map(String).filter((s) => ["leads:write", "content:read"].includes(s));
@@ -206,6 +213,7 @@ export async function createApiKeyAction(fd: FormData): Promise<ActionResult<{ k
 
 export async function revokeApiKey(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const id = z.string().uuid().parse(fd.get("id"));
     await withCtx(ctx, async (tx) => {
@@ -219,6 +227,7 @@ export async function revokeApiKey(fd: FormData): Promise<ActionResult> {
 
 export async function addCompany(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const i = z
       .object({ name: z.string().trim().min(2).max(120), legalName: z.string().trim().min(2).max(200), secpCuin: z.string().trim().max(30).optional(), kind: z.enum(["subsidiary", "jv"]) })
@@ -236,6 +245,7 @@ export async function addCompany(fd: FormData): Promise<ActionResult> {
 
 export async function addDepartment(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const name = z.string().trim().min(2).max(80).parse(fd.get("name"));
     const headId = (fd.get("headId") as string) || null;
@@ -251,6 +261,7 @@ export async function addDepartment(fd: FormData): Promise<ActionResult> {
 
 export async function setDepartmentHead(fd: FormData): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     const id = z.string().uuid().parse(fd.get("id"));
     const headId = (fd.get("headId") as string) || null;
@@ -265,6 +276,7 @@ export async function setDepartmentHead(fd: FormData): Promise<ActionResult> {
 
 export async function clearDemoFlag(): Promise<ActionResult> {
   return guard(async () => {
+    notInDemo("Changing people, access and settings");
     const { ctx } = await requireUser("settings.manage");
     await withCtx(ctx, async (tx) => {
       await tx`update settings set value = 'false'::jsonb where key = 'demo_data'`;

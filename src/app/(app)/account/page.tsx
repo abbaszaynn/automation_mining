@@ -6,7 +6,7 @@ import { Badge, Facts, Field, Input, PageHeader, Panel, Select } from "@/compone
 import { ok, type ActionResult } from "@/lib/action";
 import { ROLE_LABEL } from "@/lib/permissions";
 import { formatDateTime, timeAgo } from "@/lib/utils";
-import { formObject, guard } from "@/server/action";
+import { formObject, guard, notInDemo } from "@/server/action";
 import { audit } from "@/server/audit";
 import { changePassword, signOutEverywhere } from "@/server/auth/actions";
 import { requireUser } from "@/server/auth/session";
@@ -17,6 +17,7 @@ export const metadata = { title: "Account & security" };
 async function savePrefs(fd: FormData): Promise<ActionResult> {
   "use server";
   return guard(async () => {
+    notInDemo("Changing account preferences");
     const { session, ctx } = await requireUser();
     const o = formObject(fd);
     const phone = z.string().max(40).optional().parse(o.phone);

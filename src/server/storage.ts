@@ -3,6 +3,7 @@ import path from "node:path";
 import { randomUUID } from "node:crypto";
 import { AwsClient } from "aws4fetch";
 import { decrypt, encrypt, sha256 } from "./auth/crypto";
+import { sql } from "./db";
 import { env } from "./env";
 
 /**
@@ -12,6 +13,8 @@ import { env } from "./env";
  *
  * STORAGE_DRIVER=local  files under STORAGE_DIR (default)
  * STORAGE_DRIVER=s3     any S3-compatible bucket, e.g. Cloudflare R2
+ * STORAGE_DRIVER=db     the stored_files table, for hosts with no disk (the
+ *                       public demo on Vercel); fine for small volumes only
  */
 type Driver = { put(key: string, blob: Buffer): Promise<void>; get(key: string): Promise<Buffer> };
 
@@ -52,8 +55,19 @@ const s3Driver = (): Driver => {
   };
 };
 
+const dbDriver = (): Driver => ({
+  async put(key, blob) {
+    await sql`insert into stored_files (key, data) values (${key}, ${blob})`;
+  },
+  async get(key) {
+    const [row] = await sql<{ data: Buffer }[]>`select data from stored_files where key = ${key}`;
+    if (!row) throw new Error("Stored file not found");
+    return row.data;
+  },
+});
+
 let driver: Driver | undefined;
-const store = () => (driver ??= env.storageDriver === "s3" ? s3Driver() : localDriver());
+const store = () => (driver ??= env.storageDriver === "s3" ? s3Driver() : env.storageDriver === "db" ? dbDriver() : localDriver());
 
 export async function putFile(data: Buffer) {
   const now = new Date();
@@ -78,7 +92,9 @@ export const ALLOWED_MIME: Record<string, string> = {
   "text/plain": "txt",
 };
 
-export const MAX_UPLOAD_BYTES = 25 * 1024 * 1024;
+// The public demo runs on Vercel, which refuses request bodies over 4.5 MB.
+export const MAX_UPLOAD_MB = env.demoMode ? 4 : 25;
+export const MAX_UPLOAD_BYTES = MAX_UPLOAD_MB * 1024 * 1024;
 
 /** Checks the real file signature, not just the browser-supplied type. */
 export function sniffMime(buf: Buffer, claimed: string): string | null {

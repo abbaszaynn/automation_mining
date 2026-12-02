@@ -62,7 +62,8 @@ async function addDoc(tx: Tx, p: { title: string; category: string; confidential
   return doc.id as string;
 }
 
-export type SeedOptions = { demo: boolean; admin?: { email: string; name: string } };
+/** `saveCredentials: false` skips writing .data/*.txt (hosts with no writable disk). */
+export type SeedOptions = { demo: boolean; admin?: { email: string; name: string }; saveCredentials?: boolean };
 
 export async function seed(opts: SeedOptions = { demo: true }) {
   const demo = opts.demo;
@@ -356,6 +357,7 @@ export async function seed(opts: SeedOptions = { demo: true }) {
     return { apiKey: key.key };
   });
 
+  if (opts.saveCredentials === false) return;
   mkdirSync(".data", { recursive: true });
   const creds = (
     demo

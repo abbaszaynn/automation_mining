@@ -7,6 +7,7 @@ import { NextResponse, type NextRequest } from "next/server";
 const PUBLIC = [
   /^\/login(\/|$)/,
   /^\/api\/public\//,
+  /^\/api\/demo\//,
   /^\/dr\//,
   /^\/denied$/,
   /^\/_next\//,

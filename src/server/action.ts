@@ -1,8 +1,17 @@
 import { unstable_rethrow } from "next/navigation";
 import { ZodError } from "zod";
 import { fail, type ActionResult } from "@/lib/action";
+import { env } from "./env";
 
 export class UserError extends Error {}
+
+/**
+ * In the public demo everyone shares the same accounts, so anything that
+ * would lock other visitors out or change who can sign in is switched off.
+ */
+export function notInDemo(what: string) {
+  if (env.demoMode) throw new UserError(`${what} is switched off in the public demo.`);
+}
 
 /**
  * Wraps a server action so expected failures come back as a readable message

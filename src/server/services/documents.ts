@@ -38,7 +38,7 @@ export const CATEGORY_LABEL: Record<string, string> = {
 /** Validates and encrypts an uploaded file. Returns what a version row needs. */
 export async function readUpload(file: File | null) {
   if (!file || file.size === 0) throw new UserError("Choose a file to upload.");
-  if (file.size > MAX_UPLOAD_BYTES) throw new UserError("Files must be 25 MB or smaller.");
+  if (file.size > MAX_UPLOAD_BYTES) throw new UserError(`Files must be ${MAX_UPLOAD_BYTES / 1024 / 1024} MB or smaller.`);
   const data = Buffer.from(await file.arrayBuffer());
   const mime = sniffMime(data, file.type);
   if (!mime || !ALLOWED_MIME[mime]) {

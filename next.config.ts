@@ -40,6 +40,12 @@ const config: NextConfig = {
   experimental: {
     serverActions: { bodySizeLimit: "26mb" },
   },
+  // Files read at run time by path, which the serverless bundler cannot see
+  // on its own (hosted demo on Vercel).
+  outputFileTracingIncludes: {
+    "/api/demo/reset": ["./db/seed/**"],
+    "/**": ["./ocr/*.traineddata", "./node_modules/tesseract.js/src/**", "./node_modules/tesseract.js-core/*.{js,wasm}"],
+  },
   async headers() {
     return [
       // File routes (vault preview, data room) set their own, narrower headers

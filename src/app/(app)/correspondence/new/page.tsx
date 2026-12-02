@@ -5,6 +5,7 @@ import { ymd } from "@/lib/utils";
 import { requireUser } from "@/server/auth/session";
 import { withCtx } from "@/server/db";
 import { uploadLetter } from "../actions";
+import { MAX_UPLOAD_MB } from "@/server/storage";
 
 export const metadata = { title: "Log a letter" };
 
@@ -19,7 +20,7 @@ export default async function NewLetter() {
           <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-line-strong bg-sunk px-6 py-10 text-center transition-colors hover:border-accent hover:bg-accent-soft/40">
             <Camera className="size-7 text-ink-3" />
             <span className="font-medium text-ink">Photo or scan of the letter</span>
-            <span className="text-sm text-ink-3">PDF, JPG or PNG up to 25 MB. On a phone this opens the camera.</span>
+            <span className="text-sm text-ink-3">PDF, JPG or PNG up to {MAX_UPLOAD_MB} MB. On a phone this opens the camera.</span>
             <input suppressHydrationWarning name="file" type="file" required accept=".pdf,.jpg,.jpeg,.png,.webp,.txt" capture="environment" className="mt-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-surface file:px-3 file:py-1.5 file:text-sm file:font-medium" />
           </label>
           <div className="grid gap-4 sm:grid-cols-2">
